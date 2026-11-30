@@ -78,11 +78,39 @@ export default function Navbar() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  useEffect(() => {
+  // Close the menu on route change (state adjusted during render, not in an effect).
+  const [menuPath, setMenuPath] = useState(pathname);
+  if (menuPath !== pathname) {
+    setMenuPath(pathname);
     setOpen(false);
-  }, [pathname]);
+  }
 
   useEffect(() => () => void (document.body.style.overflow = ""), []);
+
+  // Hide while scrolling down (never covers what you're reading); come back on scroll up with a
+  // frosted background so the links stay legible over body text.
+  const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 40);
+      if (Math.abs(y - last) < 6) return;
+      setHidden(y > last && y > 120);
+      last = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const headerState = open
+    ? "text-white mix-blend-difference"
+    : `${hidden ? "-translate-y-full" : ""} ${
+        scrolled
+          ? "bg-[#F5F5F7]/85 text-[#0A0A0A] backdrop-blur-md border-b border-[#0A0A0A]/10"
+          : "text-white mix-blend-difference"
+      }`;
 
   return (
     <>
@@ -117,7 +145,8 @@ export default function Navbar() {
         </nav>
       </div>
 
-      <header className="fixed inset-x-0 top-0 z-60 flex items-center justify-between px-5 py-5 text-white mix-blend-difference md:px-10 md:py-7">
+      <header
+        className={`fixed inset-x-0 top-0 z-60 flex items-center justify-between px-5 py-4 transition-[translate,background-color,color] duration-500 ease-out md:px-10 md:py-5 ${headerState}`}>
         <Link
           href="/"
           className={`${bar} transition-opacity duration-300 hover:opacity-60`}>
