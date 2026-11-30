@@ -46,6 +46,62 @@ function audio() {
   return ctx;
 }
 
+/** Call from any user gesture: starts (or resumes) audio silently so later scroll/hover sounds can play. */
+export function unlockAudio() {
+  if (isSoundOn()) audio();
+}
+
+/** C major pentatonic, two octaves (C5–A6): any combination of these sounds consonant. */
+const PENTATONIC = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.51, 1567.98, 1760];
+
+export const noteAt = (i: number) =>
+  PENTATONIC[((i % PENTATONIC.length) + PENTATONIC.length) % PENTATONIC.length];
+
+/**
+ * Context for sounds that aren't triggered by a click (scroll, hover, intro). Browsers keep audio
+ * suspended until the visitor's first click/tap/key on the page; while suspended we skip the sound
+ * instead of queueing it (queued notes would all fire at once on resume).
+ */
+function running() {
+  // Only reuse a context a click already started: creating one here (before any gesture) would just
+  // be blocked and log an autoplay warning.
+  if (!isSoundOn() || !ctx) return null;
+  return ctx.state === "running" ? ctx : null;
+}
+
+/** Soft bell: sine fundamental + a quiet octave partial, fast attack, exponential decay. */
+export function playNote(freq: number, { volume = 0.05, duration = 0.9 } = {}) {
+  const ac = running();
+  if (!ac) return;
+  const t = ac.currentTime;
+  const gain = ac.createGain();
+  gain.gain.setValueAtTime(0.0001, t);
+  gain.gain.exponentialRampToValueAtTime(volume, t + 0.012);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
+  gain.connect(ac.destination);
+  for (const [mult, level] of [
+    [1, 1],
+    [2, 0.25],
+  ] as const) {
+    const osc = ac.createOscillator();
+    const g = ac.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(freq * mult, t);
+    g.gain.value = level;
+    osc.connect(g).connect(gain);
+    osc.start(t);
+    osc.stop(t + duration + 0.05);
+  }
+}
+
+/** Short, quiet blip (intro agents). */
+export const playBlip = (i: number) => playNote(noteAt(i + 5), { volume: 0.025, duration: 0.16 });
+
+/** Soft resolving chord (C–E–G–C), lightly arpeggiated. */
+export function playChord() {
+  [0, 2, 3, 5].forEach((n, k) => setTimeout(() => playNote(noteAt(n), { volume: 0.035, duration: 1.6 }), k * 70));
+}
+
 /** A soft, short tick: a triangle blip sweeping down with a fast envelope. */
 export function playClick() {
   if (!isSoundOn()) return;

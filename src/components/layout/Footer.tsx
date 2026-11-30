@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 import { CV_URL, EMAIL, PHONE, socials } from "@/lib/info";
 import { NAME } from "@/lib/seo";
 import LetterRise from "@/components/ui/LetterRise";
+import { noteAt, playNote } from "@/lib/sound";
 
 const nav = [
   { key: "work", href: "/work" },
@@ -45,7 +46,17 @@ function useFitWidth(text: string) {
   return { wrapRef, targetRef };
 }
 
+/** Hovering a letter of the CTA plays its note (pentatonic, left to right) once sound is enabled. */
+function playLetter(e: React.PointerEvent<HTMLElement>, last: React.RefObject<Element | null>) {
+  const char = (e.target as Element).closest(".letter-rise-char");
+  if (!char || char === last.current) return;
+  last.current = char;
+  const chars = [...e.currentTarget.querySelectorAll(".letter-rise-char")];
+  playNote(noteAt(chars.indexOf(char)), { volume: 0.045, duration: 1.1 });
+}
+
 const Footer = () => {
+  const lastLetter = useRef<Element | null>(null);
   const t = useTranslations("common");
   const tn = useTranslations("nav");
   const cta = t("cta");
@@ -110,6 +121,8 @@ const Footer = () => {
           ref={targetRef}
           href={`mailto:${EMAIL}`}
           title={EMAIL}
+          onPointerOver={(e) => playLetter(e, lastLetter)}
+          onPointerLeave={() => (lastLetter.current = null)}
           className="group inline-flex w-max items-end font-anton uppercase text-[#F3F0EC] text-[13vw] leading-[0.85] tracking-[-0.02em] mb-[-0.06em]">
           <LetterRise>{cta}</LetterRise>
         </a>

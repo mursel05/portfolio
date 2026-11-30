@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { useTranslations } from "next-intl";
+import { playBlip, playChord } from "@/lib/sound";
 
 /**
  * First-visit intro: a swarm of "agent" cursors draws wireframe boxes over the hero and the real
@@ -110,6 +111,7 @@ export default function BuildIntro() {
       el.dataset.revealed = "1";
       gsap.to(el, { opacity: 1, duration: 0.4, ease: "power2.out" });
       el.dispatchEvent(new CustomEvent("build:reveal"));
+      if (!done) playBlip(built);
       built += 1;
       setCount();
     };
@@ -146,7 +148,12 @@ export default function BuildIntro() {
       });
     };
 
-    const tl = gsap.timeline({ onComplete: finish });
+    const tl = gsap.timeline({
+      onComplete: () => {
+        playChord();
+        finish();
+      },
+    });
     if (process.env.NODE_ENV !== "production") {
       // Dev-only tuning aid: /?intro-speed=0.2 plays the intro at 20% speed.
       const speed = Number(new URLSearchParams(location.search).get("intro-speed"));

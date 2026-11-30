@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
+import { ArrowUpRight } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { CV_URL } from "@/lib/info";
 import { certificates, education, formatMonth, formatPeriod } from "@/lib/work";
@@ -92,6 +93,10 @@ export default function InfoPage() {
               href="/contact"
               className="group flex w-full cursor-pointer items-center justify-between gap-6 bg-[#0A0A0A] px-6 py-5 text-[#F3F0EC] text-[1rem] font-semibold tracking-[-0.0625rem] uppercase transition-opacity duration-300 hover:opacity-80 md:w-auto md:min-w-64">
               {t("getInTouch")}
+              <ArrowUpRight
+                size={18}
+                className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
             </Link>
             <a
               href={CV_URL}
@@ -99,6 +104,10 @@ export default function InfoPage() {
               rel="noopener"
               className="group flex w-full cursor-pointer items-center justify-between gap-6 border border-[#0A0A0A] px-6 py-5 text-[#0A0A0A] text-[1rem] font-semibold tracking-[-0.0625rem] uppercase transition-colors duration-300 hover:bg-[#0A0A0A] hover:text-[#F3F0EC] md:w-auto md:min-w-64">
               {t("viewCv")}
+              <ArrowUpRight
+                size={18}
+                className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
             </a>
           </div>
         </div>

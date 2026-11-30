@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { ArrowUpRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 type Status = "idle" | "sending" | "sent" | "error";
@@ -95,6 +96,10 @@ const Form = () => {
           disabled={status === "sending"}
           className="group flex w-full cursor-pointer items-center justify-between gap-6 bg-[#0A0A0A] px-6 py-5 text-[#F3F0EC] text-[1rem] font-semibold tracking-[-0.0625rem] uppercase transition-opacity duration-300 hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-50 md:w-auto md:min-w-64">
           {status === "sending" ? t("sending") : t("send")}
+          <ArrowUpRight
+            size={18}
+            className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          />
         </button>
 
         <p

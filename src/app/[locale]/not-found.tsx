@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { Link } from "@/i18n/navigation";
+import { ArrowUpRight } from "lucide-react";
 import GlitchText from "@/components/ui/GlitchText";
 import { useTranslations } from "next-intl";
 
@@ -48,6 +49,10 @@ export default function NotFoundPage() {
             href="/"
             className="group flex w-full items-center justify-between gap-6 bg-[#F3F0EC] px-6 py-5 text-[#0A0A0A] text-[1rem] font-semibold tracking-[-0.0625rem] uppercase transition-opacity duration-300 hover:opacity-80 md:w-auto md:min-w-64">
             {t("backHome")}
+            <ArrowUpRight
+              size={18}
+              className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            />
           </Link>
         </div>
       </div>

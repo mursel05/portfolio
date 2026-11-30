@@ -71,6 +71,24 @@ html[data-intro="running"] [data-build] {
   }
 }
 
+/* Projects slide: counter digits and description rise into a mask on each change. */
+@keyframes slide-rise {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="slide-rise"] {
+    animation: none !important;
+  }
+}
+
 /* LetterRise: each split line is a mask (clip-path set in JS from the font metrics). */
 .letter-rise-char {
   will-change: transform, opacity;
