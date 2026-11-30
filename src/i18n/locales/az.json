@@ -11,6 +11,7 @@
   },
   "common": {
     "sayHello": "Salam yaz",
+    "cta": "Danışaq",
     "navigate": "Keçidlər",
     "social": "Sosial",
     "phone": "Telefon",
@@ -18,8 +19,6 @@
     "top": "yuxarı",
     "role": "Proqram mühəndisi",
     "present": "İndi",
-    "letsBuild": "Gəlin birlikdə",
-    "somethingTogether": "nəsə quraq",
     "openTo": "Yeni layihələrə,\nəməkdaşlıqlara və\nfull-stack vakansiyalara açığam."
   },
   "hero": {

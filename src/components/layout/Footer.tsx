@@ -1,9 +1,12 @@
 "use client";
 
+import { useLayoutEffect, useRef } from "react";
 import { Link } from "@/i18n/navigation";
-import { ArrowUp } from "lucide-react";
+import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { EMAIL, PHONE, socials } from "@/lib/info";
+import { NAME } from "@/lib/seo";
+import LetterRise from "@/components/ui/LetterRise";
 
 const nav = [
   { key: "work", href: "/work" },
@@ -16,23 +19,40 @@ const label =
 const linkClass =
   "text-[#F3F0EC] text-[1rem] font-semibold tracking-[-0.0625rem] uppercase transition-opacity duration-300 hover:opacity-60";
 
+/** Sizes the CTA so it spans the full footer width in any locale ("Let's talk" / "Danışaq" / "Обсудим"). */
+function useFitWidth(text: string) {
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const targetRef = useRef<HTMLAnchorElement>(null);
+
+  useLayoutEffect(() => {
+    const wrap = wrapRef.current;
+    const target = targetRef.current;
+    if (!wrap || !target) return;
+
+    const fit = () => {
+      target.style.fontSize = "100px";
+      const ratio = wrap.clientWidth / target.scrollWidth;
+      target.style.fontSize = `${Math.min(100 * ratio, 420)}px`;
+    };
+
+    fit();
+    document.fonts?.ready.then(fit);
+    const ro = new ResizeObserver(fit);
+    ro.observe(wrap);
+    return () => ro.disconnect();
+  }, [text]);
+
+  return { wrapRef, targetRef };
+}
+
 const Footer = () => {
   const t = useTranslations("common");
   const tn = useTranslations("nav");
+  const cta = t("cta");
+  const { wrapRef, targetRef } = useFitWidth(cta);
 
   return (
-    <footer className="flex flex-col gap-10 overflow-hidden bg-[#0A0A0A] px-5 pt-10 md:gap-15 md:px-10 md:pt-15">
-      <div className="flex flex-col gap-6 border-b border-[#6D6C6A] pb-8 md:flex-row md:items-end md:justify-between md:gap-8 md:pb-15">
-        <h2 className="text-[#F3F0EC] text-[3rem]/[2.5rem] md:text-[5.625rem]/[5rem] font-medium tracking-[-0.0313rem] uppercase">
-          {t("letsBuild")}
-          <br />
-          {t("somethingTogether")}
-        </h2>
-        <p className="text-start md:text-end text-[#ADADAD] font-medium text-[1rem]/[1.25rem] md:text-[1.125rem]/[1.3125rem] tracking-[-0.045rem] md:whitespace-pre-line">
-          {t("openTo")}
-        </p>
-      </div>
-
+    <footer className="on-dark flex flex-col gap-10 overflow-hidden bg-[#0A0A0A] px-5 pt-10 md:gap-15 md:px-10 md:pt-15">
       <div className="relative grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-5 md:gap-10">
         <div className="col-span-2 flex flex-col gap-3 md:col-span-2">
           <p className={label}>{t("sayHello")}</p>
@@ -79,15 +99,27 @@ const Footer = () => {
         </div>
       </div>
 
-      <p
-        aria-hidden
-        className="font-anton uppercase text-[#F3F0EC] text-[clamp(4rem,18.5vw,18rem)] leading-[0.85] tracking-[-0.02em] mb-[-0.06em]">
-        Mursal
-      </p>
+      <div ref={wrapRef} className="flex flex-col gap-4 md:gap-6">
+        <p className="max-w-md text-[#ADADAD] font-medium text-[1rem]/[1.25rem] md:text-[1.125rem]/[1.3125rem] tracking-[-0.045rem]">
+          {t("openTo")}
+        </p>
+        <a
+          ref={targetRef}
+          href={`mailto:${EMAIL}`}
+          title={EMAIL}
+          className="group inline-flex w-max items-end font-anton uppercase text-[#F3F0EC] text-[13vw] leading-[0.85] tracking-[-0.02em] mb-[-0.06em]">
+          <LetterRise>{cta}</LetterRise>
+          <ArrowUpRight
+            aria-hidden
+            strokeWidth={1.5}
+            className="mb-[0.1em] ml-[0.04em] size-[0.55em] shrink-0 transition-transform duration-500 ease-out group-hover:-translate-y-[0.08em] group-hover:translate-x-[0.08em]"
+          />
+        </a>
+      </div>
 
       <div className="flex items-center justify-between gap-4 border-t border-[#6D6C6A] py-5 md:py-7">
         <p lang="en" className={label}>
-          © {new Date().getFullYear()} Mursal Haxverdiyev
+          © {new Date().getFullYear()} {NAME}
         </p>
         <p className={`${label} hidden md:block`}>{t("role")}</p>
         <button

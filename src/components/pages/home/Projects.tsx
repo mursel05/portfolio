@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useTranslations } from "next-intl";
 import { projects } from "@/lib/work";
+import LetterRise from "@/components/ui/LetterRise";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -94,7 +95,7 @@ const Projects = () => {
       ref={sectionRef}
       className="flex h-svh flex-col justify-center gap-4 overflow-hidden px-5 py-6 md:px-10 md:py-10">
       <h2 className="text-[#0A0A0A] text-[3rem]/[2.5rem] md:text-[5.625rem]/[4.5rem] font-medium tracking-[-0.0313rem] uppercase">
-        {t("title")}
+        <LetterRise>{t("title")}</LetterRise>
       </h2>
       <div className="flex md:justify-end">
         <p className="md:w-80 md:text-end text-[#0A0A0A] text-[0.875rem]/[1.25rem] md:text-[1rem]/[1.5rem] tracking-[-0.0313rem] whitespace-pre-line">

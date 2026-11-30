@@ -37,6 +37,23 @@ body {
   }
 }
 
+/* Dark sections (hero over photo, footer): invert the selection so it stays visible. */
+.on-dark::selection,
+.on-dark *::selection {
+  background: #f3f0ec;
+  color: #0a0a0a;
+}
+
+/* LetterRise: each split line is a mask. Letters below its bottom edge are hidden; the extra
+   room on top and sides keeps tall glyphs and accents (İ, Ə, Й) from being clipped. */
+.letter-rise-line {
+  clip-path: inset(-0.5em -0.3em -0.08em -0.3em);
+}
+
+.letter-rise-char {
+  will-change: transform, opacity;
+}
+
 html[data-scroll-locked] .custom-scrollbar {
   opacity: 0 !important;
   pointer-events: none;

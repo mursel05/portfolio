@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { projects } from "@/lib/work";
+import LetterRise from "@/components/ui/LetterRise";
 
 const ids = [
   "fullstack",
@@ -22,7 +23,7 @@ const Services = () => {
     <div className="flex flex-col gap-8 px-5 py-6 md:gap-15 md:px-10 md:py-10">
       <div className="flex flex-col gap-6 border-b border-[#6D6C6A] pb-8 md:flex-row md:items-center md:justify-between md:gap-8 md:pb-15">
         <h2 className="text-[#0A0A0A] text-[3rem]/[2.5rem] md:text-[5.625rem]/[4.5rem] font-medium tracking-[-0.0313rem] uppercase">
-          {t("title")}
+          <LetterRise>{t("title")}</LetterRise>
         </h2>
         <p className="text-start md:text-center text-[#212325] text-[0.75rem]/[1.05rem] md:text-[0.875rem]/[1.05rem] tracking-[-0.035rem] uppercase whitespace-pre-line">
           {t("stats", { count: projects.length })}

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { experience, formatPeriod, projects } from "@/lib/work";
+import LetterRise from "@/components/ui/LetterRise";
 
 
 const eyebrow =
@@ -17,7 +18,7 @@ export default function Work() {
       {/* header */}
       <div className="flex flex-col gap-6 border-b border-[#6D6C6A] pb-8 md:flex-row md:items-end md:justify-between md:gap-8 md:pb-15">
         <h1 className="text-[#0A0A0A] text-[3rem]/[2.5rem] md:text-[5.625rem]/[4.5rem] font-medium tracking-[-0.0313rem] uppercase">
-          {t("title")}
+          <LetterRise>{t("title")}</LetterRise>
         </h1>
         <p className={`${eyebrow} md:text-center whitespace-pre-line`}>
           {t("stats", {

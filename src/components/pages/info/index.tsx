@@ -3,6 +3,7 @@ import { Link } from "@/i18n/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { certificates, education, formatMonth, formatPeriod } from "@/lib/work";
+import LetterRise from "@/components/ui/LetterRise";
 
 const skills = [
   { id: "languages", items: "JavaScript, TypeScript, HTML, CSS" },
@@ -51,7 +52,7 @@ export default function InfoPage() {
     <main className="flex flex-col gap-12 px-5 pb-10 pt-24 md:gap-20 md:px-10 md:pb-15 md:pt-32">
       {/* header */}
       <div className="flex flex-col gap-6 border-b border-[#6D6C6A] pb-8 md:flex-row md:items-end md:justify-between md:gap-8 md:pb-15">
-        <h1 className={sectionTitle}>{t("title")}</h1>
+        <h1 className={sectionTitle}><LetterRise>{t("title")}</LetterRise></h1>
         <p className={`${eyebrow} md:text-center whitespace-pre-line`}>
           {t("facts")}
         </p>
@@ -100,7 +101,7 @@ export default function InfoPage() {
       {/* skills */}
       <section aria-labelledby="skills-title" className="flex flex-col gap-6">
         <h2 id="skills-title" className={sectionTitle}>
-          {t("skills")}
+          <LetterRise>{t("skills")}</LetterRise>
         </h2>
         <div>
           {skills.map((s, i) => (
@@ -124,7 +125,7 @@ export default function InfoPage() {
         aria-labelledby="education-title"
         className="flex flex-col gap-6">
         <h2 id="education-title" className={sectionTitle}>
-          {t("education")}
+          <LetterRise>{t("education")}</LetterRise>
         </h2>
         <div>
           {education.map((e, i) => (

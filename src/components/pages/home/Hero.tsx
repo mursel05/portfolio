@@ -3,6 +3,7 @@ import { EMAIL, socials } from "@/lib/info";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import LocaleSwitcher from "@/components/layout/LocaleSwitcher";
+import LetterRise from "@/components/ui/LetterRise";
 
 const nav = [
   { key: "work", href: "/work" },
@@ -28,7 +29,7 @@ const Hero = () => {
   const locale = useLocale();
 
   return (
-    <section className="relative w-full min-h-svh overflow-hidden flex flex-col text-white">
+    <section className="on-dark relative w-full min-h-svh overflow-hidden flex flex-col text-white">
       <Image
         src="/images/bg-hero.png"
         alt=""
@@ -53,8 +54,9 @@ const Hero = () => {
         style={{
           fontSize: `clamp(4rem, ${HEADING_VW[locale] ?? 15.5}vw, 15.625rem)`,
         }}>
-        {t("greeting")}
-        <br className="md:hidden" /> {t("name")}
+        <LetterRise stagger={0.04} delay={0.15}>
+          {`${t("greeting")} ${t("name")}`}
+        </LetterRise>
       </h1>
 
       <div className="relative mt-auto px-5 md:px-10 pb-10 md:pb-16 grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-10">

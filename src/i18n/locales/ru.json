@@ -11,6 +11,7 @@
   },
   "common": {
     "sayHello": "Написать мне",
+    "cta": "Обсудим",
     "navigate": "Навигация",
     "social": "Соцсети",
     "phone": "Телефон",
@@ -18,8 +19,6 @@
     "top": "наверх",
     "role": "Software Engineer",
     "present": "Сейчас",
-    "letsBuild": "Давайте создадим",
-    "somethingTogether": "что-то вместе",
     "openTo": "Открыт к новым проектам,\nсотрудничеству и\nfull-stack вакансиям."
   },
   "hero": {

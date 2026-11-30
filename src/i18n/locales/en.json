@@ -11,6 +11,7 @@
   },
   "common": {
     "sayHello": "Say hello",
+    "cta": "Let's talk",
     "navigate": "Navigate",
     "social": "Social",
     "phone": "Phone",
@@ -18,8 +19,6 @@
     "top": "top",
     "role": "Software Engineer",
     "present": "Present",
-    "letsBuild": "Let's build",
-    "somethingTogether": "something together",
     "openTo": "Open to new projects,\ncollaborations and\nfull-stack roles."
   },
   "hero": {
