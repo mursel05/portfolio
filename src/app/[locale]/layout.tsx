@@ -21,6 +21,12 @@ import {
 
 const GA_ID = "G-B32WTL1HDH";
 
+/**
+ * Runs before first paint: flags the agent-build intro (see BuildIntro) for the first home-page
+ * visit of a session, unless the user prefers reduced motion or the page opened scrolled down.
+ */
+const INTRO_SCRIPT = `try{var p=location.pathname.replace(/\\/+$/,"");if((p===""||p==="/az"||p==="/ru")&&!sessionStorage.getItem("intro-seen")&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&window.scrollY<40){document.documentElement.dataset.intro="running"}}catch(e){}`;
+
 export async function generateMetadata({
   params,
 }: {
@@ -87,8 +93,13 @@ export default async function LocaleLayout({
   const messages = await getMessages({ locale });
 
   return (
-    <html lang={locale} className={`${antonSc.variable} ${oswald.variable} ${geist.variable}`}>
+    // suppressHydrationWarning: the inline script below may add data-intro to <html> before hydration.
+    <html
+      lang={locale}
+      className={`${antonSc.variable} ${oswald.variable} ${geist.variable}`}
+      suppressHydrationWarning>
       <body className="flex">
+        <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: jsonLdString(personJsonLd(locale)) }}

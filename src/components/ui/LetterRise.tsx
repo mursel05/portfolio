@@ -70,21 +70,33 @@ export default function LetterRise({
           line.style.clipPath = `inset(-${fs}px -${0.3 * fs}px -${below}px -${0.3 * fs}px)`;
         }
 
-        return gsap.from(self.chars, {
+        // Inside an element the build intro hasn't revealed yet: hold until its box is drawn.
+        const host = el.closest<HTMLElement>("[data-build]");
+        const waiting =
+          !!host &&
+          document.documentElement.dataset.intro === "running" &&
+          !host.dataset.revealed;
+
+        const tween = gsap.from(self.chars, {
+          paused: waiting,
           y: lh * 0.5 + below + fs * 0.6,
           opacity: 0,
           duration,
           delay,
           ease: "expo.out",
           stagger,
-          scrollTrigger: {
-            trigger: el,
-            start: "top 92%",
-            toggleActions: replay
-              ? "play none none reset"
-              : "play none none none",
-          },
+          scrollTrigger: waiting
+            ? undefined
+            : {
+                trigger: el,
+                start: "top 92%",
+                toggleActions: replay
+                  ? "play none none reset"
+                  : "play none none none",
+              },
         });
+        if (waiting) host.addEventListener("build:reveal", () => tween.play(), { once: true });
+        return tween;
       },
     });
 

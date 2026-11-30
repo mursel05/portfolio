@@ -1,5 +1,5 @@
 import { Link } from "@/i18n/navigation";
-import { EMAIL, socials } from "@/lib/info";
+import { CV_URL, EMAIL, socials } from "@/lib/info";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import LocaleSwitcher from "@/components/layout/LocaleSwitcher";
@@ -29,9 +29,10 @@ const Hero = () => {
   const locale = useLocale();
 
   return (
-    <section className="on-dark relative w-full min-h-svh overflow-hidden flex flex-col text-white">
+    <section className="on-dark relative w-full bg-[#0A0A0A] min-h-svh overflow-hidden flex flex-col text-white">
+      <div data-build="1" className="absolute inset-0">
       <Image
-        src="/images/bg-hero.png"
+        src="/images/bg-hero.jpg"
         alt=""
         fill
         priority
@@ -45,12 +46,13 @@ const Hero = () => {
         sizes="100vw"
         className="object-cover opacity-5"
       />
+      </div>
 
       <LocaleSwitcher
         className={`${bar} absolute right-5 top-5 z-10 md:right-10 md:top-7`}
       />
 
-      <h1 className="relative px-5 md:px-10 pt-24 md:pt-30 font-anton uppercase text-[#F3F0EC] leading-20 tracking-[-0.02em]"
+      <h1 data-build="2" className="relative px-5 md:px-10 pt-24 md:pt-30 font-anton uppercase text-[#F3F0EC] leading-20 tracking-[-0.02em]"
         style={{
           fontSize: `clamp(4rem, ${HEADING_VW[locale] ?? 15.5}vw, 15.625rem)`,
         }}>
@@ -60,24 +62,29 @@ const Hero = () => {
       </h1>
 
       <div className="relative mt-auto px-5 md:px-10 pb-10 md:pb-16 grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-10">
-        <p className={`${small} whitespace-pre-line`}>
+        <p data-build="3" className={`${small} whitespace-pre-line`}>
           {t("intro")}
         </p>
-        <p lang="en" className={`${small} whitespace-pre-line md:text-center`}>
+        <p data-build="4" lang="en" className={`${small} whitespace-pre-line md:text-center`}>
           {
             "Node.js · NestJS · TypeScript\nPostgreSQL · Prisma · Redis\nReact · Next.js · Docker"
           }
         </p>
-        <p className={`${small} whitespace-pre-line md:text-end`}>
+        <p data-build="5" className={`${small} whitespace-pre-line md:text-end`}>
           {t("background")}
         </p>
       </div>
 
       <div className="relative px-5 md:px-10 w-full">
-        <div className="py-5 md:py-7 flex flex-col gap-4 md:flex-row md:items-center md:justify-between border-t border-white">
-          <a href={`mailto:${EMAIL}`} className={bar}>
-            {tc("sayHello")}
-          </a>
+        <div data-build="6" className="py-5 md:py-7 flex flex-col gap-4 md:flex-row md:items-center md:justify-between border-t border-white">
+          <div className="flex items-center gap-6 md:gap-8">
+            <a href={`mailto:${EMAIL}`} className={bar}>
+              {tc("sayHello")}
+            </a>
+            <a href={CV_URL} target="_blank" rel="noopener" className={bar}>
+              {tc("cv")} ↗
+            </a>
+          </div>
 
           <div className="flex flex-wrap items-center gap-x-4 md:gap-x-8 gap-y-2">
             {socials.map((s, i) => (

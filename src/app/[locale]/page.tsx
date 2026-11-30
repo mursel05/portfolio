@@ -1,4 +1,5 @@
 import Footer from "@/components/layout/Footer";
+import BuildIntro from "@/components/layout/BuildIntro";
 import Hero from "@/components/pages/home/Hero";
 import Projects from "@/components/pages/home/Projects";
 import Services from "@/components/pages/home/Services";
@@ -24,6 +25,7 @@ export async function generateMetadata({
 const HomePage = () => {
   return (
     <div className="w-full min-w-0">
+      <BuildIntro />
       <Hero />
       <Projects />
       <Services />
