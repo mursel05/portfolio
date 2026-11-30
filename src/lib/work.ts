@@ -61,11 +61,11 @@ export const education = [
 ] as const;
 
 export const certificates = [
-  { id: "codedamn", issuer: "Codedamn", date: "2023-11" },
-  { id: "restApi", issuer: "HackerRank", date: "2023-10" },
-  { id: "figma", issuer: "Coursera", date: "2023-10" },
-  { id: "javascript", issuer: "HackerRank", date: "2023-10" },
-  { id: "frontend", issuer: "Matrix", date: "2023-08" },
+  { id: "codedamn", issuer: "Codedamn", date: "2023-11", url: "https://drive.google.com/file/d/1aqF9JN2NC56NPUMrKP6GGNqNvUBt57__/view" },
+  { id: "restApi", issuer: "HackerRank", date: "2023-10", url: "https://drive.google.com/file/d/1ax3jsyXZxRwTu9hKFLFAULgz2AmYqkc0/view" },
+  { id: "figma", issuer: "Coursera", date: "2023-10", url: "https://drive.google.com/file/d/1GDEvE22vGN05_pT4CGkXlZWD8IAiaV5c/view" },
+  { id: "javascript", issuer: "HackerRank", date: "2023-10", url: "https://drive.google.com/file/d/1TsCf_Lx8cXW71EQKMr1NgodIZV0I8Bdq/view" },
+  { id: "frontend", issuer: "Matrix", date: "2023-08", url: "https://drive.google.com/file/d/1Tmuzcy5Nb7rl8IEjKBYlrYATD3s5L-zj/view" },
 ] as const;
 
 /** Formats "YYYY-MM" as a short month + year in the given locale, e.g. "Feb 2026". */

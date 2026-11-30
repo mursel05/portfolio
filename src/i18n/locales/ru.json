@@ -157,7 +157,8 @@
       "native": "Родной",
       "upperIntermediate": "Выше среднего",
       "elementary": "Начальный"
-    }
+    },
+    "viewCertificate": "Открыть сертификат: {name} (в новой вкладке)"
   },
   "contact": {
     "title": "Контакты",

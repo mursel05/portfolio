@@ -157,7 +157,8 @@
       "native": "Native",
       "upperIntermediate": "Upper-Intermediate",
       "elementary": "Elementary"
-    }
+    },
+    "viewCertificate": "View certificate: {name} (opens in a new tab)"
   },
   "contact": {
     "title": "Contact",

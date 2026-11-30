@@ -157,7 +157,8 @@
       "native": "Ana dili",
       "upperIntermediate": "Orta səviyyədən yuxarı",
       "elementary": "Başlanğıc"
-    }
+    },
+    "viewCertificate": "Sertifikata bax: {name} (yeni pəncərədə açılır)"
   },
   "contact": {
     "title": "Əlaqə",

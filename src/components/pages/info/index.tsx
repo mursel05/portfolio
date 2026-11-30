@@ -179,9 +179,14 @@ export default function InfoPage() {
                 key={c.id}
                 className="flex items-start justify-between gap-4 border-b border-[#D7D9DB] py-4">
                 <div className="flex min-w-0 flex-col gap-1">
-                  <p className="text-[#0A0A0A] text-[1rem]/[1.375rem] font-medium">
+                  <a
+                    href={c.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={t("viewCertificate", { name: t(`certificateNames.${c.id}`) })}
+                    className="self-start text-[#0A0A0A] text-[1rem]/[1.375rem] font-medium underline decoration-[#ADADAD] decoration-1 underline-offset-4 transition-colors duration-300 hover:decoration-[#0A0A0A]">
                     {t(`certificateNames.${c.id}`)}
-                  </p>
+                  </a>
                   <p
                     lang="en"
                     className="text-[#ADADAD] text-[0.75rem]/[1.05rem] md:text-[0.875rem]/[1.05rem] font-medium tracking-[-0.035rem] uppercase">

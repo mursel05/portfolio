@@ -18,7 +18,7 @@ const HOOK_SVG =
   '<path d="M12 9c-3 0-5.6 1.6-6.6 4.6"/><path d="M12 9c3 0 5.6 1.6 6.6 4.6"/></g></svg>';
 
 const HOOK = 26; // rendered hook size (px); the rope ties on at the bottom centre
-const EMBED = 4; // px the tip goes past the top edge when it strikes
+const EMBED = 4; // px the tail rises past "tip at the edge": the drawn tip ends ~1px into the edge
 const PULL = 1.4; // seconds of scroll
 const N = 30; // rope points
 const GRAVITY = 1800; // px/s²
@@ -130,6 +130,15 @@ export function hookToTop(origin: Element | null) {
   };
 
   let flying = false;
+  let lastDeg = 0;
+  // during the pull the rope's far end winches up toward the hook, in step with the scroll
+  const pull = { active: false, from: 0, anchorFrom: 0 };
+  const winch = () => {
+    if (!pull.active) return;
+    const progress = pull.from > 0 ? Math.min(1, Math.max(0, 1 - window.scrollY / pull.from)) : 1;
+    const target = HOOK + 70; // stop a little below the hook
+    anchor.y = pull.anchorFrom + (target - pull.anchorFrom) * progress;
+  };
 
   const simulate = (dt: number) => {
     const dist = Math.hypot(tail.x - anchor.x, tail.y - anchor.y);
@@ -254,17 +263,21 @@ export function hookToTop(origin: Element | null) {
     }
   };
 
+  let lockedDeg: number | null = null;
   const drawHook = () => {
-    // the hook points away from the rope, so it leads in flight and hangs naturally afterwards
+    // the hook points away from the rope, so it leads in flight and hangs naturally afterwards;
+    // once released its angle is frozen (the rope whipping up past it must not flip it over)
     const dx = tail.x - pts[2].x;
     const dy = tail.y - pts[2].y;
-    const deg = Math.hypot(dx, dy) > 0.5 ? (Math.atan2(dx, -dy) * 180) / Math.PI : 0;
+    const deg = lockedDeg ?? (Math.hypot(dx, dy) > 0.5 ? (Math.atan2(dx, -dy) * 180) / Math.PI : 0);
+    lastDeg = deg;
     hookEl.style.transform = `translate(${tail.x - HOOK / 2}px, ${tail.y - HOOK}px) rotate(${deg}deg)`;
     hookEl.style.opacity = String(ctl.alpha);
   };
 
   const tick = (_time: number, deltaMs: number) => {
     const dt = Math.min((deltaMs / 1000) * speed, 1 / 30);
+    winch();
     simulate(dt / 2);
     simulate(dt / 2);
     if (flying && Math.random() < 0.9) spark(tail.x, tail.y, Math.PI / 2 + rand(-0.5, 0.5), rand(60, 220), rand(0.2, 0.4), rand(1, 2));
@@ -288,6 +301,7 @@ export function hookToTop(origin: Element | null) {
 
   const release = () => {
     // the far end lets go: the rope whips up into the hook, prongs fold, the hook drops away
+    lockedDeg = lastDeg;
     anchorPinned = false;
     releasedLength = Math.hypot(tail.x - anchor.x, tail.y - anchor.y);
     if (prongs) prongs.style.transform = "scaleX(0.55)";
@@ -312,13 +326,20 @@ export function hookToTop(origin: Element | null) {
       if (prongs) prongs.style.transform = "scaleX(1.15)";
     })
     // recoil, then the hook sits in the edge; the rope keeps its momentum and goes slack
-    .to(tail, { y: caught + 8, duration: 0.06, ease: "power1.out" })
-    .to(tail, { y: caught + 2, duration: 0.3, ease: "back.out(2.5)" })
+    .to(tail, { y: caught + 6, duration: 0.06, ease: "power1.out" })
+    .to(tail, { y: caught, duration: 0.3, ease: "back.out(2.5)" })
     .add(() => {
       if (prongs) prongs.style.transform = "scaleX(1)";
     })
     // let it swing for a beat, then haul it taut
     .to(ctl, { slack: 0.995, duration: 0.3, ease: "power2.in" }, "+=0.35")
-    .to(tail, { y: caught + 5, duration: 0.12, ease: "power1.out" }, "<0.2")
-    .add(() => scrollToTop(PULL / speed, release));
+    .add(() => {
+      pull.from = window.scrollY;
+      pull.anchorFrom = anchor.y;
+      pull.active = true;
+      scrollToTop(PULL / speed, () => {
+        pull.active = false;
+        release();
+      });
+    });
 }
