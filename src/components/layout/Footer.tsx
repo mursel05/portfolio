@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 import { CV_URL, EMAIL, PHONE, socials } from "@/lib/info";
 import { NAME } from "@/lib/seo";
 import LetterRise from "@/components/ui/LetterRise";
+import { hookToTop } from "@/lib/hookToTop";
 import { noteAt, playNote } from "@/lib/sound";
 
 const nav = [
@@ -135,7 +136,7 @@ const Footer = () => {
         <p className={`${label} hidden md:block`}>{t("role")}</p>
         <button
           type="button"
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          onClick={(e) => hookToTop(e.currentTarget.querySelector("svg"))}
           className={`${linkClass} flex cursor-pointer items-center gap-2`}>
           {t("top")}
           <ArrowUp size={16} />
