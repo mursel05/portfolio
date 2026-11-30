@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { experience, formatPeriod, projects } from "@/lib/work";
 import LetterRise from "@/components/ui/LetterRise";
@@ -40,21 +41,33 @@ export default function Work() {
         <div className="grid grid-cols-1 gap-x-6 gap-y-12 md:grid-cols-2 md:gap-y-15">
           {projects.map((p, i) => (
             <article key={p.name} className="group flex flex-col gap-4">
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#D7D9DB]">
+              <div className="overflow-hidden border border-[#D7D9DB] bg-[#ECEBE8]">
+                <div aria-hidden className="flex items-center gap-3 border-b border-[#D7D9DB] px-3 py-2">
+                  <span className="flex gap-1.5">
+                    <span className="size-2 rounded-full bg-[#ADADAD]" />
+                    <span className="size-2 rounded-full bg-[#ADADAD]" />
+                    <span className="size-2 rounded-full bg-[#ADADAD]" />
+                  </span>
+                  <span lang="en" className="truncate font-mono text-[0.6875rem] text-[#6D6C6A]">
+                    {p.url.replace(/^https?:\/\//, "")}
+                  </span>
+                </div>
+              <div className="relative aspect-[2/1] w-full overflow-hidden bg-[#D7D9DB]">
                 <Image
                   src={p.image1}
                   alt={tp("screenshot", { name: p.name, n: 1 })}
                   fill
                   sizes="(min-width: 768px) 50vw, 100vw"
-                  className="object-cover transition-opacity duration-500 group-hover:opacity-0"
+                  className="object-cover object-top transition-opacity duration-500 group-hover:opacity-0"
                 />
                 <Image
                   src={p.image2}
                   alt={tp("screenshot", { name: p.name, n: 2 })}
                   fill
                   sizes="(min-width: 768px) 50vw, 100vw"
-                  className="object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                  className="object-cover object-top opacity-0 transition-opacity duration-500 group-hover:opacity-100"
                 />
+              </div>
               </div>
 
               <div className="flex items-start justify-between gap-4 border-b border-[#D7D9DB] pb-4">
@@ -63,7 +76,18 @@ export default function Work() {
                   <h3
                     lang="en"
                     className="text-[#0A0A0A] text-[1.5rem]/[1.75rem] md:text-[2rem]/[2.25rem] font-medium tracking-[-0.0625rem] uppercase">
-                    {p.name}
+                    <a
+                      href={p.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={tp("visit", { name: p.name })}
+                      className="group/link inline-flex items-center gap-1.5 transition-opacity duration-300 hover:opacity-60">
+                      {p.name}
+                      <ArrowUpRight
+                        aria-hidden
+                        className="size-[0.8em] shrink-0 transition-transform duration-300 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
+                      />
+                    </a>
                   </h3>
                 </div>
                 <p className={`${eyebrow} text-end`}>

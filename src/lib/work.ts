@@ -3,6 +3,7 @@
 export const projects = [
   {
     id: "morninx",
+    url: "https://morninx.az",
     name: "Morninx",
     stack: "Next.js · Tailwind CSS · Three.js · GSAP",
     image1: "/images/morninx-1.png",
@@ -10,6 +11,7 @@ export const projects = [
   },
   {
     id: "3ssay",
+    url: "https://3ssay.tech",
     name: "3ssay",
     stack: "Next.js · TypeScript · NestJS · Prisma · PostgreSQL · Paddle",
     image1: "/images/3ssay-1.png",
@@ -17,6 +19,7 @@ export const projects = [
   },
   {
     id: "jeff",
+    url: "https://jeff.az",
     name: "Jeff",
     stack: "Next.js · NestJS · PostgreSQL · Redis",
     image1: "/images/jeff-1.png",
@@ -24,6 +27,7 @@ export const projects = [
   },
   {
     id: "hiri",
+    url: "https://hiri.az",
     name: "Hiri",
     stack: "React · Next.js · Tailwind CSS",
     image1: "/images/hiri-1.png",
@@ -31,6 +35,7 @@ export const projects = [
   },
   {
     id: "storo",
+    url: "https://storo.az",
     name: "Storo",
     stack:
       "Next.js · NestJS · TypeScript · Prisma · PostgreSQL · Redis · Tailwind CSS · GSAP",

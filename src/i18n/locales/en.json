@@ -12,6 +12,7 @@
   "common": {
     "sayHello": "Say hello",
     "cta": "Let's talk",
+    "cv": "CV",
     "navigate": "Navigate",
     "social": "Social",
     "phone": "Phone",
@@ -30,6 +31,7 @@
   "projects": {
     "title": "Projects",
     "screenshot": "{name} screenshot {n}",
+    "visit": "Visit {name} (opens in a new tab)",
     "items": {
       "morninx": {
         "type": "Company website",
@@ -127,6 +129,7 @@
     "about": "About",
     "summary": "Full-stack developer designing and building scalable web and mobile applications. I build backend services and REST APIs with Node.js, NestJS, Express and TypeScript, handle authentication, authorization and database design with PostgreSQL and Prisma, and ship responsive interfaces with React, Next.js, Angular, Ionic and Svelte. Focused on clean architecture, maintainable code and performance.",
     "getInTouch": "Get in touch",
+    "viewCv": "View CV",
     "skills": "Skills",
     "skillGroups": {
       "languages": "Languages",
@@ -204,5 +207,10 @@
       "title": "Contact",
       "description": "Contact Mursal Haxverdiyev about full-stack roles, freelance projects or collaborations. Email, phone, LinkedIn and GitHub."
     }
+  },
+  "intro": {
+    "agents": "agents",
+    "layers": "layers",
+    "skip": "Skip"
   }
 }

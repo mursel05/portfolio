@@ -4,7 +4,7 @@ import { useLayoutEffect, useRef } from "react";
 import { Link } from "@/i18n/navigation";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { EMAIL, PHONE, socials } from "@/lib/info";
+import { CV_URL, EMAIL, PHONE, socials } from "@/lib/info";
 import { NAME } from "@/lib/seo";
 import LetterRise from "@/components/ui/LetterRise";
 
@@ -71,6 +71,9 @@ const Footer = () => {
                 {tn(n.key)}
               </Link>
             ))}
+            <a href={CV_URL} target="_blank" rel="noopener" className={linkClass}>
+              {t("cv")} ↗
+            </a>
           </div>
         </div>
 

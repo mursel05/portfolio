@@ -12,6 +12,7 @@
   "common": {
     "sayHello": "Salam yaz",
     "cta": "Danışaq",
+    "cv": "CV",
     "navigate": "Keçidlər",
     "social": "Sosial",
     "phone": "Telefon",
@@ -30,6 +31,7 @@
   "projects": {
     "title": "Layihələr",
     "screenshot": "{name}, ekran görüntüsü {n}",
+    "visit": "{name} saytına keç (yeni pəncərədə açılır)",
     "items": {
       "morninx": {
         "type": "Şirkət saytı",
@@ -127,6 +129,7 @@
     "about": "Haqqımda",
     "summary": "Miqyaslana bilən veb və mobil tətbiqlər dizayn edib quran full-stack developerəm. Node.js, NestJS, Express və TypeScript ilə backend servisləri və REST API-lər qururam, PostgreSQL və Prisma ilə autentifikasiya, avtorizasiya və verilənlər bazası dizaynını həll edirəm, React, Next.js, Angular, Ionic və Svelte ilə adaptiv interfeyslər hazırlayıram. Təmiz arxitektura, rahat saxlanılan kod və performansa fokuslanıram.",
     "getInTouch": "Əlaqə saxla",
+    "viewCv": "CV-yə bax",
     "skills": "Bacarıqlar",
     "skillGroups": {
       "languages": "Dillər",
@@ -204,5 +207,10 @@
       "title": "Əlaqə",
       "description": "Full-stack vakansiyalar, frilans layihələr və ya əməkdaşlıq üçün Mürsəl Haxverdiyevlə əlaqə. E-poçt, telefon, LinkedIn və GitHub."
     }
+  },
+  "intro": {
+    "agents": "agent",
+    "layers": "qat",
+    "skip": "Keç"
   }
 }

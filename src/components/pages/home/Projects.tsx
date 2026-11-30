@@ -115,12 +115,17 @@ const Projects = () => {
             ref={trackRef}
             className="flex flex-col items-center gap-(--gap) pt-[calc(var(--list-h)/2-0.5rem)] pb-[calc(var(--list-h)/2-0.5rem)] will-change-transform">
             {projects.map((p, i) => (
-              <span
+              <a
                 key={p.name}
-                className="font-medium text-[0.9375rem]/[1rem] tracking-[-0.0313rem] transition-colors duration-300"
+                href={p.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={t("visit", { name: p.name })}
+                className="pointer-events-auto inline-flex items-center gap-1 font-medium text-[0.9375rem]/[1rem] tracking-[-0.0313rem] underline-offset-4 transition-colors duration-300 hover:underline"
                 style={{ color: i === active ? "#212325" : "#ADADAD" }}>
                 {p.name}
-              </span>
+                {i === active && <span aria-hidden>↗</span>}
+              </a>
             ))}
           </div>
         </div>

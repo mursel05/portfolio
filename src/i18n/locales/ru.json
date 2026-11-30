@@ -12,6 +12,7 @@
   "common": {
     "sayHello": "Написать мне",
     "cta": "Обсудим",
+    "cv": "Резюме",
     "navigate": "Навигация",
     "social": "Соцсети",
     "phone": "Телефон",
@@ -30,6 +31,7 @@
   "projects": {
     "title": "Проекты",
     "screenshot": "{name}, скриншот {n}",
+    "visit": "Открыть сайт {name} (в новой вкладке)",
     "items": {
       "morninx": {
         "type": "Сайт компании",
@@ -127,6 +129,7 @@
     "about": "Обо мне",
     "summary": "Full-stack разработчик, проектирую и создаю масштабируемые веб- и мобильные приложения. Пишу бэкенд-сервисы и REST API на Node.js, NestJS, Express и TypeScript, занимаюсь аутентификацией, авторизацией и проектированием баз данных на PostgreSQL и Prisma, делаю адаптивные интерфейсы на React, Next.js, Angular, Ionic и Svelte. Фокус на чистой архитектуре, поддерживаемом коде и производительности.",
     "getInTouch": "Связаться",
+    "viewCv": "Смотреть резюме",
     "skills": "Навыки",
     "skillGroups": {
       "languages": "Языки",
@@ -204,5 +207,10 @@
       "title": "Контакты",
       "description": "Связаться с Mursal Haxverdiyev по поводу full-stack вакансий, фриланс-проектов или сотрудничества. Email, телефон, LinkedIn и GitHub."
     }
+  },
+  "intro": {
+    "agents": "агентов",
+    "layers": "слоёв",
+    "skip": "Пропустить"
   }
 }
