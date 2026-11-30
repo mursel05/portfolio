@@ -20,13 +20,18 @@
     "top": "yuxarı",
     "role": "Proqram mühəndisi",
     "present": "İndi",
-    "openTo": "Yeni layihələrə,\nəməkdaşlıqlara və\nfull-stack vakansiyalara açığam."
+    "openTo": "Uzaqdan full-stack vakansiyalarına\nvə frilans layihələrə açığam.",
+    "source": "Bu saytın mənbə kodu"
   },
   "hero": {
     "greeting": "Salam, mən",
     "name": "Mürsəl",
-    "intro": "REST API və verilənlər bazasından\nsürətli, əlçatan interfeyslərə qədər\nmiqyaslana bilən veb tətbiqlər qururam.",
-    "background": "Proqram mühəndisi.\nƏvvəllər MICROSOL, TOGETECH,\nSHI STUDIO, PREPARE.SH və SABAH.HUB."
+    "intro": "Veb məhsulları başdan sona qururam:\nNestJS API-lər, PostgreSQL\nvə sürətli Next.js interfeyslər.",
+    "background": "Proqram mühəndisi.\nƏvvəllər MICROSOL, TOGETECH,\nSHI STUDIO, PREPARE.SH və SABAH.HUB.",
+    "tagline": "Full-stack developer · Uzaqdan işə açığam",
+    "timezone": "Bakı · UTC+4 · Avropa iş saatları ilə üst-üstə düşür",
+    "emailMe": "Mənə yaz",
+    "viewCv": "CV-yə bax"
   },
   "projects": {
     "title": "Layihələr",
@@ -35,99 +40,89 @@
     "items": {
       "morninx": {
         "type": "Şirkət saytı",
-        "description": "Three.js ilə interaktiv 3D model, bütün səhifə GSAP ilə animasiyalı."
+        "description": "Three.js ilə interaktiv 3D model, bütün bölmələr GSAP ilə scroll animasiyalıdır."
       },
       "3ssay": {
         "type": "Süni intellektlə esse qiymətləndirmə platforması",
-        "description": "Esseləri süni intellektlə qiymətləndirir: bal və ətraflı rəy verir."
+        "description": "Azərbaycan dilində esseləri Gemini ilə qiymətləndirir və ətraflı rəy verir. NestJS API, PostgreSQL, Paddle ödənişləri."
       },
       "jeff": {
-        "type": "Şirkət saytı",
-        "description": "Next.js üzərində şirkət saytı, NestJS və PostgreSQL backend ilə."
+        "type": "Ödəniş inteqrasiyalı şirkət saytı",
+        "description": "NestJS və PostgreSQL backend üzərində qurulmuş Next.js saytı, ödəniş inteqrasiyası ilə."
       },
       "hiri": {
-        "type": "Vakansiya və müraciət platforması",
-        "description": "İşəgötürənlərin vakansiya yerləşdirdiyi, namizədlərin müraciət etdiyi platforma."
+        "type": "İş elanları platforması",
+        "description": "İşəgötürənlər vakansiya yerləşdirir, namizədlər müraciət edir. React və Next.js ilə qurulub."
       },
       "storo": {
-        "type": "Rəqəmsal ticarət platforması",
-        "description": "Topdansatıcıları, satıcıları və alıcıları birləşdirən ticarət platforması."
+        "type": "Çoxsatıcılı ticarət platforması",
+        "description": "Alıcı, satıcı, topdansatıcı və admin üçün ayrı tətbiqlər, WebSocket ilə real vaxtda yenilənmələr."
       }
     }
   },
   "services": {
-    "title": "Xidmətlər",
-    "imageAlt": "Xidmətlər",
-    "stats": "Təcrübə: 3+ il\nŞirkətlər: 5\nSeçilmiş layihələr: {count}",
-    "intro": "Veb tətbiqləri başdan sona qururam:\nAPI-lər, verilənlər bazaları və\nonların üzərindəki interfeyslər.",
+    "title": "Nə edirəm",
+    "imageAlt": "Kod yazılmış monitorların qarşısında klaviaturada yazan developer",
+    "stats": "Təcrübə: 3+ il\nŞirkətlər: 5\nLayihələr: {count} canlı",
+    "intro": "Məhsulları başdan sona qururam:\nAPI-lər, məlumatlar və\nonların üzərində interfeyslər.",
     "items": {
       "fullstack": {
-        "title": "Full-stack veb tətbiqlər",
-        "subtitle": "Next.js, NestJS və PostgreSQL",
-        "description": "Verilənlər bazası sxemindən interfeysə qədər tam məhsullar: NestJS backend, Prisma və PostgreSQL, React və Next.js frontend, Paddle və ya Stripe ilə ödəniş inteqrasiyası. 3ssay və Jeff layihələrində olduğu kimi."
+        "title": "Full-stack məhsullar",
+        "subtitle": "Next.js · NestJS · PostgreSQL",
+        "description": "Verilənlər bazası sxemindən hazır interfeysə qədər: NestJS backend, Prisma və PostgreSQL, React və Next.js frontend, Paddle və ya Stripe ilə ödənişlər. Storo, 3ssay və Jeff belə qurulub."
       },
       "backend": {
-        "title": "Backend və REST API",
-        "subtitle": "Node.js, NestJS və Express",
-        "description": "Təmiz, rahat saxlanılan biznes məntiqi olan backend servisləri və RESTful API-lər, JWT əsaslı autentifikasiya və avtorizasiya, üçüncü tərəf inteqrasiyaları."
-      },
-      "databases": {
-        "title": "Verilənlər bazası və modelləşdirmə",
-        "subtitle": "PostgreSQL, MongoDB və Redis",
-        "description": "Relyasiyalı və NoSQL sxem dizaynı, Prisma və TypeORM ilə məlumat təbəqələri, sorğu və məlumat modelinin optimallaşdırılması."
+        "title": "Backend və API-lər",
+        "subtitle": "Node.js · NestJS · PostgreSQL · Redis",
+        "description": "Aydın biznes məntiqli REST və WebSocket API-lər, JWT autentifikasiya və rollar, relyasion və NoSQL məlumat modelləri (PostgreSQL, MongoDB, Redis), xarici servislərlə inteqrasiyalar."
       },
       "frontend": {
-        "title": "Frontend və mobil",
-        "subtitle": "React, Next.js, Angular və Ionic",
-        "description": "React, Next.js, Angular və Svelte ilə adaptiv interfeyslər və təkrar istifadə olunan komponentlər, Ionic ilə kross-platform mobil tətbiqlər. Məlumat və formalar üçün TanStack Query, React Hook Form və Zod."
+        "title": "Frontend və animasiya",
+        "subtitle": "React · Next.js · GSAP · Three.js",
+        "description": "Sürətli, adaptiv interfeyslər və təkrar istifadə olunan komponentlər; məhsula fayda verdiyi yerdə scroll animasiyası və 3D, performansa zərər vermədən. Ionic ilə mobil tətbiqlər."
       },
       "devops": {
         "title": "DevOps və deploy",
-        "subtitle": "Docker, GitHub Actions və Azure",
-        "description": "Docker və Docker Compose ilə konteynerləşdirilmiş tətbiqlər, GitHub Actions ilə CI/CD, Azure-da deploy, lazım olduqda AWS S3 və Firebase."
-      },
-      "animation": {
-        "title": "Animasiya və interaktiv 3D",
-        "subtitle": "GSAP və Three.js",
-        "description": "Performansa zərər vermədən sayta canlılıq qatan, scroll-a bağlı axıcı animasiyalar və interaktiv 3D səhnələr. Morninx-də istifadə olunub."
+        "subtitle": "Docker · GitHub Actions · Nginx",
+        "description": "Docker ilə konteynerləşdirmə, GitHub Actions ilə CI/CD, Nginx, həmçinin Vercel, Azure və VPS üzərində deploy."
       }
     }
   },
   "work": {
     "title": "İşlər",
     "stats": "Layihələr: {projects}\nŞirkətlər: {companies}",
-    "intro": "Seçilmiş layihələr və\nonları harada qurmuşam.",
+    "intro": "Seçilmiş layihələr\nvə onları harada qurduğum.",
     "selected": "Seçilmiş layihələr",
     "experience": "Təcrübə",
     "items": {
       "microsol": {
         "role": "Proqram mühəndisi",
-        "summary": "NestJS və TypeScript ilə backend servisləri və REST API-lər, Prisma və PostgreSQL ilə verilənlər bazası sxemləri və məlumat təbəqələri. TanStack Query, React Hook Form və Zod ilə React və Next.js üzərində production frontendlər, GSAP və Three.js ilə interaktiv təcrübələr."
+        "summary": "NestJS və TypeScript ilə servislər və REST API-lər, Prisma və PostgreSQL ilə məlumat qatı qurdum; TanStack Query, React Hook Form və Zod ilə React/Next.js frontendlər hazırladım. GSAP və Three.js ilə interaktiv həllər əlavə etdim."
       },
       "togetech": {
         "role": "Proqram mühəndisi (Frilans)",
-        "summary": "React, Angular, Ionic və NestJS ilə full-stack veb və mobil tətbiqlər hazırlayan komandaya rəhbərlik etdim. JWT autentifikasiya və avtorizasiyalı REST API-lər, TypeORM ilə PostgreSQL və MongoDB verilənlər bazaları dizayn etdim."
+        "summary": "React, Angular, Ionic və NestJS ilə full-stack veb və mobil tətbiqlər hazırlayan komandaya rəhbərlik etdim. JWT autentifikasiyalı REST API-lər, PostgreSQL və MongoDB məlumat modelləri layihələndirdim."
       },
       "shi": {
         "role": "Proqram mühəndisi (Frilans)",
-        "summary": "Müştərilər üçün React, Next.js və NestJS ilə full-stack veb tətbiqlər: backend servisləri, REST API-lər, JWT autentifikasiya və avtorizasiya, təkrar istifadə olunan frontend komponentləri."
+        "summary": "Müştərilər üçün React, Next.js və NestJS ilə full-stack tətbiqlər qurdum: backend servislər, REST API-lər, autentifikasiya və təkrar istifadə olunan UI komponentləri."
       },
       "prepare": {
         "role": "Proqram mühəndisi",
-        "summary": "React, Svelte və TypeScript ilə full-stack məhsul funksiyaları: API inteqrasiyaları, autentifikasiya axınları və üçüncü tərəf inteqrasiyaları. Docker, Azure və GitHub Actions CI/CD proseslərinə töhfə verdim."
+        "summary": "React, Svelte və TypeScript ilə məhsul funksiyaları hazırladım: API inteqrasiyaları, autentifikasiya axınları və xarici servislər. Docker, Azure və GitHub Actions CI/CD proseslərində iştirak etdim."
       },
       "sabah": {
         "role": "Frontend developer",
-        "summary": "Apartment Management startap məhsulu: UI/UX dizaynerlər və backend developerlərlə birlikdə React, Redux, TypeScript və SASS ilə əlçatan, optimallaşdırılmış interfeyslər."
+        "summary": "Mənzil idarəetməsi startapı üçün React, Redux, TypeScript və SASS ilə əlçatan, optimallaşdırılmış interfeyslər qurdum; dizaynerlər və backend developerlərlə sıx işlədim."
       }
     }
   },
   "info": {
     "title": "Haqqımda",
-    "facts": "Yer: Azərbaycan\nRol: Full-stack developer",
-    "intro": "Bir az özüm haqqında, nədən istifadə\netdiyim və harada oxuduğum.",
+    "facts": "Məkan: Bakı, Azərbaycan (UTC+4)\nRol: Full-stack developer",
+    "intro": "Kim olduğum, nədən istifadə etdiyim\nvə harada oxuduğum.",
     "about": "Haqqımda",
-    "summary": "Miqyaslana bilən veb və mobil tətbiqlər dizayn edib quran full-stack developerəm. Node.js, NestJS, Express və TypeScript ilə backend servisləri və REST API-lər qururam, PostgreSQL və Prisma ilə autentifikasiya, avtorizasiya və verilənlər bazası dizaynını həll edirəm, React, Next.js, Angular, Ionic və Svelte ilə adaptiv interfeyslər hazırlayıram. Təmiz arxitektura, rahat saxlanılan kod və performansa fokuslanıram.",
+    "summary": "Azərbaycandan olan full-stack developerəm. Veb məhsulları başdan sona layihələndirib qururam: NestJS və Node.js backend, PostgreSQL və Redis, React və Next.js interfeyslər, Docker və CI/CD-yə qədər. Aydın arxitektura, saxlanıla bilən kod və sürətli səhifələr mənim üçün vacibdir. Hazırda Rəqəmsal Dövlət üzrə magistratura təhsili alıram və uzaqdan full-stack vakansiyalarına açığam.",
     "getInTouch": "Əlaqə saxla",
     "viewCv": "CV-yə bax",
     "skills": "Bacarıqlar",
@@ -158,16 +153,18 @@
     "languages": "Dillər",
     "languageList": {
       "az": "Azərbaycan dili",
-      "en": "İngilis dili"
+      "en": "İngilis dili",
+      "ru": "Rus dili"
     },
     "levels": {
       "native": "Ana dili",
-      "upperIntermediate": "Orta səviyyədən yuxarı"
+      "upperIntermediate": "Orta səviyyədən yuxarı",
+      "elementary": "Başlanğıc"
     }
   },
   "contact": {
     "title": "Əlaqə",
-    "intro": "Ağlında layihə və ya vakansiya var?\nMesaj göndər.",
+    "intro": "Ağlınızda vakansiya və ya layihə var?\nNə qurduğunuzu və müddəti yazın.",
     "languages": "Dillər",
     "languageValue": "Azərbaycan · İngilis"
   },
@@ -177,7 +174,7 @@
     "email": "E-poçt",
     "emailPlaceholder": "siz@example.com",
     "message": "Mesaj",
-    "messagePlaceholder": "Layihəniz haqqında yazın",
+    "messagePlaceholder": "Vakansiya və ya layihə, həcm, müddət",
     "send": "Mesaj göndər",
     "sending": "Göndərilir...",
     "sent": "Təşəkkürlər, tezliklə cavab verəcəyəm.",
@@ -193,19 +190,19 @@
   "meta": {
     "jobTitle": "Full-Stack Developer",
     "home": {
-      "description": "Mürsəl Haxverdiyev, Node.js, NestJS, PostgreSQL, React və Next.js ilə miqyaslana bilən veb tətbiqlər quran azərbaycanlı full-stack developer."
+      "description": "Mürsəl Haxverdiyev, Azərbaycandan full-stack developer. Next.js, NestJS və PostgreSQL ilə veb məhsulları başdan sona qururam. Uzaqdan işə açığam."
     },
     "work": {
       "title": "İşlər və təcrübə",
-      "description": "Mürsəl Haxverdiyevin seçilmiş layihələri (Morninx, 3ssay, Jeff, Hiri, Storo) və Microsol, TogeTech, SHI Studio, Prepare.sh və Sabah.Hub-da iş təcrübəsi."
+      "description": "Mürsəl Haxverdiyevin canlı layihələri (Storo, 3ssay, Jeff, Hiri, Morninx) və Microsol, TogeTech, SHI Studio, Prepare.sh-da iş təcrübəsi."
     },
     "info": {
       "title": "Haqqımda, bacarıqlar və təhsil",
-      "description": "Mürsəl Haxverdiyev haqqında: Azərbaycanda yaşayan full-stack developer. TypeScript, Node.js, NestJS, React, Next.js və PostgreSQL bacarıqları, təhsil və sertifikatlar."
+      "description": "Mürsəl Haxverdiyev haqqında: Azərbaycanda full-stack developer. TypeScript, NestJS, Next.js, PostgreSQL və Docker bacarıqları, təhsil və sertifikatlar."
     },
     "contact": {
       "title": "Əlaqə",
-      "description": "Full-stack vakansiyalar, frilans layihələr və ya əməkdaşlıq üçün Mürsəl Haxverdiyevlə əlaqə. E-poçt, telefon, LinkedIn və GitHub."
+      "description": "Uzaqdan full-stack vakansiyalar və ya frilans layihələr üçün Mürsəl Haxverdiyevlə əlaqə. E-poçt, telefon, LinkedIn, GitHub və CV."
     }
   },
   "intro": {

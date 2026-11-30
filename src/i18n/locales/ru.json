@@ -20,13 +20,18 @@
     "top": "наверх",
     "role": "Software Engineer",
     "present": "Сейчас",
-    "openTo": "Открыт к новым проектам,\nсотрудничеству и\nfull-stack вакансиям."
+    "openTo": "Открыт к удалённой работе\nfull-stack разработчиком\nи фриланс-проектам.",
+    "source": "Исходный код сайта"
   },
   "hero": {
     "greeting": "Привет, я",
     "name": "Mursal",
-    "intro": "Full-stack разработчик: масштабируемые\nвеб-приложения, от REST API и баз данных\nдо быстрых и доступных интерфейсов.",
-    "background": "Software Engineer.\nРанее Microsol, TogeTech,\nSHI Studio, Prepare.sh и Sabah.Hub."
+    "intro": "Создаю веб-продукты целиком:\nAPI на NestJS, PostgreSQL\nи быстрые интерфейсы на Next.js.",
+    "background": "Инженер-программист.\nРанее MICROSOL, TOGETECH,\nSHI STUDIO, PREPARE.SH и SABAH.HUB.",
+    "tagline": "Full-stack разработчик · Открыт к удалённой работе",
+    "timezone": "Баку · UTC+4 · пересекается с рабочими часами Европы",
+    "emailMe": "Написать мне",
+    "viewCv": "Смотреть резюме"
   },
   "projects": {
     "title": "Проекты",
@@ -35,99 +40,89 @@
     "items": {
       "morninx": {
         "type": "Сайт компании",
-        "description": "Интерактивная 3D-модель на Three.js, вся страница анимирована на GSAP."
+        "description": "Интерактивная 3D-модель на Three.js, все секции анимированы при скролле с помощью GSAP."
       },
       "3ssay": {
         "type": "Платформа оценки эссе с ИИ",
-        "description": "Оценивает эссе с помощью ИИ: ставит баллы и даёт подробный отзыв."
+        "description": "Оценивает эссе на азербайджанском языке с помощью Gemini и даёт подробный разбор. API на NestJS, PostgreSQL, платежи Paddle."
       },
       "jeff": {
-        "type": "Сайт компании",
-        "description": "Сайт компании на Next.js с бэкендом на NestJS и PostgreSQL."
+        "type": "Сайт компании с онлайн-оплатой",
+        "description": "Сайт на Next.js с бэкендом на NestJS и PostgreSQL и интеграцией платежей."
       },
       "hiri": {
-        "type": "Платформа вакансий и откликов",
-        "description": "Платформа, где работодатели публикуют вакансии, а кандидаты откликаются."
+        "type": "Платформа вакансий",
+        "description": "Работодатели публикуют вакансии, кандидаты откликаются. Сделано на React и Next.js."
       },
       "storo": {
-        "type": "Платформа цифровой торговли",
-        "description": "Торговая платформа, объединяющая оптовиков, продавцов и покупателей."
+        "type": "Мультивендорная торговая платформа",
+        "description": "Отдельные приложения для покупателей, продавцов, оптовиков и администраторов, обновления в реальном времени через WebSocket."
       }
     }
   },
   "services": {
-    "title": "Услуги",
-    "imageAlt": "Услуги",
-    "stats": "Опыт: 3+ года\nКомпании: 5\nИзбранные проекты: {count}",
-    "intro": "Создаю веб-приложения целиком:\nAPI, базы данных и\nинтерфейсы поверх них.",
+    "title": "Что я делаю",
+    "imageAlt": "Разработчик печатает на клавиатуре, на мониторах — код",
+    "stats": "Опыт: 3+ года\nКомпании: 5\nПроекты: {count} в продакшене",
+    "intro": "Делаю продукты целиком:\nAPI, данные и\nинтерфейсы поверх них.",
     "items": {
       "fullstack": {
-        "title": "Full-stack веб-приложения",
-        "subtitle": "Next.js, NestJS и PostgreSQL",
-        "description": "Продукты от схемы базы данных до интерфейса: бэкенд на NestJS, Prisma и PostgreSQL, фронтенд на React и Next.js, интеграция платежей через Paddle или Stripe, как в 3ssay и Jeff."
+        "title": "Full-stack продукты",
+        "subtitle": "Next.js · NestJS · PostgreSQL",
+        "description": "От схемы базы данных до готового интерфейса: бэкенд на NestJS, Prisma и PostgreSQL, фронтенд на React и Next.js, платежи через Paddle или Stripe. Так сделаны Storo, 3ssay и Jeff."
       },
       "backend": {
-        "title": "Бэкенд и REST API",
-        "subtitle": "Node.js, NestJS и Express",
-        "description": "Бэкенд-сервисы и RESTful API с чистой, поддерживаемой бизнес-логикой, аутентификацией и авторизацией на JWT и сторонними интеграциями."
-      },
-      "databases": {
-        "title": "Базы данных и моделирование",
-        "subtitle": "PostgreSQL, MongoDB и Redis",
-        "description": "Проектирование реляционных и NoSQL схем, слои доступа к данным на Prisma и TypeORM, оптимизация запросов и моделей данных."
+        "title": "Бэкенд и API",
+        "subtitle": "Node.js · NestJS · PostgreSQL · Redis",
+        "description": "REST и WebSocket API с понятной бизнес-логикой, JWT-аутентификация и роли, реляционные и NoSQL-модели данных (PostgreSQL, MongoDB, Redis), интеграции со сторонними сервисами."
       },
       "frontend": {
-        "title": "Фронтенд и мобильные приложения",
-        "subtitle": "React, Next.js, Angular и Ionic",
-        "description": "Адаптивные интерфейсы и переиспользуемые компоненты на React, Next.js, Angular и Svelte, кроссплатформенные мобильные приложения на Ionic. TanStack Query, React Hook Form и Zod для данных и форм."
+        "title": "Фронтенд и анимация",
+        "subtitle": "React · Next.js · GSAP · Three.js",
+        "description": "Быстрые адаптивные интерфейсы и переиспользуемые компоненты; анимации при скролле и 3D там, где они помогают продукту, без потери производительности. Мобильные приложения на Ionic."
       },
       "devops": {
         "title": "DevOps и деплой",
-        "subtitle": "Docker, GitHub Actions и Azure",
-        "description": "Контейнеризация на Docker и Docker Compose, CI/CD на GitHub Actions, деплой в Azure, при необходимости AWS S3 и Firebase."
-      },
-      "animation": {
-        "title": "Анимация и интерактивное 3D",
-        "subtitle": "GSAP и Three.js",
-        "description": "Плавные анимации при скролле и интерактивные 3D-сцены, которые оживляют сайт без потери производительности. Использовано в Morninx."
+        "subtitle": "Docker · GitHub Actions · Nginx",
+        "description": "Контейнеризация в Docker, CI/CD на GitHub Actions, Nginx, деплой на Vercel, Azure и VPS."
       }
     }
   },
   "work": {
     "title": "Работы",
     "stats": "Проекты: {projects}\nКомпании: {companies}",
-    "intro": "Избранные проекты и\nгде я их создавал.",
+    "intro": "Избранные проекты\nи где я их создавал.",
     "selected": "Избранные проекты",
     "experience": "Опыт",
     "items": {
       "microsol": {
         "role": "Software Engineer",
-        "summary": "Бэкенд-сервисы и REST API на NestJS и TypeScript, схемы баз данных и слои доступа к данным на Prisma и PostgreSQL. Продакшн-фронтенд на React и Next.js с TanStack Query, React Hook Form и Zod, а также интерактив на GSAP и Three.js."
+        "summary": "Разрабатывал сервисы и REST API на NestJS и TypeScript, слой данных на Prisma и PostgreSQL, продакшн-фронтенд на React/Next.js с TanStack Query, React Hook Form и Zod. Добавлял интерактив на GSAP и Three.js."
       },
       "togetech": {
         "role": "Software Engineer (фриланс)",
-        "summary": "Руководил командой, создававшей full-stack веб- и мобильные приложения на React, Angular, Ionic и NestJS. Проектировал REST API с аутентификацией и авторизацией на JWT, базы данных PostgreSQL и MongoDB с TypeORM."
+        "summary": "Руководил командой, создававшей full-stack веб- и мобильные приложения на React, Angular, Ionic и NestJS. Проектировал REST API с JWT-аутентификацией и модели данных на PostgreSQL и MongoDB."
       },
       "shi": {
         "role": "Software Engineer (фриланс)",
-        "summary": "Full-stack веб-приложения для клиентов на React, Next.js и NestJS: бэкенд-сервисы, REST API, аутентификация и авторизация на JWT, переиспользуемые компоненты фронтенда."
+        "summary": "Создавал full-stack приложения для клиентов на React, Next.js и NestJS: бэкенд-сервисы, REST API, аутентификацию и переиспользуемые UI-компоненты."
       },
       "prepare": {
         "role": "Software Engineer",
-        "summary": "Full-stack функции продукта на React, Svelte и TypeScript: интеграции API, сценарии аутентификации и сторонние интеграции. Участвовал в CI/CD на Docker, Azure и GitHub Actions."
+        "summary": "Разрабатывал функции продукта на React, Svelte и TypeScript: интеграции с API, сценарии аутентификации и сторонние сервисы. Участвовал в настройке CI/CD на Docker, Azure и GitHub Actions."
       },
       "sabah": {
         "role": "Frontend-разработчик",
-        "summary": "Стартап-продукт Apartment Management: доступные, оптимизированные интерфейсы на React, Redux, TypeScript и SASS, вместе с UI/UX-дизайнерами и бэкенд-разработчиками."
+        "summary": "Создавал доступные и оптимизированные интерфейсы для стартапа по управлению жильём на React, Redux, TypeScript и SASS в тесной связке с дизайнерами и бэкенд-разработчиками."
       }
     }
   },
   "info": {
     "title": "Обо мне",
-    "facts": "Локация: Азербайджан\nРоль: Full-stack разработчик",
-    "intro": "Немного обо мне, чем я пользуюсь\nи где учился.",
+    "facts": "Локация: Баку, Азербайджан (UTC+4)\nРоль: Full-stack разработчик",
+    "intro": "Кто я, чем пользуюсь\nи где учился.",
     "about": "Обо мне",
-    "summary": "Full-stack разработчик, проектирую и создаю масштабируемые веб- и мобильные приложения. Пишу бэкенд-сервисы и REST API на Node.js, NestJS, Express и TypeScript, занимаюсь аутентификацией, авторизацией и проектированием баз данных на PostgreSQL и Prisma, делаю адаптивные интерфейсы на React, Next.js, Angular, Ionic и Svelte. Фокус на чистой архитектуре, поддерживаемом коде и производительности.",
+    "summary": "Я full-stack разработчик из Азербайджана. Проектирую и создаю веб-продукты целиком: бэкенд на NestJS и Node.js, PostgreSQL и Redis, интерфейсы на React и Next.js, вплоть до Docker и CI/CD. Для меня важны понятная архитектура, поддерживаемый код и быстрые страницы. Сейчас учусь в магистратуре по цифровому управлению и открыт к удалённой работе full-stack разработчиком.",
     "getInTouch": "Связаться",
     "viewCv": "Смотреть резюме",
     "skills": "Навыки",
@@ -158,16 +153,18 @@
     "languages": "Языки",
     "languageList": {
       "az": "Азербайджанский",
-      "en": "Английский"
+      "en": "Английский",
+      "ru": "Русский"
     },
     "levels": {
       "native": "Родной",
-      "upperIntermediate": "Выше среднего"
+      "upperIntermediate": "Выше среднего",
+      "elementary": "Начальный"
     }
   },
   "contact": {
     "title": "Контакты",
-    "intro": "Есть проект или вакансия?\nНапишите мне.",
+    "intro": "Есть вакансия или проект?\nРасскажите, что вы создаёте и в какие сроки.",
     "languages": "Языки",
     "languageValue": "Азербайджанский · Английский"
   },
@@ -177,7 +174,7 @@
     "email": "Email",
     "emailPlaceholder": "you@example.com",
     "message": "Сообщение",
-    "messagePlaceholder": "Расскажите о проекте",
+    "messagePlaceholder": "Вакансия или проект, объём, сроки",
     "send": "Отправить",
     "sending": "Отправка...",
     "sent": "Спасибо, скоро отвечу.",
@@ -193,19 +190,19 @@
   "meta": {
     "jobTitle": "Full-Stack Developer",
     "home": {
-      "description": "Mursal Haxverdiyev, full-stack разработчик из Азербайджана: масштабируемые веб-приложения на Node.js, NestJS, PostgreSQL, React и Next.js."
+      "description": "Mursal Haxverdiyev — full-stack разработчик из Азербайджана. Создаю веб-продукты целиком на Next.js, NestJS и PostgreSQL. Открыт к удалённой работе."
     },
     "work": {
       "title": "Работы и опыт",
-      "description": "Избранные проекты Mursal Haxverdiyev (Morninx, 3ssay, Jeff, Hiri, Storo) и опыт работы в Microsol, TogeTech, SHI Studio, Prepare.sh и Sabah.Hub."
+      "description": "Проекты Mursal Haxverdiyev в продакшене (Storo, 3ssay, Jeff, Hiri, Morninx) и опыт в Microsol, TogeTech, SHI Studio и Prepare.sh."
     },
     "info": {
       "title": "Обо мне, навыки и образование",
-      "description": "О Mursal Haxverdiyev: full-stack разработчик из Азербайджана. Навыки TypeScript, Node.js, NestJS, React, Next.js и PostgreSQL, образование и сертификаты."
+      "description": "О Mursal Haxverdiyev: full-stack разработчик из Азербайджана. Навыки TypeScript, NestJS, Next.js, PostgreSQL и Docker, образование и сертификаты."
     },
     "contact": {
       "title": "Контакты",
-      "description": "Связаться с Mursal Haxverdiyev по поводу full-stack вакансий, фриланс-проектов или сотрудничества. Email, телефон, LinkedIn и GitHub."
+      "description": "Связаться с Mursal Haxverdiyev по поводу удалённой full-stack вакансии или фриланс-проекта. Email, телефон, LinkedIn, GitHub и резюме."
     }
   },
   "intro": {

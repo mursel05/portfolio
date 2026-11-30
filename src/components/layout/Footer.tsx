@@ -4,7 +4,7 @@ import { useLayoutEffect, useRef } from "react";
 import { Link } from "@/i18n/navigation";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { CV_URL, EMAIL, PHONE, socials } from "@/lib/info";
+import { CV_URL, EMAIL, PHONE, SOURCE_URL, socials } from "@/lib/info";
 import { NAME } from "@/lib/seo";
 import LetterRise from "@/components/ui/LetterRise";
 
@@ -124,7 +124,13 @@ const Footer = () => {
         <p lang="en" className={label}>
           © {new Date().getFullYear()} {NAME}
         </p>
-        <p className={`${label} hidden md:block`}>{t("role")}</p>
+        <a
+          href={SOURCE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`${label} hidden transition-colors duration-300 hover:text-[#F3F0EC] md:block`}>
+          {t("source")} ↗
+        </a>
         <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}

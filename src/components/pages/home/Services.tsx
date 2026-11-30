@@ -6,14 +6,7 @@ import { useTranslations } from "next-intl";
 import { projects } from "@/lib/work";
 import LetterRise from "@/components/ui/LetterRise";
 
-const ids = [
-  "fullstack",
-  "backend",
-  "databases",
-  "frontend",
-  "devops",
-  "animation",
-] as const;
+const ids = ["fullstack", "backend", "frontend", "devops"] as const;
 
 const Services = () => {
   const [open, setOpen] = useState(-1);
@@ -34,12 +27,12 @@ const Services = () => {
       </div>
 
       <Image
-        src="/images/service.png"
+        src="/images/service.jpg"
         alt={t("imageAlt")}
-        width={1360}
-        height={370}
+        width={2400}
+        height={1350}
         sizes="100vw"
-        className="h-48 w-full object-cover md:h-72 lg:h-92.5"
+        className="h-48 w-full object-cover object-[center_68%] md:h-72 lg:h-92.5"
       />
 
       <div>

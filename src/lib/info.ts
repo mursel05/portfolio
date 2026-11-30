@@ -8,4 +8,6 @@ export const socials = [
 export const EMAIL = "mursal.haxverdiyev@gmail.com";
 /** Portfolio version of the CV (generated from mursel05/resume). */
 export const CV_URL = "/cv.pdf";
+/** Public source of this site, linked as a code sample. */
+export const SOURCE_URL = "https://github.com/mursel05/portfolio";
 export const PHONE = "+994 50 410 97 19";

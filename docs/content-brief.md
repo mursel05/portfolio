@@ -1,6 +1,6 @@
 # Content brief — mursal.dev (EN · AZ · RU)
 
-Source of truth for every text rewrite. Read with `CLAUDE.md`. Status: **draft, open decisions at the bottom.**
+Source of truth for every text rewrite. Read with `CLAUDE.md`. Status: **applied** (copy rewrite shipped on `feat/copy-and-motion`); keep this file as the rulebook for future edits.
 
 ## 1. Goal
 
@@ -47,7 +47,7 @@ Rules: name + primary keyword in each locale's home title/description and H1 are
 - H1 is currently "Hi, I'm Mursal". Keep the style, but make the role part of the H1 (e.g. visually-same H1 containing name + "Full-Stack Developer"), or a visible role line right under it.
 - Hero intro: what I build + for whom + availability ("open to remote roles and projects", since Microsol ended Nov 2026).
 - Projects: each = what it is (1 line) → what I built (1–2 lines, my role) → stack → **live link**.
-- Services: reframe as "What I do" with outcomes, not tech lists. Merge to 4 items max (Full-stack products · Backend & APIs · Frontend & motion · DevOps & deployment); databases folds into backend.
+- Services: "What I do", 4 items (Full-stack products · Backend & APIs · Frontend & motion · DevOps & deployment). Done.
 - Stats line: keep only verifiable numbers.
 
 **Work (`/work`)**
@@ -65,14 +65,16 @@ Rules: name + primary keyword in each locale's home title/description and H1 are
 
 ## 6. Fact sheet (only these facts may appear)
 
-- Name: Mursal Haxverdiyev (AZ: Mürsəl Haxverdiyev). Based in Azerbaijan.
+- Name: Mursal Haxverdiyev (AZ: Mürsəl Haxverdiyev). Based in Baku, Azerbaijan (UTC+4); overlaps EU working hours. Open to remote full-stack roles and freelance.
 - Titles: Software Engineer (CV/role), Full-Stack Developer (SEO).
 - Experience: Microsol, Software Engineer (Feb 2026 – Nov 2026) · TogeTech, Software Engineer, freelance, led a team (Sep 2025 – Feb 2026) · SHI Studio, freelance (Apr 2025 – Dec 2025) · Prepare.sh, Software Engineer (Jul 2024 – Apr 2025) · Sabah.Hub, Frontend Developer (Apr 2023 – Nov 2024). Total: 3+ years.
 - Education: Bachelor of Computer Science, The Academy of Public Administration under the President of the Republic of Azerbaijan (2022–2026, GPA 95.3/100) · Master of Digital Government, same academy (from Sep 2026).
 - Projects: Storo (storo.az, multi-tenant commerce: buyers/sellers/wholesalers/admin; Next.js, NestJS, Prisma, PostgreSQL, Redis, WebSockets) · 3ssay (3ssay.tech, AI essay evaluation with Gemini, scores + feedback, Paddle payments) · Jeff (jeff.az, company site, Next.js + NestJS + PostgreSQL, payments) · Hiri (hiri.az, job posting + applications) · Morninx (morninx.az, 3D/Three.js + GSAP) · FastChat (fastchat.mursal.dev, real-time chat: messaging, voice messages, video calls, file sharing; Next.js, Node.js + WebSockets, MongoDB, Docker, Nginx, Northflank). Not yet on site.
 - Certificates: as listed in `src/lib/work.ts`.
 - Languages: Azerbaijani (native), English (upper-intermediate), Russian (elementary). RU copy must not imply working in Russian.
-- No metrics (users, revenue, performance %) exist yet. Don't add any until provided.
+- No metrics (users, revenue, performance %). Mursal chose not to publish numbers (Nov 2026): don't add any.
+- Featured project repos are private/client code: no GitHub links for them. The site's own repo (mursel05/portfolio) is linked in the footer as a code sample.
+- FastChat: deliberately NOT featured (decision, Nov 2026).
 
 ## 7. Technical SEO checklist for the rewrite
 

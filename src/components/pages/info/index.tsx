@@ -34,6 +34,7 @@ const skills = [
 const languages = [
   { id: "az", level: "native" },
   { id: "en", level: "upperIntermediate" },
+  { id: "ru", level: "elementary" },
 ] as const;
 
 const eyebrow =
