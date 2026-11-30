@@ -70,7 +70,8 @@ export default function LetterRise({
           line.style.clipPath = `inset(-${fs}px -${0.3 * fs}px -${below}px -${0.3 * fs}px)`;
         }
 
-        // Inside an element the build intro hasn't revealed yet: hold until its box is drawn.
+        // Inside an element the build intro hasn't revealed yet: hold, then land in place when its
+        // box is drawn (the intro types those letters instead of rising them).
         const host = el.closest<HTMLElement>("[data-build]");
         const waiting =
           !!host &&
@@ -95,7 +96,7 @@ export default function LetterRise({
                   : "play none none none",
               },
         });
-        if (waiting) host.addEventListener("build:reveal", () => tween.play(), { once: true });
+        if (waiting) host.addEventListener("build:reveal", () => tween.progress(1), { once: true });
         return tween;
       },
     });

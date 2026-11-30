@@ -7,7 +7,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useTranslations } from "next-intl";
 import { projects } from "@/lib/work";
 import LetterRise from "@/components/ui/LetterRise";
-import { noteAt, playNote } from "@/lib/sound";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -49,8 +48,6 @@ const Projects = () => {
             if (next !== activeRef.current) {
               setSlide({ active: next, prev: activeRef.current });
               activeRef.current = next;
-              // each project is a note of the pentatonic scale (only once sound is enabled by a click)
-              playNote(noteAt(next));
             }
           },
         },

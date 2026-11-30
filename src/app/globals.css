@@ -71,6 +71,32 @@ html[data-intro="running"] [data-build] {
   }
 }
 
+/* BuildIntro typing caret: zero-size box on the baseline so it never shifts the text. */
+.build-caret {
+  display: inline-block;
+  position: relative;
+  width: 0;
+  height: 0;
+  vertical-align: baseline;
+}
+
+.build-caret::after {
+  content: "";
+  position: absolute;
+  left: 0.04em;
+  bottom: -0.12em;
+  width: max(2px, 0.07em);
+  height: 0.9em;
+  background: currentColor;
+  animation: caret-blink 0.9s steps(1) infinite;
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
 /* Projects slide: counter digits and description rise into a mask on each change. */
 @keyframes slide-rise {
   from {

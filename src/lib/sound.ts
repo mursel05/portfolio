@@ -94,14 +94,6 @@ export function playNote(freq: number, { volume = 0.05, duration = 0.9 } = {}) {
   }
 }
 
-/** Short, quiet blip (intro agents). */
-export const playBlip = (i: number) => playNote(noteAt(i + 5), { volume: 0.025, duration: 0.16 });
-
-/** Soft resolving chord (C–E–G–C), lightly arpeggiated. */
-export function playChord() {
-  [0, 2, 3, 5].forEach((n, k) => setTimeout(() => playNote(noteAt(n), { volume: 0.035, duration: 1.6 }), k * 70));
-}
-
 /** A soft, short tick: a triangle blip sweeping down with a fast envelope. */
 export function playClick() {
   if (!isSoundOn()) return;

@@ -3,7 +3,6 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { useTranslations } from "next-intl";
-import { playBlip, playChord } from "@/lib/sound";
 
 /**
  * First-visit intro: a swarm of "agent" cursors draws wireframe boxes over the hero and the real
@@ -80,6 +79,87 @@ function contentRect(el: HTMLElement) {
   return { x, y, w, h };
 }
 
+/**
+ * Typing: an element's characters start hidden and are revealed one by one behind a caret.
+ * LetterRise text reuses its split letters; plain text nodes are split into spans for the duration
+ * and the original nodes are put back afterwards (React keeps owning the same DOM).
+ */
+type Typer = { units: HTMLElement[]; caret: HTMLSpanElement; restore: () => void };
+
+function prepareTyping(el: HTMLElement): Typer | null {
+  const caret = document.createElement("span");
+  caret.className = "build-caret";
+  caret.setAttribute("aria-hidden", "true");
+
+  const letters = [...el.querySelectorAll<HTMLElement>(".letter-rise-char")];
+  if (letters.length) {
+    letters.forEach((c) => (c.style.visibility = "hidden"));
+    return {
+      units: letters,
+      caret,
+      restore: () => {
+        caret.remove();
+        letters.forEach((c) => (c.style.visibility = ""));
+      },
+    };
+  }
+
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  const nodes: Text[] = [];
+  while (walker.nextNode()) {
+    const n = walker.currentNode as Text;
+    if (n.data.trim()) nodes.push(n);
+  }
+  if (!nodes.length) return null;
+
+  const units: HTMLElement[] = [];
+  const swaps: [Text, HTMLSpanElement][] = [];
+  for (const node of nodes) {
+    const wrap = document.createElement("span");
+    for (const ch of node.data) {
+      const s = document.createElement("span");
+      s.textContent = ch;
+      s.style.visibility = "hidden";
+      wrap.append(s);
+      units.push(s);
+    }
+    node.replaceWith(wrap);
+    swaps.push([node, wrap]);
+  }
+  let restored = false;
+  return {
+    units,
+    caret,
+    restore: () => {
+      if (restored) return;
+      restored = true;
+      caret.remove();
+      swaps.forEach(([node, wrap]) => wrap.replaceWith(node));
+    },
+  };
+}
+
+/** Reveals the characters at typing speed; the agent's cursor follows the caret. */
+function typeTimeline(t: Typer, cursor: HTMLElement) {
+  const n = t.units.length;
+  const per = Math.min(0.06, Math.max(0.012, 1.1 / n));
+  const tt = gsap.timeline();
+  t.units.forEach((u, i) =>
+    tt.call(
+      () => {
+        u.style.visibility = "visible";
+        u.after(t.caret);
+        const r = t.caret.getBoundingClientRect();
+        gsap.to(cursor, { x: r.right + 3, y: r.bottom - 6, duration: per * 2, ease: "none", overwrite: "auto" });
+      },
+      undefined,
+      i * per,
+    ),
+  );
+  tt.call(() => t.caret.remove(), undefined, n * per + 0.45);
+  return tt;
+}
+
 const rand = (min: number, max: number) => min + Math.random() * (max - min);
 
 export default function BuildIntro() {
@@ -109,9 +189,8 @@ export default function BuildIntro() {
     const reveal = (el: HTMLElement) => {
       if (el.dataset.revealed) return;
       el.dataset.revealed = "1";
-      gsap.to(el, { opacity: 1, duration: 0.4, ease: "power2.out" });
+      gsap.to(el, { opacity: 1, duration: 0.15, ease: "power1.out" });
       el.dispatchEvent(new CustomEvent("build:reveal"));
-      if (!done) playBlip(built);
       built += 1;
       setCount();
     };
@@ -125,10 +204,17 @@ export default function BuildIntro() {
       return el;
     });
 
+    const typers = new Map<HTMLElement, Typer>();
+    targets.forEach((el) => {
+      const typer = prepareTyping(el);
+      if (typer) typers.set(el, typer);
+    });
+
     const finish = () => {
       if (done) return;
       done = true;
       tl.kill();
+      typers.forEach((typer) => typer.restore());
       try {
         sessionStorage.setItem("intro-seen", "1");
       } catch {
@@ -148,12 +234,7 @@ export default function BuildIntro() {
       });
     };
 
-    const tl = gsap.timeline({
-      onComplete: () => {
-        playChord();
-        finish();
-      },
-    });
+    const tl = gsap.timeline({ onComplete: finish });
     if (process.env.NODE_ENV !== "production") {
       // Dev-only tuning aid: /?intro-speed=0.2 plays the intro at 20% speed.
       const speed = Number(new URLSearchParams(location.search).get("intro-speed"));
@@ -192,8 +273,13 @@ export default function BuildIntro() {
           at + 0.35,
         )
         .to(c, { x: r.x + r.w, y: r.y + r.h, duration: 0.45, ease: "power2.inOut" }, at + 0.35)
-        .add(() => reveal(el), at + 0.8)
-        .to(box, { opacity: 0, duration: 0.35 }, at + 1.05);
+        .add(() => reveal(el), at + 0.8);
+
+      // text is typed out by the same agent; the box fades once its content is written
+      const typer = typers.get(el);
+      const typing = typer ? typeTimeline(typer, c) : null;
+      if (typing) tl.add(typing, at + 0.85);
+      tl.to(box, { opacity: 0, duration: 0.35 }, at + 0.85 + (typing ? typing.duration() - 0.3 : 0.2));
     });
 
     // 3. agents leave
@@ -216,6 +302,7 @@ export default function BuildIntro() {
       // React Strict Mode (dev) unmounts and remounts once: reset quietly so the remount replays.
       // Only finish for real if the overlay actually left the page (e.g. client-side navigation).
       tl.kill();
+      typers.forEach((typer) => typer.restore());
       layer.replaceChildren();
       targets.forEach((el) => delete el.dataset.revealed);
       gsap.set(targets, { clearProps: "opacity" });
