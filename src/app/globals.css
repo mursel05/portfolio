@@ -44,12 +44,7 @@ body {
   color: #0a0a0a;
 }
 
-/* LetterRise: each split line is a mask. Letters below its bottom edge are hidden; the extra
-   room on top and sides keeps tall glyphs and accents (İ, Ə, Й) from being clipped. */
-.letter-rise-line {
-  clip-path: inset(-0.5em -0.3em -0.08em -0.3em);
-}
-
+/* LetterRise: each split line is a mask (clip-path set in JS from the font metrics). */
 .letter-rise-char {
   will-change: transform, opacity;
 }

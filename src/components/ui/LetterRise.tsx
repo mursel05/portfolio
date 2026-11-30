@@ -57,9 +57,21 @@ export default function LetterRise({
       charsClass: "letter-rise-char",
       aria: "auto",
       autoSplit: true,
-      onSplit: (self) =>
-        gsap.from(self.chars, {
-          yPercent: 110,
+      onSplit: (self) => {
+        // Headings here often use a line-height far below the font size (e.g. 5rem on a 15vw font),
+        // so the line box is shorter than the glyphs. Size the mask from the font's content area
+        // (~1.25em, centred on the line box) instead, so nothing is clipped at rest,
+        // and start each letter a full content-height below.
+        const cs = getComputedStyle(el);
+        const fs = parseFloat(cs.fontSize);
+        const lh = cs.lineHeight === "normal" ? fs * 1.2 : parseFloat(cs.lineHeight);
+        const below = Math.max(0, (fs * 1.25 - lh) / 2);
+        for (const line of self.lines as HTMLElement[]) {
+          line.style.clipPath = `inset(-${fs}px -${0.3 * fs}px -${below}px -${0.3 * fs}px)`;
+        }
+
+        return gsap.from(self.chars, {
+          y: lh * 0.5 + below + fs * 0.6,
           opacity: 0,
           duration,
           delay,
@@ -72,7 +84,8 @@ export default function LetterRise({
               ? "play none none reset"
               : "play none none none",
           },
-        }),
+        });
+      },
     });
 
     return () => split.revert();

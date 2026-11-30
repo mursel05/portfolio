@@ -111,7 +111,7 @@ const Footer = () => {
           <LetterRise>{cta}</LetterRise>
           <ArrowUpRight
             aria-hidden
-            strokeWidth={1.5}
+            strokeWidth={2.5}
             className="mb-[0.1em] ml-[0.04em] size-[0.55em] shrink-0 transition-transform duration-500 ease-out group-hover:-translate-y-[0.08em] group-hover:translate-x-[0.08em]"
           />
         </a>
