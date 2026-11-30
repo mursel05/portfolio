@@ -3,6 +3,7 @@ import { CV_URL, EMAIL, socials } from "@/lib/info";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import LocaleSwitcher from "@/components/layout/LocaleSwitcher";
+import SoundToggle from "@/components/layout/SoundToggle";
 import LetterRise from "@/components/ui/LetterRise";
 
 const nav = [
@@ -49,9 +50,10 @@ const Hero = () => {
       />
       </div>
 
-      <LocaleSwitcher
-        className={`${bar} absolute right-5 top-5 z-10 md:right-10 md:top-7`}
-      />
+      <div className="absolute right-5 top-5 z-10 flex items-center gap-6 md:right-10 md:top-7 md:gap-10">
+        <SoundToggle className={bar} />
+        <LocaleSwitcher className={bar} />
+      </div>
 
       <h1 data-build="2" className="relative px-5 md:px-10 pt-24 md:pt-30 font-anton uppercase text-[#F3F0EC] leading-20 tracking-[-0.02em]"
         style={{

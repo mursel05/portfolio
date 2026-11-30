@@ -7,7 +7,9 @@
     "menu": "Меню",
     "close": "Закрыть",
     "main": "Основное",
-    "language": "Язык"
+    "language": "Язык",
+    "soundOn": "Звук вкл",
+    "soundOff": "Звук выкл"
   },
   "common": {
     "sayHello": "Написать мне",

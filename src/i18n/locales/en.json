@@ -7,7 +7,9 @@
     "menu": "Menu",
     "close": "Close",
     "main": "Main",
-    "language": "Language"
+    "language": "Language",
+    "soundOn": "Sound on",
+    "soundOff": "Sound off"
   },
   "common": {
     "sayHello": "Say hello",

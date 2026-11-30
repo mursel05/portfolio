@@ -7,7 +7,9 @@
     "menu": "Menyu",
     "close": "Bağla",
     "main": "Əsas",
-    "language": "Dil"
+    "language": "Dil",
+    "soundOn": "Səs açıq",
+    "soundOff": "Səs bağlı"
   },
   "common": {
     "sayHello": "Salam yaz",

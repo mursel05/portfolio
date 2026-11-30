@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import LocaleSwitcher from "@/components/layout/LocaleSwitcher";
+import SoundToggle from "@/components/layout/SoundToggle";
 
 const links = [
   { key: "home", href: "/" },
@@ -154,6 +155,7 @@ export default function Navbar() {
         </Link>
 
         <div className="flex items-center gap-6 md:gap-10">
+          <SoundToggle className={`${bar} hidden sm:block`} />
           <LocaleSwitcher className={bar} />
           <button
             type="button"

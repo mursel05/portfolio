@@ -9,6 +9,7 @@ import CustomScrollbar from "@/components/layout/CustomScrollbar";
 import { routing } from "@/i18n/routing";
 import CustomCursor from "@/components/layout/CustomCursor";
 import Tracker from "@/components/layout/Tracker";
+import ClickSound from "@/components/layout/ClickSound";
 import Script from "next/script";
 import {
   INDEXABLE,
@@ -108,6 +109,7 @@ export default async function LocaleLayout({
         <NextIntlClientProvider locale={locale} messages={messages}>
           <LenisProvider>
             <Tracker />
+            <ClickSound />
             <CustomCursor />
             <CustomScrollbar />
             {children}
