@@ -24,8 +24,9 @@ const GA_ID = "G-B32WTL1HDH";
 /**
  * Runs before first paint: flags the agent-build intro (see BuildIntro) for the first home-page
  * visit of a session, unless the user prefers reduced motion or the page opened scrolled down.
+ * `?intro` in the URL always plays it (handy for reviewing).
  */
-const INTRO_SCRIPT = `try{var p=location.pathname.replace(/\\/+$/,"");if((p===""||p==="/az"||p==="/ru")&&!sessionStorage.getItem("intro-seen")&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&window.scrollY<40){document.documentElement.dataset.intro="running"}}catch(e){}`;
+const INTRO_SCRIPT = `try{var p=location.pathname.replace(/\\/+$/,""),f=/[?&]intro\\b/.test(location.search);if((p===""||p==="/az"||p==="/ru")&&(f||(!sessionStorage.getItem("intro-seen")&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&window.scrollY<40))){document.documentElement.dataset.intro="running"}}catch(e){}`;
 
 export async function generateMetadata({
   params,

@@ -26,12 +26,8 @@
   "hero": {
     "greeting": "Hi, I'm",
     "name": "Mursal",
-    "intro": "I build web products end to end:\nNestJS APIs, PostgreSQL\nand fast Next.js interfaces.",
-    "background": "Software Engineer.\nPreviously Microsol, TogeTech,\nSHI Studio, Prepare.sh and Sabah.Hub.",
-    "tagline": "Full-stack developer · Open to remote roles",
-    "timezone": "Baku · UTC+4 · overlaps EU working hours",
-    "emailMe": "Email me",
-    "viewCv": "View CV"
+    "intro": "Full-stack developer. I build web products\nend to end: NestJS APIs, PostgreSQL\nand fast Next.js interfaces.",
+    "background": "Software Engineer · Baku, UTC+4.\nPreviously Microsol, TogeTech,\nSHI Studio, Prepare.sh and Sabah.Hub."
   },
   "projects": {
     "title": "Projects",

@@ -26,12 +26,8 @@
   "hero": {
     "greeting": "Salam, mən",
     "name": "Mürsəl",
-    "intro": "Veb məhsulları başdan sona qururam:\nNestJS API-lər, PostgreSQL\nvə sürətli Next.js interfeyslər.",
-    "background": "Proqram mühəndisi.\nƏvvəllər MICROSOL, TOGETECH,\nSHI STUDIO, PREPARE.SH və SABAH.HUB.",
-    "tagline": "Full-stack developer · Uzaqdan işə açığam",
-    "timezone": "Bakı · UTC+4 · Avropa iş saatları ilə üst-üstə düşür",
-    "emailMe": "Mənə yaz",
-    "viewCv": "CV-yə bax"
+    "intro": "Full-stack developer. Veb məhsulları\nbaşdan sona qururam: NestJS API-lər,\nPostgreSQL və sürətli Next.js interfeyslər.",
+    "background": "Proqram mühəndisi · Bakı, UTC+4.\nƏvvəllər MICROSOL, TOGETECH,\nSHI STUDIO, PREPARE.SH və SABAH.HUB."
   },
   "projects": {
     "title": "Layihələr",

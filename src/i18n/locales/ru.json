@@ -26,12 +26,8 @@
   "hero": {
     "greeting": "Привет, я",
     "name": "Mursal",
-    "intro": "Создаю веб-продукты целиком:\nAPI на NestJS, PostgreSQL\nи быстрые интерфейсы на Next.js.",
-    "background": "Инженер-программист.\nРанее MICROSOL, TOGETECH,\nSHI STUDIO, PREPARE.SH и SABAH.HUB.",
-    "tagline": "Full-stack разработчик · Открыт к удалённой работе",
-    "timezone": "Баку · UTC+4 · пересекается с рабочими часами Европы",
-    "emailMe": "Написать мне",
-    "viewCv": "Смотреть резюме"
+    "intro": "Full-stack разработчик. Создаю веб-продукты\nот начала до конца: API на NestJS,\nPostgreSQL и быстрые интерфейсы на Next.js.",
+    "background": "Инженер-программист · Баку, UTC+4.\nРанее MICROSOL, TOGETECH,\nSHI STUDIO, PREPARE.SH и SABAH.HUB."
   },
   "projects": {
     "title": "Проекты",
