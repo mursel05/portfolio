@@ -84,7 +84,7 @@ const Hero = () => {
               {tc("sayHello")}
             </a>
             <a href={CV_URL} target="_blank" rel="noopener" className={bar}>
-              {tc("cv")} ↗
+              {tc("cv")}
             </a>
           </div>
 

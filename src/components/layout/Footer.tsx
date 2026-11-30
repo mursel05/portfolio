@@ -2,9 +2,9 @@
 
 import { useLayoutEffect, useRef } from "react";
 import { Link } from "@/i18n/navigation";
-import { ArrowUp, ArrowUpRight } from "lucide-react";
+import { ArrowUp } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { CV_URL, EMAIL, PHONE, SOURCE_URL, socials } from "@/lib/info";
+import { CV_URL, EMAIL, PHONE, socials } from "@/lib/info";
 import { NAME } from "@/lib/seo";
 import LetterRise from "@/components/ui/LetterRise";
 
@@ -72,7 +72,7 @@ const Footer = () => {
               </Link>
             ))}
             <a href={CV_URL} target="_blank" rel="noopener" className={linkClass}>
-              {t("cv")} ↗
+              {t("cv")}
             </a>
           </div>
         </div>
@@ -112,11 +112,6 @@ const Footer = () => {
           title={EMAIL}
           className="group inline-flex w-max items-end font-anton uppercase text-[#F3F0EC] text-[13vw] leading-[0.85] tracking-[-0.02em] mb-[-0.06em]">
           <LetterRise>{cta}</LetterRise>
-          <ArrowUpRight
-            aria-hidden
-            strokeWidth={2.5}
-            className="mb-[0.1em] ml-[0.04em] size-[0.55em] shrink-0 transition-transform duration-500 ease-out group-hover:-translate-y-[0.08em] group-hover:translate-x-[0.08em]"
-          />
         </a>
       </div>
 
@@ -124,13 +119,7 @@ const Footer = () => {
         <p lang="en" className={label}>
           © {new Date().getFullYear()} {NAME}
         </p>
-        <a
-          href={SOURCE_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`${label} hidden transition-colors duration-300 hover:text-[#F3F0EC] md:block`}>
-          {t("source")} ↗
-        </a>
+        <p className={`${label} hidden md:block`}>{t("role")}</p>
         <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}

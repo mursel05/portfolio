@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { experience, formatPeriod, projects } from "@/lib/work";
 import LetterRise from "@/components/ui/LetterRise";
@@ -83,10 +82,6 @@ export default function Work() {
                       aria-label={tp("visit", { name: p.name })}
                       className="group/link inline-flex items-center gap-1.5 transition-opacity duration-300 hover:opacity-60">
                       {p.name}
-                      <ArrowUpRight
-                        aria-hidden
-                        className="size-[0.8em] shrink-0 transition-transform duration-300 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
-                      />
                     </a>
                   </h3>
                 </div>

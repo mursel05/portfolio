@@ -124,7 +124,6 @@ const Projects = () => {
                 className="pointer-events-auto inline-flex items-center gap-1 font-medium text-[0.9375rem]/[1rem] tracking-[-0.0313rem] underline-offset-4 transition-colors duration-300 hover:underline"
                 style={{ color: i === active ? "#212325" : "#ADADAD" }}>
                 {p.name}
-                {i === active && <span aria-hidden>↗</span>}
               </a>
             ))}
           </div>
