@@ -99,7 +99,7 @@ const Projects = () => {
             loading="eager"
             data-shot={i}
             data-delay={delay}
-            className="absolute inset-0 h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full object-cover object-top"
             style={{
               zIndex: isActive ? 2 : isPrev ? 1 : 0,
               clipPath: isActive || isPrev ? "inset(0% 0% 0% 0%)" : "inset(100% 0% 0% 0%)",
@@ -140,7 +140,7 @@ const Projects = () => {
       </div>
 
       <div className="grid grid-cols-1 gap-3 md:grid-cols-[minmax(0,1fr)_minmax(7rem,11rem)_minmax(0,1fr)] md:items-center md:gap-6">
-        <div className="relative order-1 aspect-2/1 w-full overflow-hidden">
+        <div className="relative order-1 aspect-11/5 w-full overflow-hidden">
           {shot("image1", "1", 0)}
         </div>
 
@@ -165,7 +165,7 @@ const Projects = () => {
           </div>
         </div>
 
-        <div className="relative order-2 aspect-2/1 w-full overflow-hidden md:order-3">
+        <div className="relative order-2 aspect-11/5 w-full overflow-hidden md:order-3">
           {shot("image2", "2", 0.08)}
         </div>
       </div>

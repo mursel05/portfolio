@@ -69,7 +69,7 @@ export default function InfoPage() {
         className="grid grid-cols-1 gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:gap-10">
         <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#D7D9DB] md:max-w-120">
           <Image
-            src="/images/about.png"
+            src="/images/about.jpg"
             alt="Mursal Haxverdiyev"
             fill
             priority
