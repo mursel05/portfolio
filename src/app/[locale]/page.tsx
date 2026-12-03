@@ -3,7 +3,7 @@ import BuildIntro from "@/components/layout/BuildIntro";
 import Hero from "@/components/pages/home/Hero";
 import Projects from "@/components/pages/home/Projects";
 import Services from "@/components/pages/home/Services";
-import StackPlayground from "@/components/pages/home/StackPlayground";
+import Experience from "@/components/pages/home/Experience";
 import VelocityMarquee from "@/components/ui/VelocityMarquee";
 import { NAME, pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
@@ -40,7 +40,7 @@ const HomePage = () => {
       />
       <Projects />
       <Services />
-      <StackPlayground />
+      <Experience />
       <Footer />
     </div>
   );

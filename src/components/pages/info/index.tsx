@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
@@ -6,6 +5,7 @@ import { CV_URL } from "@/lib/info";
 import { certificates, education, formatMonth, formatPeriod } from "@/lib/work";
 import LetterRise from "@/components/ui/LetterRise";
 import ScrubReveal from "@/components/ui/ScrubReveal";
+import LiquidPortrait from "@/components/ui/LiquidPortrait";
 
 const skills = [
   { id: "languages", items: "JavaScript, TypeScript, HTML, CSS" },
@@ -68,16 +68,12 @@ export default function InfoPage() {
       <section
         aria-labelledby="about-title"
         className="grid grid-cols-1 gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:gap-10">
-        <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#D7D9DB] md:max-w-120">
-          <Image
-            src="/images/about.jpg"
-            alt="Mursal Haxverdiyev"
-            fill
-            priority
-            sizes="(min-width: 768px) 40vw, 100vw"
-            className="object-cover"
-          />
-        </div>
+        <LiquidPortrait
+          src="/images/about.jpg"
+          alt="Mursal Haxverdiyev"
+          sizes="(min-width: 768px) 40vw, 100vw"
+          className="aspect-[4/5] w-full bg-[#0A0A0A] md:max-w-120"
+        />
 
         <div className="flex flex-col justify-between gap-8">
           <div className="flex flex-col gap-6">

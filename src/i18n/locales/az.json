@@ -208,8 +208,7 @@
     "layers": "qat",
     "skip": "Keç"
   },
-  "stack": {
-    "title": "Texnologiyalar",
-    "hint": "Toxunun, sürükləyin, atın."
+  "home": {
+    "allWork": "Bütün işlər"
   }
 }

@@ -34,7 +34,7 @@ const Hero = () => {
 
   return (
     <section className="on-dark relative w-full bg-[#0A0A0A] min-h-svh overflow-hidden flex flex-col text-white">
-      <div data-build="1" className="absolute inset-0">
+      <div data-build="1" data-build-instant className="absolute inset-0">
       <Image
         src="/images/bg-hero.jpg"
         alt=""

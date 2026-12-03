@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 import { CV_URL, EMAIL, PHONE, socials } from "@/lib/info";
 import { NAME } from "@/lib/seo";
 import LetterRise from "@/components/ui/LetterRise";
+import WarpGrid from "@/components/ui/WarpGrid";
 import { hookToTop } from "@/lib/hookToTop";
 import { noteAt, playNote } from "@/lib/sound";
 
@@ -114,8 +115,9 @@ const Footer = () => {
         </div>
       </div>
 
-      <div ref={wrapRef} className="flex flex-col gap-4 md:gap-6">
-        <p className="max-w-md text-[#ADADAD] font-medium text-[1rem]/[1.25rem] md:text-[1.125rem]/[1.3125rem] tracking-[-0.045rem]">
+      <div ref={wrapRef} className="relative flex flex-col gap-4 md:gap-6">
+        <WarpGrid className="-top-10 md:-top-15" />
+        <p className="relative max-w-md text-[#ADADAD] font-medium text-[1rem]/[1.25rem] md:text-[1.125rem]/[1.3125rem] tracking-[-0.045rem]">
           {t("openTo")}
         </p>
         <a
@@ -124,7 +126,7 @@ const Footer = () => {
           title={EMAIL}
           onPointerOver={(e) => playLetter(e, lastLetter)}
           onPointerLeave={() => (lastLetter.current = null)}
-          className="group inline-flex w-max items-end font-anton uppercase text-[#F3F0EC] text-[13vw] leading-[0.85] tracking-[-0.02em] mb-[-0.06em]">
+          className="group relative inline-flex w-max items-end font-anton uppercase text-[#F3F0EC] text-[13vw] leading-[0.85] tracking-[-0.02em] mb-[-0.06em]">
           <LetterRise>{cta}</LetterRise>
         </a>
       </div>

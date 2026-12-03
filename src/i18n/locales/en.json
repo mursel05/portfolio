@@ -208,8 +208,7 @@
     "layers": "layers",
     "skip": "Skip"
   },
-  "stack": {
-    "title": "Stack",
-    "hint": "Tap, drag and throw."
+  "home": {
+    "allWork": "All work"
   }
 }

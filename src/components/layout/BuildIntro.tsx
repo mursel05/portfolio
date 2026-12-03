@@ -177,10 +177,12 @@ export default function BuildIntro() {
     const layer = layerRef.current;
     if (html.dataset.intro !== "running" || !root || !layer) return;
 
-    const targets = [...document.querySelectorAll<HTMLElement>("[data-build]")].sort(
+    const all = [...document.querySelectorAll<HTMLElement>("[data-build]")].sort(
       (a, b) => Number(a.dataset.build) - Number(b.dataset.build),
     );
-    const total = targets.length;
+    const instant = all.filter((el) => el.dataset.buildInstant !== undefined);
+    const targets = all.filter((el) => !instant.includes(el));
+    const total = all.length;
     let built = 0;
     let done = false;
     const setCount = () => {
@@ -222,14 +224,14 @@ export default function BuildIntro() {
       } catch {
         /* private mode: the intro may replay, which is harmless */
       }
-      targets.forEach(reveal);
+      all.forEach(reveal);
       gsap.to(root, {
         opacity: 0,
         duration: 0.35,
         ease: "power1.out",
         onComplete: () => {
           delete html.dataset.intro;
-          gsap.set(targets, { clearProps: "opacity" });
+          gsap.set(all, { clearProps: "opacity,scale,filter" });
           layer.replaceChildren();
           window.dispatchEvent(new Event("intro:done"));
         },
@@ -243,10 +245,29 @@ export default function BuildIntro() {
       if (speed > 0) tl.timeScale(speed);
     }
 
+    instant.forEach((el) => {
+      el.dataset.revealed = "1";
+      el.dispatchEvent(new CustomEvent("build:reveal"));
+      tl.fromTo(
+        el,
+        { opacity: 0, scale: 1.06, filter: "blur(8px)" },
+        { opacity: 1, scale: 1, filter: "blur(0px)", duration: 1.1, ease: "power2.out" },
+        0,
+      ).call(
+        () => {
+          built += 1;
+          setCount();
+        },
+        undefined,
+        0.4,
+      );
+    });
+    const lead = instant.length ? 0.8 : 0;
+
     // 1. agents spawn and swarm around the centre
-    tl.from(cursors, { opacity: 0, scale: 0.4, duration: 0.3, stagger: 0.03, ease: "back.out(2)" }, 0);
+    tl.from(cursors, { opacity: 0, scale: 0.4, duration: 0.3, stagger: 0.03, ease: "back.out(2)" }, lead);
     cursors.forEach((c) =>
-      tl.to(c, { x: vw / 2 + rand(-220, 220), y: vh / 2 + rand(-140, 140), duration: 0.7, ease: "sine.inOut" }, 0.1),
+      tl.to(c, { x: vw / 2 + rand(-220, 220), y: vh / 2 + rand(-140, 140), duration: 0.7, ease: "sine.inOut" }, lead + 0.1),
     );
 
     // 2. each element: an agent flies to its corner, drags out a box, the content appears inside
@@ -258,7 +279,7 @@ export default function BuildIntro() {
       layer.append(box);
       gsap.set(box, { x: r.x, y: r.y, width: 0, height: 0, opacity: 0 });
 
-      const at = 0.75 + i * STEP;
+      const at = lead + 0.75 + i * STEP;
       tl.to(c, { x: r.x, y: r.y, duration: 0.35, ease: "power2.inOut" }, at)
         .set(box, { opacity: 1 }, at + 0.35)
         .to(
@@ -306,8 +327,8 @@ export default function BuildIntro() {
       tl.kill();
       typers.forEach((typer) => typer.restore());
       layer.replaceChildren();
-      targets.forEach((el) => delete el.dataset.revealed);
-      gsap.set(targets, { clearProps: "opacity" });
+      all.forEach((el) => delete el.dataset.revealed);
+      gsap.set(all, { clearProps: "opacity,scale,filter" });
       setTimeout(() => {
         if (!root.isConnected) {
           try {
@@ -316,7 +337,7 @@ export default function BuildIntro() {
             /* ignore */
           }
           delete html.dataset.intro;
-          targets.forEach((el) => el.dispatchEvent(new CustomEvent("build:reveal")));
+          all.forEach((el) => el.dispatchEvent(new CustomEvent("build:reveal")));
         }
       }, 0);
     };
