@@ -80,7 +80,7 @@ export default function InfoPage() {
             <h2 id="about-title" className={eyebrow}>
               {t("about")}
             </h2>
-            <ScrubReveal className="text-[#0A0A0A] text-[1.25rem]/[1.75rem] md:text-[1.75rem]/[2.25rem] font-medium tracking-[-0.0625rem]">
+            <ScrubReveal play className="text-[#0A0A0A] text-[1.25rem]/[1.75rem] md:text-[1.75rem]/[2.25rem] font-medium tracking-[-0.0625rem]">
               {t("summary")}
             </ScrubReveal>
           </div>

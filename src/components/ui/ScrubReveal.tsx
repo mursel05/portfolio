@@ -13,6 +13,7 @@ type Props = {
   className?: string;
   from?: string;
   to?: string;
+  play?: boolean;
 };
 
 export default function ScrubReveal({
@@ -21,6 +22,7 @@ export default function ScrubReveal({
   className = "",
   from = "#CFCCC8",
   to = "#0A0A0A",
+  play = false,
 }: Props) {
   const ref = useRef<HTMLElement>(null);
 
@@ -41,15 +43,19 @@ export default function ScrubReveal({
             color: to,
             yPercent: 0,
             filter: "blur(0px)",
-            ease: "none",
-            stagger: 0.08,
-            scrollTrigger: { trigger: el, start: "top 85%", end: "bottom 45%", scrub: 0.6 },
+            stagger: play ? 0.035 : 0.08,
+            duration: play ? 0.6 : 0.5,
+            delay: play ? 0.2 : 0,
+            ease: play ? "power2.out" : "none",
+            scrollTrigger: play
+              ? { trigger: el, start: "top 95%" }
+              : { trigger: el, start: "top 85%", end: "bottom 45%", scrub: 0.6 },
           },
         ),
     });
 
     return () => split.revert();
-  }, [children, from, to]);
+  }, [children, from, to, play]);
 
   return (
     <Tag key={children} ref={ref} className={className} style={{ color: to }}>
