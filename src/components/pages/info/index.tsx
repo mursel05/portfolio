@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { CV_URL } from "@/lib/info";
 import { certificates, education, formatMonth, formatPeriod } from "@/lib/work";
 import LetterRise from "@/components/ui/LetterRise";
+import ScrubReveal from "@/components/ui/ScrubReveal";
 
 const skills = [
   { id: "languages", items: "JavaScript, TypeScript, HTML, CSS" },
@@ -83,14 +84,15 @@ export default function InfoPage() {
             <h2 id="about-title" className={eyebrow}>
               {t("about")}
             </h2>
-            <p className="text-[#0A0A0A] text-[1.25rem]/[1.75rem] md:text-[1.75rem]/[2.25rem] font-medium tracking-[-0.0625rem]">
+            <ScrubReveal className="text-[#0A0A0A] text-[1.25rem]/[1.75rem] md:text-[1.75rem]/[2.25rem] font-medium tracking-[-0.0625rem]">
               {t("summary")}
-            </p>
+            </ScrubReveal>
           </div>
 
           <div className="flex flex-col gap-3 md:flex-row md:self-start">
             <Link
               href="/contact"
+              data-magnetic="0.2"
               className="group flex w-full cursor-pointer items-center justify-between gap-6 bg-[#0A0A0A] px-6 py-5 text-[#F3F0EC] text-[1rem] font-semibold tracking-[-0.0625rem] uppercase transition-opacity duration-300 hover:opacity-80 md:w-auto md:min-w-64">
               {t("getInTouch")}
               <ArrowUpRight
@@ -102,6 +104,7 @@ export default function InfoPage() {
               href={CV_URL}
               target="_blank"
               rel="noopener"
+              data-magnetic="0.2"
               className="group flex w-full cursor-pointer items-center justify-between gap-6 border border-[#0A0A0A] px-6 py-5 text-[#0A0A0A] text-[1rem] font-semibold tracking-[-0.0625rem] uppercase transition-colors duration-300 hover:bg-[#0A0A0A] hover:text-[#F3F0EC] md:w-auto md:min-w-64">
               {t("viewCv")}
               <ArrowUpRight

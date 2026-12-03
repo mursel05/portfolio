@@ -10,6 +10,7 @@ import { routing } from "@/i18n/routing";
 import CustomCursor from "@/components/layout/CustomCursor";
 import Tracker from "@/components/layout/Tracker";
 import ClickSound from "@/components/layout/ClickSound";
+import MotionHooks from "@/components/layout/MotionHooks";
 import Script from "next/script";
 import {
   INDEXABLE,
@@ -110,6 +111,7 @@ export default async function LocaleLayout({
           <LenisProvider>
             <Tracker />
             <ClickSound />
+            <MotionHooks />
             <CustomCursor />
             <CustomScrollbar />
             {children}

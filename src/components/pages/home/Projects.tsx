@@ -115,7 +115,7 @@ const Projects = () => {
       ref={sectionRef}
       className="flex h-svh flex-col justify-center gap-4 overflow-hidden px-5 py-6 md:px-10 md:py-10">
       <div className="flex items-end justify-between gap-6">
-        <h2 className="text-[#0A0A0A] text-[3rem]/[2.5rem] md:text-[5.625rem]/[4.5rem] font-medium tracking-[-0.0313rem] uppercase">
+        <h2 className="text-[#0A0A0A] text-[2.5rem]/[2.25rem] md:text-[5.625rem]/[4.5rem] font-medium tracking-[-0.0313rem] uppercase">
           <LetterRise>{t("title")}</LetterRise>
         </h2>
         <p
@@ -129,7 +129,19 @@ const Projects = () => {
           <span aria-hidden className="text-[#ADADAD]">/ {pad(TOTAL)}</span>
         </p>
       </div>
-      <div className="flex md:justify-end">
+      <div className="flex flex-col gap-2 md:flex-row md:justify-end">
+        <div className="overflow-hidden pb-1.5 md:hidden">
+          <a
+            key={current.id}
+            href={current.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={t("visit", { name: current.name })}
+            lang="en"
+            className="inline-block animate-[slide-rise_0.7s_cubic-bezier(0.22,1,0.36,1)] font-anton uppercase text-[#0A0A0A] text-[3.25rem]/[1] tracking-[-0.02em] underline decoration-[#ADADAD] decoration-2 underline-offset-[0.12em]">
+            {current.name}
+          </a>
+        </div>
         <div className="overflow-hidden md:w-80">
           <p
             key={current.id}
@@ -140,11 +152,11 @@ const Projects = () => {
       </div>
 
       <div className="grid grid-cols-1 gap-3 md:grid-cols-[minmax(0,1fr)_minmax(7rem,11rem)_minmax(0,1fr)] md:items-center md:gap-6">
-        <div className="relative order-1 aspect-11/5 w-full overflow-hidden">
+        <div data-tilt="5" className="relative order-1 aspect-11/5 w-full overflow-hidden">
           {shot("image1", "1", 0)}
         </div>
 
-        <div className="relative order-3 h-(--list-h) overflow-hidden [--list-h:112px] [--gap:28px] md:order-2 md:[--list-h:240px] md:[--gap:44px] lg:[--list-h:320px] lg:[--gap:50px]">
+        <div className="relative order-3 hidden h-(--list-h) overflow-hidden md:block [--list-h:112px] [--gap:28px] md:order-2 md:[--list-h:240px] md:[--gap:44px] lg:[--list-h:320px] lg:[--gap:50px]">
           <div className="pointer-events-none bg-linear-to-b from-[#f5f5f7] from-29% to-transparent z-99 absolute top-0 w-full h-10 md:h-20" />
           <div className="pointer-events-none bg-linear-to-t from-[#f5f5f7] from-29% to-transparent z-99 absolute bottom-0 w-full h-10 md:h-20" />
           <div
@@ -165,9 +177,19 @@ const Projects = () => {
           </div>
         </div>
 
-        <div className="relative order-2 aspect-11/5 w-full overflow-hidden md:order-3">
+        <div data-tilt="5" className="relative order-2 aspect-11/5 w-full overflow-hidden md:order-3">
           {shot("image2", "2", 0.08)}
         </div>
+      </div>
+      <div aria-hidden className="flex gap-1.5 md:hidden">
+        {projects.map((p, i) => (
+          <span key={p.id} className="h-0.75 flex-1 overflow-hidden bg-[#D7D9DB]">
+            <span
+              className="block h-full origin-left bg-[#0A0A0A] transition-transform duration-500 ease-out"
+              style={{ transform: `scaleX(${i <= active ? 1 : 0})` }}
+            />
+          </span>
+        ))}
       </div>
     </div>
   );

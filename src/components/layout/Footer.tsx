@@ -79,11 +79,11 @@ const Footer = () => {
           <p className={label}>{t("navigate")}</p>
           <div className="flex flex-col gap-2">
             {nav.map((n) => (
-              <Link key={n.href} href={n.href} className={linkClass}>
+              <Link key={n.href} href={n.href} data-scramble className={linkClass}>
                 {tn(n.key)}
               </Link>
             ))}
-            <a href={CV_URL} target="_blank" rel="noopener" className={linkClass}>
+            <a href={CV_URL} target="_blank" rel="noopener" data-scramble className={linkClass}>
               {t("cv")}
             </a>
           </div>
@@ -99,7 +99,7 @@ const Footer = () => {
                 href={s.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={linkClass}>
+                data-scramble className={linkClass}>
                 {s.label}
               </a>
             ))}
@@ -108,7 +108,7 @@ const Footer = () => {
 
         <div className="col-span-2 flex flex-col gap-3 md:col-span-1">
           <p className={label}>{t("phone")}</p>
-          <a href={`tel:${PHONE.replace(/\s/g, "")}`} className={linkClass}>
+          <a href={`tel:${PHONE.replace(/\s/g, "")}`} data-scramble className={linkClass}>
             {PHONE}
           </a>
         </div>

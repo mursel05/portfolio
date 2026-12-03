@@ -57,8 +57,8 @@ function contentRect(el: HTMLElement) {
   if (chars.length && lines.length) {
     // LetterRise text: lines are full-width blocks and letters are shifted down while they wait,
     // so take the horizontal extent from the letters and the vertical extent from the lines.
-    const xs = [...chars].map((c) => c.getBoundingClientRect());
-    const ys = [...lines].map((l) => l.getBoundingClientRect());
+    const xs = [...chars].map((c) => c.getBoundingClientRect()).filter((b) => b.width > 0);
+    const ys = [...lines].map((l) => l.getBoundingClientRect()).filter((b) => b.height > 0);
     const left = Math.min(...xs.map((b) => b.left));
     const top = Math.min(...ys.map((b) => b.top));
     r = new DOMRect(left, top, Math.max(...xs.map((b) => b.right)) - left, Math.max(...ys.map((b) => b.bottom)) - top);
@@ -91,7 +91,9 @@ function prepareTyping(el: HTMLElement): Typer | null {
   caret.className = "build-caret";
   caret.setAttribute("aria-hidden", "true");
 
-  const letters = [...el.querySelectorAll<HTMLElement>(".letter-rise-char")];
+  const letters = [...el.querySelectorAll<HTMLElement>(".letter-rise-char")].filter(
+    (c) => c.getClientRects().length > 0,
+  );
   if (letters.length) {
     letters.forEach((c) => (c.style.visibility = "hidden"));
     return {
