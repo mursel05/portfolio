@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "qa": "next build && playwright test -c qa/playwright.config.ts",
+    "qa:fast": "playwright test -c qa/playwright.config.ts --project=desktop --project=mobile",
+    "qa:visual:update": "playwright test -c qa/playwright.config.ts visual --update-snapshots"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.8.0",
@@ -22,6 +25,8 @@
     "ua-parser-js": "^2.0.10"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/turbopack": "^4",
     "@types/node": "^20",
     "@types/react": "^19",

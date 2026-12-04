@@ -80,7 +80,7 @@ Env vars: see `.env.example` (`NEXT_PUBLIC_APP_URL`, `RESEND_*`, `DATABASE_URL`,
 
 ## Done means
 
-1. `npm run build` and `npm run lint` pass.
+1. `npm run build`, `npm run lint` and `npm run qa` pass (see `.claude/skills/qa/SKILL.md`; every new animation ships with its own check in `qa/motion.spec.ts`).
 2. All three locales render (check `/`, `/az`, `/ru`) with no missing-key warnings.
 3. Changes are previewed on test.mursal.dev when they affect visible content.
 4. Say clearly what was verified and what wasn't.
