@@ -1,14 +1,8 @@
-"use client";
-
-import { useLayoutEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { experience, formatPeriod } from "@/lib/work";
 import LetterRise from "@/components/ui/LetterRise";
-
-gsap.registerPlugin(ScrollTrigger);
+import BarReveal from "@/components/ui/BarReveal";
 
 const months = (ym: string) => {
   const [y, m] = ym.split("-").map(Number);
@@ -29,24 +23,6 @@ export default function Experience() {
   const tc = useTranslations("common");
   const th = useTranslations("home");
   const locale = useLocale();
-  const listRef = useRef<HTMLDivElement>(null);
-
-  useLayoutEffect(() => {
-    const list = listRef.current;
-    if (!list || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const bars = list.querySelectorAll("[data-bar]");
-    const tween = gsap.from(bars, {
-      scaleX: 0,
-      duration: 1.1,
-      ease: "expo.out",
-      stagger: 0.12,
-      scrollTrigger: { trigger: list, start: "top 80%", toggleActions: "play none none reverse" },
-    });
-    return () => {
-      tween.scrollTrigger?.kill();
-      tween.kill();
-    };
-  }, []);
 
   return (
     <section aria-labelledby="home-experience-title" className="flex flex-col gap-6 px-5 py-6 md:gap-10 md:px-10 md:py-10">
@@ -64,7 +40,7 @@ export default function Experience() {
         </Link>
       </div>
 
-      <div ref={listRef} className="group/list flex flex-col">
+      <BarReveal className="group/list flex flex-col">
         <div aria-hidden className="hidden grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] gap-6 pb-3 md:grid">
           <span />
           <div className="grid grid-cols-4">
@@ -110,7 +86,7 @@ export default function Experience() {
             </div>
           );
         })}
-      </div>
+      </BarReveal>
     </section>
   );
 }

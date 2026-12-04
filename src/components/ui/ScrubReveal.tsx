@@ -24,7 +24,7 @@ export default function ScrubReveal({
   to = "#0A0A0A",
   play = false,
 }: Props) {
-  const ref = useRef<HTMLElement>(null);
+  const ref = useRef<HTMLSpanElement>(null);
 
   useLayoutEffect(() => {
     const el = ref.current;
@@ -33,7 +33,7 @@ export default function ScrubReveal({
 
     const split = SplitText.create(el, {
       type: "words",
-      aria: "auto",
+      aria: "none",
       autoSplit: true,
       onSplit: (self) =>
         gsap.fromTo(
@@ -58,8 +58,11 @@ export default function ScrubReveal({
   }, [children, from, to, play]);
 
   return (
-    <Tag key={children} ref={ref} className={className} style={{ color: to }}>
-      {children}
+    <Tag key={children} className={className} style={{ color: to }}>
+      <span className="sr-only">{children}</span>
+      <span ref={ref} aria-hidden>
+        {children}
+      </span>
     </Tag>
   );
 }

@@ -18,37 +18,67 @@ function textNodes(el: Element) {
 
 const running = new WeakSet<Element>();
 
+function freeze(nodes: Text[]) {
+  const cells: { el: HTMLSpanElement; ch: string }[] = [];
+  const swaps: [Text, HTMLSpanElement][] = [];
+  const range = document.createRange();
+  for (const node of nodes) {
+    const chars = [...node.data];
+    const widths: number[] = [];
+    let offset = 0;
+    for (const ch of chars) {
+      range.setStart(node, offset);
+      range.setEnd(node, offset + ch.length);
+      widths.push(range.getBoundingClientRect().width);
+      offset += ch.length;
+    }
+    const wrap = document.createElement("span");
+    let word: HTMLSpanElement | null = null;
+    chars.forEach((ch, i) => {
+      if (/\s/.test(ch)) {
+        word = null;
+        wrap.append(ch);
+        return;
+      }
+      if (!word) {
+        word = document.createElement("span");
+        word.style.setProperty("white-space", "nowrap", "important");
+        wrap.append(word);
+      }
+      const cell = document.createElement("span");
+      cell.textContent = ch;
+      cell.style.display = "inline-block";
+      cell.style.width = `${widths[i]}px`;
+      cell.style.letterSpacing = "0";
+      cell.style.textAlign = "center";
+      cell.style.overflow = "visible";
+      word.append(cell);
+      cells.push({ el: cell, ch });
+    });
+    swaps.push([node, wrap]);
+  }
+  swaps.forEach(([node, wrap]) => node.replaceWith(wrap));
+  return { cells, restore: () => swaps.forEach(([node, wrap]) => wrap.replaceWith(node)) };
+}
+
 function scramble(el: HTMLElement) {
   if (running.has(el)) return;
   const nodes = textNodes(el);
   if (!nodes.length) return;
   running.add(el);
 
-  const originals = nodes.map((n) => n.data);
-  const prevDisplay = el.style.display;
-  const prevWidth = el.style.width;
-  if (getComputedStyle(el).display === "inline") el.style.display = "inline-block";
-  el.style.width = `${el.getBoundingClientRect().width}px`;
-
+  const { cells, restore } = freeze(nodes);
   const start = performance.now();
   const frame = (now: number) => {
     const p = Math.min((now - start) / SCRAMBLE_MS, 1);
-    nodes.forEach((n, k) => {
-      const src = originals[k];
-      n.data = [...src]
-        .map((ch, i) => {
-          if (ch === " " || p >= (i + 1) / src.length) return ch;
-          return GLYPHS[(Math.random() * GLYPHS.length) | 0];
-        })
-        .join("");
+    cells.forEach((cell, i) => {
+      cell.el.textContent = p >= (i + 1) / cells.length ? cell.ch : GLYPHS[(Math.random() * GLYPHS.length) | 0];
     });
     if (p < 1) {
       requestAnimationFrame(frame);
       return;
     }
-    nodes.forEach((n, k) => (n.data = originals[k]));
-    el.style.display = prevDisplay;
-    el.style.width = prevWidth;
+    restore();
     running.delete(el);
   };
   requestAnimationFrame(frame);

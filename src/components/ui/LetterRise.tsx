@@ -44,7 +44,7 @@ export default function LetterRise({
   replay = true,
   ...rest
 }: Props) {
-  const ref = useRef<HTMLElement>(null);
+  const ref = useRef<HTMLSpanElement>(null);
 
   useLayoutEffect(() => {
     const el = ref.current;
@@ -55,7 +55,7 @@ export default function LetterRise({
       type: "lines,chars",
       linesClass: "letter-rise-line",
       charsClass: "letter-rise-char",
-      aria: "auto",
+      aria: "none",
       autoSplit: true,
       onSplit: (self) => {
         // Headings here often use a line-height far below the font size (e.g. 5rem on a 15vw font),
@@ -106,8 +106,11 @@ export default function LetterRise({
 
   return (
     // key: a text change remounts the element, so React never reconciles DOM that SplitText rewrote.
-    <Tag key={children} ref={ref} className={className} {...rest}>
-      {children}
+    <Tag key={children} className={className} {...rest}>
+      <span className="sr-only">{children}</span>
+      <span ref={ref} aria-hidden>
+        {children}
+      </span>
     </Tag>
   );
 }

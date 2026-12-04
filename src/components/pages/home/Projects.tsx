@@ -119,8 +119,8 @@ const Projects = () => {
           <LetterRise>{t("title")}</LetterRise>
         </h2>
         <p
-          aria-label={`${active + 1} / ${TOTAL}`}
           className="flex items-baseline gap-1.5 font-medium tabular-nums text-[#0A0A0A] text-[1.5rem]/[1.5rem] md:text-[2.5rem]/[2.5rem] tracking-[-0.06rem]">
+          <span className="sr-only">{`${active + 1} / ${TOTAL}`}</span>
           <span aria-hidden className="relative inline-block overflow-hidden">
             <span key={active} className="inline-block animate-[slide-rise_0.7s_cubic-bezier(0.22,1,0.36,1)]">
               {pad(active + 1)}
