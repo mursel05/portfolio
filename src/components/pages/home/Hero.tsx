@@ -52,7 +52,7 @@ const Hero = () => {
       <HeroTagline
         lines={HERO_TAGLINES}
         data-build="2"
-        className="relative px-5 md:px-10 pt-20 md:pt-30 font-anton-latin uppercase text-[#F3F0EC] text-[length:calc((100vw_-_2.5rem)/6.4)] md:text-[length:min(calc((100vw_-_5rem)/6.4),15.625rem)] leading-[0.92] tracking-[-0.02em]"
+        className="relative px-5 md:px-10 pt-20 md:pt-30 font-anton-latin uppercase text-[#F3F0EC] text-[length:calc((100vw_-_2.5rem)/7)] md:text-[length:min(calc((100vw_-_5rem)/9.8),15.625rem)] leading-[0.92] tracking-[-0.02em]"
       />
       <div className="relative mt-auto px-5 md:px-10 pb-10 md:pb-16 grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-10">
         <p data-build="3" className={`${small} whitespace-pre-line`}>
