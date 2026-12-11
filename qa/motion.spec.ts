@@ -80,4 +80,89 @@ test.describe("motion", () => {
     await expect(page.locator("h1")).toBeVisible();
     await ctx.close();
   });
+  test("hero tagline waits for the intro, then scrambles without moving the layout", async ({ page }) => {
+    await page.goto("/?intro");
+    const tagline = page.locator("[data-tagline-text]");
+    const first = await tagline.textContent();
+    await page.waitForTimeout(1500);
+    expect(await page.evaluate(() => document.documentElement.dataset.intro ?? null)).toBe("running");
+    expect(await tagline.textContent(), "no scramble while the intro runs").toBe(first);
+
+    await page.locator(".build-intro button").click();
+    await expect.poll(() => page.evaluate(() => document.documentElement.dataset.intro ?? null), { timeout: 3000 }).toBeNull();
+
+    const result = await page.evaluate(async (initial) => {
+      const box = (s: string) => document.querySelector(s)!.getBoundingClientRect();
+      const snap = () => ({ tagline: box("[data-tagline]"), h1: box("h1"), grid: box('[data-build="3"]') });
+      const base = snap();
+      const texts = new Set<string>();
+      let worst = 0;
+      const end = performance.now() + 7000;
+      while (performance.now() < end) {
+        await new Promise((r) => setTimeout(r, 100));
+        const now = snap();
+        for (const k of ["tagline", "h1", "grid"] as const) {
+          worst = Math.max(worst, Math.abs(now[k].top - base[k].top), Math.abs(now[k].height - base[k].height));
+        }
+        texts.add(document.querySelector("[data-tagline-text]")!.textContent ?? "");
+      }
+      return { worst, changed: [...texts].some((t) => t !== initial) };
+    }, first);
+    expect(result.changed, "tagline rotates after the intro").toBe(true);
+    expect(result.worst, "rotating tagline never shifts the hero layout (px)").toBeLessThanOrEqual(1);
+  });
+
+  test("reduced motion keeps one static tagline", async ({ browser }) => {
+    const ctx = await browser.newContext({ reducedMotion: "reduce" });
+    const page = await ctx.newPage();
+    await page.goto("/");
+    const tagline = page.locator("[data-tagline-text]");
+    const first = await tagline.textContent();
+    await page.waitForTimeout(5500);
+    expect(await tagline.textContent()).toBe(first);
+    await ctx.close();
+  });
+
+  for (const style of ["taut", "sag"] as const) {
+    test(`back to top (${style}): the winch stays put, the page is reeled up, everything cleans up`, async ({ page }) => {
+      await skipIntro(page);
+      await page.goto("/");
+      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+      await page.waitForTimeout(800);
+      const button = page.locator(`footer [data-hook="${style}"]`);
+      const before = (await button.boundingBox())!;
+      const startY = await page.evaluate(() => window.scrollY);
+      await button.click();
+
+      await page.waitForTimeout(1600);
+      const winch = (await page.locator(`[data-hook-winch="${style}"]`).boundingBox())!;
+      expect(Math.abs(winch.x - before.x), "winch keeps the button's screen position (x)").toBeLessThanOrEqual(2);
+      expect(Math.abs(winch.y - before.y), "winch keeps the button's screen position (y)").toBeLessThanOrEqual(2);
+      expect(await page.evaluate(() => window.scrollY), "page is being reeled up").toBeLessThan(startY);
+
+      await expect
+        .poll(
+          () =>
+            page.evaluate(() => ({
+              top: Math.round(window.scrollY),
+              overlays: document.querySelectorAll("body > canvas, [data-hook-winch]").length,
+            })),
+          { timeout: 8000 },
+        )
+        .toEqual({ top: 0, overlays: 0 });
+      await expect(button).toHaveCSS("visibility", "visible");
+    });
+  }
+
+  test("reduced motion: back to top jumps with no rope", async ({ browser }) => {
+    const ctx = await browser.newContext({ reducedMotion: "reduce" });
+    const page = await ctx.newPage();
+    await page.goto("/");
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await page.waitForTimeout(500);
+    await page.locator('footer [data-hook="taut"]').click();
+    await expect.poll(() => page.evaluate(() => Math.round(window.scrollY)), { timeout: 3000 }).toBe(0);
+    expect(await page.evaluate(() => document.querySelectorAll("body > canvas, [data-hook-winch]").length)).toBe(0);
+    await ctx.close();
+  });
 });

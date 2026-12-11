@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import gsap from "gsap";
 
-const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+=/";
+export const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+=/";
 const SCRAMBLE_MS = 420;
 
 function textNodes(el: Element) {

@@ -8,8 +8,13 @@ import { CV_URL, EMAIL, PHONE, socials } from "@/lib/info";
 import { NAME } from "@/lib/seo";
 import LetterRise from "@/components/ui/LetterRise";
 import WarpGrid from "@/components/ui/WarpGrid";
-import { hookToTop } from "@/lib/hookToTop";
+import { hookToTop, type HookStyle } from "@/lib/hookToTop";
 import { noteAt, playNote } from "@/lib/sound";
+
+const hookStyles: { style: HookStyle; tag: string }[] = [
+  { style: "taut", tag: "A" },
+  { style: "sag", tag: "B" },
+];
 
 const nav = [
   { key: "work", href: "/work" },
@@ -131,18 +136,27 @@ const Footer = () => {
         </a>
       </div>
 
-      <div className="flex items-center justify-between gap-4 border-t border-[#6D6C6A] py-5 md:py-7">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#6D6C6A] py-5 md:py-7">
         <p lang="en" className={label}>
           © {new Date().getFullYear()} {NAME}
         </p>
         <p className={`${label} hidden md:block`}>{t("role")}</p>
-        <button
-          type="button"
-          onClick={(e) => hookToTop(e.currentTarget.querySelector("svg"))}
-          className={`${linkClass} flex cursor-pointer items-center gap-2`}>
-          {t("top")}
-          <ArrowUp size={16} />
-        </button>
+        <div className="flex items-center gap-5 md:gap-8">
+          {hookStyles.map(({ style, tag }) => (
+            <button
+              key={style}
+              type="button"
+              data-hook={style}
+              onClick={(e) => hookToTop(e.currentTarget, style)}
+              className={`${linkClass} flex cursor-pointer items-center gap-2`}>
+              {t("top")}
+              <ArrowUp size={16} />
+              <span lang="en" className="text-[#ADADAD]">
+                {tag}
+              </span>
+            </button>
+          ))}
+        </div>
       </div>
     </footer>
   );
