@@ -81,6 +81,86 @@ const Screen = ({ kind }: { kind: SubdomainScreen }) => {
     );
   }
 
+  if (kind === "case") {
+    return (
+      <div className="absolute inset-0 flex gap-3 bg-[#FAF8F5] p-3 md:gap-5 md:p-5">
+        <div className="flex w-1/3 flex-col gap-2 md:gap-3">
+          {["A", "B", "C"].map((s, i) => (
+            <div key={s} className={`flex items-center gap-2 border p-1.5 md:p-2 ${i === 1 ? "border-[#0A0A0A] bg-white" : "border-[#D7D9DB]"}`}>
+              <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-[#0A0A0A] font-anton text-[0.625rem] text-[#F3F0EC] md:size-8 md:text-[0.75rem]">
+                {s}
+              </span>
+              <span className="flex min-w-0 flex-1 flex-col gap-1">
+                <span className="h-1.5 w-4/5 bg-[#ADADAD]" />
+                <span className="h-1.5 w-1/2 bg-[#D7D9DB]" />
+              </span>
+            </div>
+          ))}
+        </div>
+        <div className="flex flex-1 flex-col justify-end gap-2 md:gap-3">
+          <span className="h-6 w-3/5 self-end bg-[#0A0A0A] md:h-8" />
+          <span className="h-10 w-4/5 self-start border border-[#D7D9DB] bg-white md:h-14" />
+          <div className="flex gap-2">
+            {[0, 1, 2].map((i) => (
+              <span key={i} className="flex h-8 flex-1 items-center justify-center border border-dashed border-[#6D6C6A] md:h-11">
+                <svg viewBox="0 0 24 24" className="size-3.5 md:size-4" aria-hidden>
+                  <circle cx="10" cy="10" r="6" fill="none" stroke="#0A0A0A" strokeWidth="2" />
+                  <path d="M15 15l6 6" stroke="#0A0A0A" strokeWidth="2" />
+                </svg>
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (kind === "arcade") {
+    return (
+      <div className="absolute inset-0 overflow-hidden bg-[#212325]">
+        <div lang="en" className="absolute inset-x-3 top-3 flex items-center justify-between font-mono text-[0.625rem] text-[#F3F0EC] md:inset-x-5 md:top-4 md:text-[0.75rem]">
+          <span>SCORE 012</span>
+          <span aria-hidden className="flex gap-1">
+            {[0, 1, 2].map((i) => (
+              <svg key={i} viewBox="0 0 16 14" className="h-2.5 w-3 md:h-3 md:w-3.5">
+                <path d="M8 13L1.5 6.5A3.5 3.5 0 0 1 8 2.5a3.5 3.5 0 0 1 6.5 4z" fill={i < 2 ? "#F3F0EC" : "none"} stroke="#F3F0EC" strokeWidth="1.2" />
+              </svg>
+            ))}
+          </span>
+        </div>
+        <svg viewBox="0 0 400 200" className="absolute inset-0 h-full w-full" aria-hidden>
+          <rect x="186" y="116" width="28" height="28" fill="#F3F0EC" />
+          {[
+            [70, 60],
+            [300, 52],
+            [120, 150],
+            [330, 140],
+            [240, 86],
+          ].map(([x, y], i) => (
+            <rect key={i} x={x} y={y} width="16" height="16" fill="none" stroke="#ADADAD" strokeWidth="2" />
+          ))}
+          <path d="M104 112 L96 104 a4 4 0 0 1 8 -6 a4 4 0 0 1 8 6 z" fill="#F3F0EC" />
+        </svg>
+      </div>
+    );
+  }
+
+  if (kind === "versus") {
+    return (
+      <div className="absolute inset-0 flex items-center justify-center gap-3 bg-[#FAF8F5] p-4 md:gap-6 md:p-8">
+        {["01", "02"].map((n, i) => (
+          <div key={n} className={`flex h-full max-h-56 flex-1 flex-col border border-[#0A0A0A] ${i === 0 ? "bg-white" : "bg-[#0A0A0A]"}`}>
+            <div className={`m-2 flex-1 md:m-3 ${i === 0 ? "bg-[#D7D9DB]" : "bg-[#6D6C6A]"}`} />
+            <span className={`mx-2 mb-2 h-2 w-1/2 md:mx-3 md:mb-3 ${i === 0 ? "bg-[#0A0A0A]" : "bg-[#F3F0EC]"}`} />
+          </div>
+        ))}
+        <span lang="en" className="absolute flex size-9 items-center justify-center rounded-full bg-[#F3F0EC] font-anton text-[0.875rem] text-[#0A0A0A] ring-1 ring-[#0A0A0A] md:size-12 md:text-[1.125rem]">
+          VS
+        </span>
+      </div>
+    );
+  }
+
   return (
     <div className="absolute inset-0 overflow-hidden bg-[#F3F0EC]">
       <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice" className="absolute inset-0 h-full w-full" aria-hidden>
@@ -179,7 +259,7 @@ const Subdomains = () => {
             <div
               data-screen
               className="relative aspect-4/3 overflow-hidden rounded-sm bg-[#F3F0EC] bg-[linear-gradient(#E4E0DA_1px,transparent_1px),linear-gradient(90deg,#E4E0DA_1px,transparent_1px)] bg-size-[2rem_2rem] md:aspect-5/3">
-              <div className="absolute left-4 top-4 hidden flex-col gap-3.5 md:flex">
+              <div className="absolute left-4 top-4 hidden grid-flow-col grid-rows-4 gap-x-2 gap-y-3.5 md:grid">
                 {subdomains.map((s, i) => (
                   <button
                     key={s.id}
@@ -201,7 +281,7 @@ const Subdomains = () => {
               <div
                 ref={windowRef}
                 data-window
-                className="absolute inset-x-2 top-2 bottom-12 flex flex-col border border-[#0A0A0A] bg-white shadow-[0.375rem_0.375rem_0_#0A0A0A] md:left-[7.25rem] md:right-8 md:top-6 md:bottom-16 md:shadow-[0.5rem_0.5rem_0_#0A0A0A]">
+                className="absolute inset-x-2 top-2 bottom-12 flex flex-col border border-[#0A0A0A] bg-white shadow-[0.375rem_0.375rem_0_#0A0A0A] md:left-[12.25rem] md:right-8 md:top-6 md:bottom-16 md:shadow-[0.5rem_0.5rem_0_#0A0A0A]">
                 <div className="flex h-8 shrink-0 items-center justify-between border-b border-[#0A0A0A] px-3">
                   <span lang="en" className="text-[0.75rem] font-medium text-[#0A0A0A]">
                     {current.name}

@@ -75,6 +75,27 @@ export const subdomains = [
     stack: "Next.js · NestJS · Socket.IO · FFmpeg · Northflank",
     screen: "stickers",
   },
+  {
+    id: "detective",
+    host: "detective.mursal.dev",
+    name: "Detective",
+    stack: "Next.js · TypeScript · Gemini · Vercel",
+    screen: "case",
+  },
+  {
+    id: "dinomu",
+    host: "dinomu.mursal.dev",
+    name: "DinomU",
+    stack: "TypeScript · PixiJS · Vite · Vercel",
+    screen: "arcade",
+  },
+  {
+    id: "secmece",
+    host: "secmece.mursal.dev",
+    name: "Seçmece",
+    stack: "Next.js · TypeScript · Tailwind CSS · Vercel",
+    screen: "versus",
+  },
 ] as const;
 
 export type SubdomainScreen = (typeof subdomains)[number]["screen"];

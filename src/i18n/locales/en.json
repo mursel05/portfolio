@@ -75,6 +75,15 @@
       },
       "sticker": {
         "description": "Turns a short video into an animated WhatsApp sticker that plays its own sound."
+      },
+      "detective": {
+        "description": "A detective game: you question suspects played by Gemini, collect clues and piece each case together."
+      },
+      "dinomu": {
+        "description": "An arcade game in the browser: dodge the enemies, grab hearts to stay alive and chase your high score."
+      },
+      "secmece": {
+        "description": "A mobile-first “which one?” game in Turkish: pick one of two things, round after round, across dozens of categories."
       }
     }
   },

@@ -75,6 +75,15 @@
       },
       "sticker": {
         "description": "Qısa videonu öz səsi olan animasiyalı WhatsApp stikerinə çevirir."
+      },
+      "detective": {
+        "description": "Detektiv oyunu: Gemini-nin canlandırdığı şübhəliləri sorğu-sual edir, ipucları toplayır və hər işi açırsan."
+      },
+      "dinomu": {
+        "description": "Brauzerdə arcade oyunu: düşmənlərdən qaç, sağ qalmaq üçün ürəkləri topla və rekordunu yenilə."
+      },
+      "secmece": {
+        "description": "Türk dilində, mobil üçün “hansı?” oyunu: onlarla kateqoriyada hər raundda iki şeydən birini seç."
       }
     }
   },
