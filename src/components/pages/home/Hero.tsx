@@ -76,7 +76,7 @@ const Hero = () => {
         <span
           data-build="2.1"
           lang="en"
-          className={`${subline} mt-4 md:mt-[calc(var(--h-d)*0.3)] w-fit`}>
+          className={`${subline} mt-5 md:mt-[calc(var(--h-d)*0.38)] w-fit`}>
           {tm("jobTitle")}
         </span>
       </h1>
