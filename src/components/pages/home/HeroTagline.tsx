@@ -76,7 +76,7 @@ export default function HeroTagline({ lines, className = "", ...rest }: Props) {
 
   return (
     <p lang="en" data-tagline className={className} {...rest}>
-      <span className="relative grid">
+      <span className="relative grid overflow-hidden">
         {lines.map((line) => (
           <span
             key={line}
@@ -85,7 +85,7 @@ export default function HeroTagline({ lines, className = "", ...rest }: Props) {
             className="invisible [grid-area:1/1] before:content-[attr(data-text)]"
           />
         ))}
-        <span ref={textRef} data-tagline-text className="absolute inset-x-0 top-0">
+        <span ref={textRef} data-tagline-text className="absolute inset-x-0 top-0 [overflow-wrap:anywhere]">
           {lines[0]}
         </span>
       </span>
