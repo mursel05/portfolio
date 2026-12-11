@@ -45,7 +45,7 @@ test.describe("motion", () => {
     const state = await page.evaluate(() => ({
       running: document.documentElement.dataset.intro,
       bg: getComputedStyle(document.querySelector<HTMLElement>("[data-build-instant]")!).opacity,
-      h1Shown: [...document.querySelectorAll<HTMLElement>("h1 .letter-rise-char")].some((c) => c.style.visibility === "visible"),
+      h1Shown: [...document.querySelectorAll<HTMLElement>("[data-tagline-text] span span")].some((c) => c.style.visibility === "visible"),
     }));
     expect(state.running).toBe("running");
     expect(Number(state.bg), "background visible before the agents build the heading").toBeGreaterThan(0);
@@ -58,7 +58,7 @@ test.describe("motion", () => {
     await page.goto("/?intro");
     const handle = await page.waitForFunction(
       () => {
-        const c = document.querySelector("h1 .build-caret");
+        const c = document.querySelector("[data-tagline] .build-caret");
         if (!c) return null;
         const after = getComputedStyle(c, "::after");
         return { bottom: after.bottom, height: parseFloat(after.height), font: parseFloat(getComputedStyle(c).fontSize) };
@@ -77,7 +77,7 @@ test.describe("motion", () => {
     await page.goto("/");
     await page.waitForTimeout(800);
     expect(await page.evaluate(() => document.documentElement.dataset.intro ?? null)).toBeNull();
-    await expect(page.locator("h1")).toBeVisible();
+    await expect(page.locator("[data-tagline]")).toBeVisible();
     await ctx.close();
   });
   test("hero tagline waits for the intro, then scrambles without moving the layout", async ({ page }) => {
@@ -93,7 +93,7 @@ test.describe("motion", () => {
 
     const result = await page.evaluate(async (initial) => {
       const box = (s: string) => document.querySelector(s)!.getBoundingClientRect();
-      const snap = () => ({ tagline: box("[data-tagline]"), h1: box("h1"), grid: box('[data-build="3"]') });
+      const snap = () => ({ tagline: box("[data-tagline]"), grid: box('[data-build="3"]') });
       const base = snap();
       const texts = new Set<string>();
       let worst = 0;
@@ -101,7 +101,7 @@ test.describe("motion", () => {
       while (performance.now() < end) {
         await new Promise((r) => setTimeout(r, 100));
         const now = snap();
-        for (const k of ["tagline", "h1", "grid"] as const) {
+        for (const k of ["tagline", "grid"] as const) {
           worst = Math.max(worst, Math.abs(now[k].top - base[k].top), Math.abs(now[k].height - base[k].height));
         }
         texts.add(document.querySelector("[data-tagline-text]")!.textContent ?? "");
@@ -123,36 +123,34 @@ test.describe("motion", () => {
     await ctx.close();
   });
 
-  for (const style of ["taut", "sag"] as const) {
-    test(`back to top (${style}): the winch stays put, the page is reeled up, everything cleans up`, async ({ page }) => {
-      await skipIntro(page);
-      await page.goto("/");
-      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-      await page.waitForTimeout(800);
-      const button = page.locator(`footer [data-hook="${style}"]`);
-      const before = (await button.boundingBox())!;
-      const startY = await page.evaluate(() => window.scrollY);
-      await button.click();
+  test("back to top: the winch stays put, the page is reeled up, everything cleans up", async ({ page }) => {
+    await skipIntro(page);
+    await page.goto("/");
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await page.waitForTimeout(800);
+    const button = page.locator("footer [data-hook]");
+    const before = (await button.boundingBox())!;
+    const startY = await page.evaluate(() => window.scrollY);
+    await button.click();
 
-      await page.waitForTimeout(1600);
-      const winch = (await page.locator(`[data-hook-winch="${style}"]`).boundingBox())!;
-      expect(Math.abs(winch.x - before.x), "winch keeps the button's screen position (x)").toBeLessThanOrEqual(2);
-      expect(Math.abs(winch.y - before.y), "winch keeps the button's screen position (y)").toBeLessThanOrEqual(2);
-      expect(await page.evaluate(() => window.scrollY), "page is being reeled up").toBeLessThan(startY);
+    await page.waitForTimeout(1600);
+    const winch = (await page.locator("[data-hook-winch]").boundingBox())!;
+    expect(Math.abs(winch.x - before.x), "winch keeps the button's screen position (x)").toBeLessThanOrEqual(2);
+    expect(Math.abs(winch.y - before.y), "winch keeps the button's screen position (y)").toBeLessThanOrEqual(2);
+    expect(await page.evaluate(() => window.scrollY), "page is being reeled up").toBeLessThan(startY);
 
-      await expect
-        .poll(
-          () =>
-            page.evaluate(() => ({
-              top: Math.round(window.scrollY),
-              overlays: document.querySelectorAll("body > canvas, [data-hook-winch]").length,
-            })),
-          { timeout: 8000 },
-        )
-        .toEqual({ top: 0, overlays: 0 });
-      await expect(button).toHaveCSS("visibility", "visible");
-    });
-  }
+    await expect
+      .poll(
+        () =>
+          page.evaluate(() => ({
+            top: Math.round(window.scrollY),
+            overlays: document.querySelectorAll("body > canvas, [data-hook-winch]").length,
+          })),
+        { timeout: 8000 },
+      )
+      .toEqual({ top: 0, overlays: 0 });
+    await expect(button).toHaveCSS("visibility", "visible");
+  });
 
   test("reduced motion: back to top jumps with no rope", async ({ browser }) => {
     const ctx = await browser.newContext({ reducedMotion: "reduce" });
@@ -160,7 +158,7 @@ test.describe("motion", () => {
     await page.goto("/");
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     await page.waitForTimeout(500);
-    await page.locator('footer [data-hook="taut"]').click();
+    await page.locator("footer [data-hook]").click();
     await expect.poll(() => page.evaluate(() => Math.round(window.scrollY)), { timeout: 3000 }).toBe(0);
     expect(await page.evaluate(() => document.querySelectorAll("body > canvas, [data-hook-winch]").length)).toBe(0);
     await ctx.close();

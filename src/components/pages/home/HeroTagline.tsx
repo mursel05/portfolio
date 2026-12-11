@@ -9,6 +9,7 @@ gsap.registerPlugin(ScrambleTextPlugin);
 
 const HOLD = 3.2;
 const SCRAMBLE = 1.2;
+const FIRST_HOLD = 1.6;
 
 type Props = HTMLAttributes<HTMLParagraphElement> & {
   lines: readonly string[];
@@ -36,10 +37,19 @@ export default function HeroTagline({ lines, className = "", ...rest }: Props) {
     });
 
     let started = false;
+    let primed = false;
     let inView = true;
     const sync = () => {
-      if (started && inView) tl.play();
-      else tl.pause();
+      if (!started || !inView) {
+        tl.pause();
+        return;
+      }
+      if (!primed) {
+        primed = true;
+        tl.play(HOLD - FIRST_HOLD);
+        return;
+      }
+      tl.play();
     };
     const start = () => {
       started = true;
@@ -65,12 +75,19 @@ export default function HeroTagline({ lines, className = "", ...rest }: Props) {
   }, [lines]);
 
   return (
-    <p lang="en" data-tagline className={`whitespace-nowrap ${className}`} {...rest}>
-      <span aria-hidden className="text-white/40">
-        {"// "}
-      </span>
-      <span ref={textRef} data-tagline-text>
-        {lines[0]}
+    <p lang="en" data-tagline className={className} {...rest}>
+      <span className="relative grid">
+        {lines.map((line) => (
+          <span
+            key={line}
+            aria-hidden
+            data-text={line}
+            className="invisible [grid-area:1/1] before:content-[attr(data-text)]"
+          />
+        ))}
+        <span ref={textRef} data-tagline-text className="absolute inset-x-0 top-0">
+          {lines[0]}
+        </span>
       </span>
     </p>
   );

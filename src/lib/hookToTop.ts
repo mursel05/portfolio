@@ -8,8 +8,8 @@ import { getLenis } from "@/lib/lenis";
  *  3. Pull: the page is reeled up under a rope stretched between the hook and the winch, so the rope's
  *     length is always the live distance between its two ends and neither end ever floats free.
  *  4. Settle: at the top the hook lets go and is reeled back into the winch, which settles and fades out.
- * Two rope styles for comparison: "taut" is a straight line from launch to release; "sag" is a verlet rope
- * (gravity, inertia, length constraints) that droops and swings after launch, then snaps tight to pull.
+ * The rope is a verlet simulation (gravity, inertia, length constraints): it droops and swings after launch,
+ * then snaps tight to pull.
  * Reduced motion: plain jump to the top.
  */
 
@@ -22,7 +22,7 @@ const HOOK_SVG =
 const HOOK = 26; // rendered hook size (px); the rope ties on at the bottom centre
 const EMBED = 4; // px the tail rises past "tip at the edge": the drawn tip ends ~1px into the edge
 const PULL = 1.4; // seconds of scroll
-const SAG_SLACK = 1.14; // sag rope length relative to the hook-to-winch distance before it snaps tight
+const ROPE_SLACK = 1.14;
 const N = 30; // rope points
 const GRAVITY = 1800; // px/s²
 
@@ -37,8 +37,6 @@ type Particle = {
   max: number;
   size: number;
 };
-
-export type HookStyle = "taut" | "sag";
 
 let busy = false;
 
@@ -68,7 +66,7 @@ function makeCanvas(z: number, blend: boolean) {
   return { c, g };
 }
 
-export function hookToTop(button: HTMLElement | null, style: HookStyle = "taut") {
+export function hookToTop(button: HTMLElement | null) {
   if (busy) return;
   if (!button || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     scrollToTop(0);
@@ -93,7 +91,7 @@ export function hookToTop(button: HTMLElement | null, style: HookStyle = "taut")
   const winchEl = button.cloneNode(true) as HTMLElement;
   winchEl.setAttribute("aria-hidden", "true");
   winchEl.setAttribute("tabindex", "-1");
-  winchEl.dataset.hookWinch = style;
+  winchEl.dataset.hookWinch = "";
   winchEl.style.cssText = `position:fixed;left:${br.left}px;top:${br.top}px;width:${br.width}px;height:${br.height}px;margin:0;z-index:302;pointer-events:none;mix-blend-mode:difference;color:#fff;transition:none;will-change:transform,opacity`;
   document.body.append(winchEl);
   const prevVisibility = button.style.visibility;
@@ -110,10 +108,10 @@ export function hookToTop(button: HTMLElement | null, style: HookStyle = "taut")
   const ir = icon.getBoundingClientRect();
   const anchor = { x: ir.left + ir.width / 2, y: ir.top + ir.height / 2 };
   const tail = { x: anchor.x, y: anchor.y };
-  const ctl = { slack: style === "sag" ? SAG_SLACK : 1, alpha: 1, hook: 0 };
+  const ctl = { slack: ROPE_SLACK, alpha: 1, hook: 0 };
 
   const pts: Pt[] = Array.from({ length: N }, (_, i) => {
-    const wobble = style === "sag" ? Math.sin((i / (N - 1)) * Math.PI * 3) * 5 : 0;
+    const wobble = Math.sin((i / (N - 1)) * Math.PI * 3) * 5;
     return { x: anchor.x, y: anchor.y, px: anchor.x - wobble, py: anchor.y };
   });
 
@@ -138,15 +136,6 @@ export function hookToTop(button: HTMLElement | null, style: HookStyle = "taut")
   };
 
   let flying = false;
-
-  const straighten = () => {
-    for (let i = 0; i < N; i++) {
-      const t = i / (N - 1);
-      const p = pts[i];
-      p.x = p.px = tail.x + (anchor.x - tail.x) * t;
-      p.y = p.py = tail.y + (anchor.y - tail.y) * t;
-    }
-  };
 
   const simulate = (dt: number) => {
     const dist = Math.hypot(tail.x - anchor.x, tail.y - anchor.y);
@@ -276,12 +265,8 @@ export function hookToTop(button: HTMLElement | null, style: HookStyle = "taut")
 
   const tick = (_time: number, deltaMs: number) => {
     const dt = Math.min((deltaMs / 1000) * speed, 1 / 30);
-    if (style === "sag") {
-      simulate(dt / 2);
-      simulate(dt / 2);
-    } else {
-      straighten();
-    }
+    simulate(dt / 2);
+    simulate(dt / 2);
     if (flying && Math.random() < 0.9) spark(tail.x, tail.y, Math.PI / 2 + rand(-0.5, 0.5), rand(60, 220), rand(0.2, 0.4), rand(1, 2));
     drawRope();
     drawHook();
@@ -342,10 +327,7 @@ export function hookToTop(button: HTMLElement | null, style: HookStyle = "taut")
       if (prongs) prongs.style.transform = "scaleX(1)";
     }, ">");
 
-  if (style === "sag") launch.to(ctl, { slack: 0.995, duration: 0.18, ease: "power3.in" }, "+=0.4");
-  else launch.to({}, { duration: 0.12 });
-
-  launch.add(() => {
+  launch.to(ctl, { slack: 0.995, duration: 0.18, ease: "power3.in" }, "+=0.4").add(() => {
     strain.play();
     scrollToTop(PULL / speed, settle);
   });
