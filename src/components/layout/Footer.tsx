@@ -1,9 +1,15 @@
 "use client";
 
+import { useLayoutEffect, useRef } from "react";
 import { Link } from "@/i18n/navigation";
 import { ArrowUp } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { EMAIL, PHONE, socials } from "@/lib/info";
+import { CV_URL, EMAIL, PHONE, socials } from "@/lib/info";
+import { NAME } from "@/lib/seo";
+import LetterRise from "@/components/ui/LetterRise";
+import WarpGrid from "@/components/ui/WarpGrid";
+import { hookToTop } from "@/lib/hookToTop";
+import { noteAt, playNote } from "@/lib/sound";
 
 const nav = [
   { key: "work", href: "/work" },
@@ -16,23 +22,50 @@ const label =
 const linkClass =
   "text-[#F3F0EC] text-[1rem] font-semibold tracking-[-0.0625rem] uppercase transition-opacity duration-300 hover:opacity-60";
 
+/** Sizes the CTA so it spans the full footer width in any locale ("Let's talk" / "Danışaq" / "Обсудим"). */
+function useFitWidth(text: string) {
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const targetRef = useRef<HTMLAnchorElement>(null);
+
+  useLayoutEffect(() => {
+    const wrap = wrapRef.current;
+    const target = targetRef.current;
+    if (!wrap || !target) return;
+
+    const fit = () => {
+      target.style.fontSize = "100px";
+      const ratio = wrap.clientWidth / target.scrollWidth;
+      target.style.fontSize = `${Math.min(100 * ratio, 420)}px`;
+    };
+
+    fit();
+    document.fonts?.ready.then(fit);
+    const ro = new ResizeObserver(fit);
+    ro.observe(wrap);
+    return () => ro.disconnect();
+  }, [text]);
+
+  return { wrapRef, targetRef };
+}
+
+/** Hovering a letter of the CTA plays its note (pentatonic, left to right) once sound is enabled. */
+function playLetter(e: React.PointerEvent<HTMLElement>, last: React.RefObject<Element | null>) {
+  const char = (e.target as Element).closest(".letter-rise-char");
+  if (!char || char === last.current) return;
+  last.current = char;
+  const chars = [...e.currentTarget.querySelectorAll(".letter-rise-char")];
+  playNote(noteAt(chars.indexOf(char)), { volume: 0.045, duration: 1.1 });
+}
+
 const Footer = () => {
+  const lastLetter = useRef<Element | null>(null);
   const t = useTranslations("common");
   const tn = useTranslations("nav");
+  const cta = t("cta");
+  const { wrapRef, targetRef } = useFitWidth(cta);
 
   return (
-    <footer className="flex flex-col gap-10 overflow-hidden bg-[#0A0A0A] px-5 pt-10 md:gap-15 md:px-10 md:pt-15">
-      <div className="flex flex-col gap-6 border-b border-[#6D6C6A] pb-8 md:flex-row md:items-end md:justify-between md:gap-8 md:pb-15">
-        <h2 className="text-[#F3F0EC] text-[3rem]/[2.5rem] md:text-[5.625rem]/[5rem] font-medium tracking-[-0.0313rem] uppercase">
-          {t("letsBuild")}
-          <br />
-          {t("somethingTogether")}
-        </h2>
-        <p className="text-start md:text-end text-[#ADADAD] font-medium text-[1rem]/[1.25rem] md:text-[1.125rem]/[1.3125rem] tracking-[-0.045rem] md:whitespace-pre-line">
-          {t("openTo")}
-        </p>
-      </div>
-
+    <footer className="on-dark flex flex-col gap-10 overflow-hidden bg-[#0A0A0A] px-5 pt-10 md:gap-15 md:px-10 md:pt-15">
       <div className="relative grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-5 md:gap-10">
         <div className="col-span-2 flex flex-col gap-3 md:col-span-2">
           <p className={label}>{t("sayHello")}</p>
@@ -47,10 +80,13 @@ const Footer = () => {
           <p className={label}>{t("navigate")}</p>
           <div className="flex flex-col gap-2">
             {nav.map((n) => (
-              <Link key={n.href} href={n.href} className={linkClass}>
+              <Link key={n.href} href={n.href} data-scramble className={linkClass}>
                 {tn(n.key)}
               </Link>
             ))}
+            <a href={CV_URL} target="_blank" rel="noopener" data-scramble className={linkClass}>
+              {t("cv")}
+            </a>
           </div>
         </div>
 
@@ -64,7 +100,7 @@ const Footer = () => {
                 href={s.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={linkClass}>
+                data-scramble className={linkClass}>
                 {s.label}
               </a>
             ))}
@@ -73,26 +109,36 @@ const Footer = () => {
 
         <div className="col-span-2 flex flex-col gap-3 md:col-span-1">
           <p className={label}>{t("phone")}</p>
-          <a href={`tel:${PHONE.replace(/\s/g, "")}`} className={linkClass}>
+          <a href={`tel:${PHONE.replace(/\s/g, "")}`} data-scramble className={linkClass}>
             {PHONE}
           </a>
         </div>
       </div>
 
-      <p
-        aria-hidden
-        className="font-anton uppercase text-[#F3F0EC] text-[clamp(4rem,18.5vw,18rem)] leading-[0.85] tracking-[-0.02em] mb-[-0.06em]">
-        Mursal
-      </p>
+      <div ref={wrapRef} className="relative flex flex-col gap-4 md:gap-6">
+        <WarpGrid className="-top-10 md:-top-15" />
+        <p className="relative max-w-md text-[#ADADAD] font-medium text-[1rem]/[1.25rem] md:text-[1.125rem]/[1.3125rem] tracking-[-0.045rem]">
+          {t("openTo")}
+        </p>
+        <a
+          ref={targetRef}
+          href={`mailto:${EMAIL}`}
+          title={EMAIL}
+          onPointerOver={(e) => playLetter(e, lastLetter)}
+          onPointerLeave={() => (lastLetter.current = null)}
+          className="group relative inline-flex w-max items-end font-anton uppercase text-[#F3F0EC] text-[13vw] leading-[0.85] tracking-[-0.02em] mb-[-0.06em]">
+          <LetterRise>{cta}</LetterRise>
+        </a>
+      </div>
 
       <div className="flex items-center justify-between gap-4 border-t border-[#6D6C6A] py-5 md:py-7">
         <p lang="en" className={label}>
-          © {new Date().getFullYear()} Mursal Haxverdiyev
+          © {new Date().getFullYear()} {NAME}
         </p>
         <p className={`${label} hidden md:block`}>{t("role")}</p>
         <button
           type="button"
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          onClick={(e) => hookToTop(e.currentTarget.querySelector("svg"))}
           className={`${linkClass} flex cursor-pointer items-center gap-2`}>
           {t("top")}
           <ArrowUp size={16} />

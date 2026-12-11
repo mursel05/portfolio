@@ -134,9 +134,9 @@ export function personJsonLd(locale: string = routing.defaultLocale) {
           "@type": "CollegeOrUniversity",
           name: "The Academy of Public Administration Under the President of the Republic of Azerbaijan",
         },
-        address: { "@type": "PostalAddress", addressCountry: "AZ" },
+        address: { "@type": "PostalAddress", addressLocality: "Baku", addressCountry: "AZ" },
         nationality: { "@type": "Country", name: "Azerbaijan" },
-        knowsLanguage: ["az", "en"],
+        knowsLanguage: ["az", "en", "ru"],
         knowsAbout: [
           "Full-stack web development",
           "TypeScript",

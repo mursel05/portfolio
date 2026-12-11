@@ -6,6 +6,11 @@ import { useEffect, ReactNode } from "react";
 
 gsap.registerPlugin(ScrollTrigger);
 
+let current: Lenis | null = null;
+
+/** The page's Lenis instance (null before mount / after unmount), for programmatic scrolling. */
+export const getLenis = () => current;
+
 const LenisProvider = ({ children }: { children: ReactNode }) => {
   useEffect(() => {
     const lenis = new Lenis({
@@ -15,6 +20,7 @@ const LenisProvider = ({ children }: { children: ReactNode }) => {
       touchMultiplier: 1,
     });
 
+    current = lenis;
     lenis.on("scroll", ScrollTrigger.update);
 
     const rafCallback = (time: number) => {
@@ -27,6 +33,7 @@ const LenisProvider = ({ children }: { children: ReactNode }) => {
 
     return () => {
       gsap.ticker.remove(rafCallback);
+      if (current === lenis) current = null;
       lenis.destroy();
     };
   }, []);

@@ -37,6 +37,90 @@ body {
   }
 }
 
+/* Dark sections (hero over photo, footer): invert the selection so it stays visible. */
+.on-dark::selection,
+.on-dark *::selection {
+  background: #f3f0ec;
+  color: #0a0a0a;
+}
+
+/* BuildIntro: hidden unless the pre-paint script flagged this visit; opted-in elements start hidden.
+   Failsafe: if the intro script never runs, everything appears after 8s anyway. */
+html:not([data-intro="running"]) .build-intro {
+  display: none;
+}
+
+html[data-intro="running"] .build-intro {
+  animation: build-failsafe-hide 0s linear 8s forwards;
+}
+
+html[data-intro="running"] [data-build] {
+  opacity: 0;
+  animation: build-failsafe-show 0s linear 8s forwards;
+}
+
+@keyframes build-failsafe-show {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes build-failsafe-hide {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* BuildIntro typing caret: zero-size box on the baseline so it never shifts the text. */
+.build-caret {
+  display: inline-block;
+  position: relative;
+  width: 0;
+  height: 0;
+  vertical-align: baseline;
+}
+
+.build-caret::after {
+  content: "";
+  position: absolute;
+  left: 0.04em;
+  bottom: 0;
+  width: max(2px, 0.07em);
+  height: 0.72em;
+  height: 1cap;
+  background: currentColor;
+  animation: caret-blink 0.9s steps(1) infinite;
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Projects slide: counter digits and description rise into a mask on each change. */
+@keyframes slide-rise {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="slide-rise"] {
+    animation: none !important;
+  }
+}
+
+/* LetterRise: each split line is a mask (clip-path set in JS from the font metrics). */
+.letter-rise-char {
+  will-change: transform, opacity;
+}
+
 html[data-scroll-locked] .custom-scrollbar {
   opacity: 0 !important;
   pointer-events: none;

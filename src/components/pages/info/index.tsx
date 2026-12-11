@@ -1,8 +1,11 @@
-import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
+import { CV_URL } from "@/lib/info";
 import { certificates, education, formatMonth, formatPeriod } from "@/lib/work";
+import LetterRise from "@/components/ui/LetterRise";
+import ScrubReveal from "@/components/ui/ScrubReveal";
+import LiquidPortrait from "@/components/ui/LiquidPortrait";
 
 const skills = [
   { id: "languages", items: "JavaScript, TypeScript, HTML, CSS" },
@@ -32,6 +35,7 @@ const skills = [
 const languages = [
   { id: "az", level: "native" },
   { id: "en", level: "upperIntermediate" },
+  { id: "ru", level: "elementary" },
 ] as const;
 
 const eyebrow =
@@ -51,7 +55,7 @@ export default function InfoPage() {
     <main className="flex flex-col gap-12 px-5 pb-10 pt-24 md:gap-20 md:px-10 md:pb-15 md:pt-32">
       {/* header */}
       <div className="flex flex-col gap-6 border-b border-[#6D6C6A] pb-8 md:flex-row md:items-end md:justify-between md:gap-8 md:pb-15">
-        <h1 className={sectionTitle}>{t("title")}</h1>
+        <h1 className={sectionTitle}><LetterRise>{t("title")}</LetterRise></h1>
         <p className={`${eyebrow} md:text-center whitespace-pre-line`}>
           {t("facts")}
         </p>
@@ -64,43 +68,54 @@ export default function InfoPage() {
       <section
         aria-labelledby="about-title"
         className="grid grid-cols-1 gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:gap-10">
-        <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#D7D9DB] md:max-w-120">
-          <Image
-            src="/images/about.png"
-            alt="Mursal Haxverdiyev"
-            fill
-            priority
-            sizes="(min-width: 768px) 40vw, 100vw"
-            className="object-cover"
-          />
-        </div>
+        <LiquidPortrait
+          src="/images/about.jpg"
+          alt="Mursal Haxverdiyev"
+          sizes="(min-width: 768px) 40vw, 100vw"
+          className="aspect-[4/5] w-full bg-[#0A0A0A] md:max-w-120"
+        />
 
         <div className="flex flex-col justify-between gap-8">
           <div className="flex flex-col gap-6">
             <h2 id="about-title" className={eyebrow}>
               {t("about")}
             </h2>
-            <p className="text-[#0A0A0A] text-[1.25rem]/[1.75rem] md:text-[1.75rem]/[2.25rem] font-medium tracking-[-0.0625rem]">
+            <ScrubReveal play className="text-[#0A0A0A] text-[1.25rem]/[1.75rem] md:text-[1.75rem]/[2.25rem] font-medium tracking-[-0.0625rem]">
               {t("summary")}
-            </p>
+            </ScrubReveal>
           </div>
 
-          <Link
-            href="/contact"
-            className="group flex w-full cursor-pointer items-center justify-between gap-6 bg-[#0A0A0A] px-6 py-5 text-[#F3F0EC] text-[1rem] font-semibold tracking-[-0.0625rem] uppercase transition-opacity duration-300 hover:opacity-80 md:w-auto md:min-w-64 md:self-start">
-            {t("getInTouch")}
-            <ArrowUpRight
-              size={18}
-              className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-            />
-          </Link>
+          <div className="flex flex-col gap-3 md:flex-row md:self-start">
+            <Link
+              href="/contact"
+              data-magnetic="0.2"
+              className="group flex w-full cursor-pointer items-center justify-between gap-6 bg-[#0A0A0A] px-6 py-5 text-[#F3F0EC] text-[1rem] font-semibold tracking-[-0.0625rem] uppercase transition-opacity duration-300 hover:opacity-80 md:w-auto md:min-w-64">
+              {t("getInTouch")}
+              <ArrowUpRight
+                size={18}
+                className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
+            </Link>
+            <a
+              href={CV_URL}
+              target="_blank"
+              rel="noopener"
+              data-magnetic="0.2"
+              className="group flex w-full cursor-pointer items-center justify-between gap-6 border border-[#0A0A0A] px-6 py-5 text-[#0A0A0A] text-[1rem] font-semibold tracking-[-0.0625rem] uppercase transition-colors duration-300 hover:bg-[#0A0A0A] hover:text-[#F3F0EC] md:w-auto md:min-w-64">
+              {t("viewCv")}
+              <ArrowUpRight
+                size={18}
+                className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
+            </a>
+          </div>
         </div>
       </section>
 
       {/* skills */}
       <section aria-labelledby="skills-title" className="flex flex-col gap-6">
         <h2 id="skills-title" className={sectionTitle}>
-          {t("skills")}
+          <LetterRise>{t("skills")}</LetterRise>
         </h2>
         <div>
           {skills.map((s, i) => (
@@ -124,7 +139,7 @@ export default function InfoPage() {
         aria-labelledby="education-title"
         className="flex flex-col gap-6">
         <h2 id="education-title" className={sectionTitle}>
-          {t("education")}
+          <LetterRise>{t("education")}</LetterRise>
         </h2>
         <div>
           {education.map((e, i) => (
@@ -163,9 +178,14 @@ export default function InfoPage() {
                 key={c.id}
                 className="flex items-start justify-between gap-4 border-b border-[#D7D9DB] py-4">
                 <div className="flex min-w-0 flex-col gap-1">
-                  <p className="text-[#0A0A0A] text-[1rem]/[1.375rem] font-medium">
+                  <a
+                    href={c.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={t("viewCertificate", { name: t(`certificateNames.${c.id}`) })}
+                    className="self-start text-[#0A0A0A] text-[1rem]/[1.375rem] font-medium underline decoration-[#ADADAD] decoration-1 underline-offset-4 transition-colors duration-300 hover:decoration-[#0A0A0A]">
                     {t(`certificateNames.${c.id}`)}
-                  </p>
+                  </a>
                   <p
                     lang="en"
                     className="text-[#ADADAD] text-[0.75rem]/[1.05rem] md:text-[0.875rem]/[1.05rem] font-medium tracking-[-0.035rem] uppercase">

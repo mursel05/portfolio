@@ -93,6 +93,7 @@ const Form = () => {
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <button
           type="submit"
+          data-magnetic="0.2"
           disabled={status === "sending"}
           className="group flex w-full cursor-pointer items-center justify-between gap-6 bg-[#0A0A0A] px-6 py-5 text-[#F3F0EC] text-[1rem] font-semibold tracking-[-0.0625rem] uppercase transition-opacity duration-300 hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-50 md:w-auto md:min-w-64">
           {status === "sending" ? t("sending") : t("send")}

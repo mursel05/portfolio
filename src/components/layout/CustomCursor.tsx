@@ -25,19 +25,20 @@ export default function CustomCursor() {
       opacity: 0,
     });
 
-    const xTo = gsap.quickTo(el, "x", { duration: 0.2, ease: "power3.out" });
-    const yTo = gsap.quickTo(el, "y", { duration: 0.2, ease: "power3.out" });
+    // Position goes straight to the CSS `translate` property on every move: no easing, so the cursor
+    // stays glued to the pointer. (rotate/scale stay on GSAP's `transform`, which composes on top.)
+    const place = (x: number, y: number) => {
+      el.style.translate = `${x}px ${y}px`;
+    };
 
     let visible = false;
 
     const onMove = (e: PointerEvent) => {
+      place(e.clientX, e.clientY);
       if (!visible) {
-        gsap.set(el, { x: e.clientX, y: e.clientY });
         gsap.to(el, { opacity: 1, duration: 0.2 });
         visible = true;
       }
-      xTo(e.clientX);
-      yTo(e.clientY);
     };
 
     const onOver = (e: PointerEvent) => {
