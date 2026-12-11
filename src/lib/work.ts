@@ -46,6 +46,39 @@ export const projects = [
 
 export type ProjectId = (typeof projects)[number]["id"];
 
+export const subdomains = [
+  {
+    id: "saltline",
+    host: "saltline.mursal.dev",
+    name: "Saltline",
+    stack: "Three.js · Vercel",
+    screen: "scene",
+  },
+  {
+    id: "mongodb",
+    host: "mongodb.mursal.dev",
+    name: "MongoDB Shell",
+    stack: "Next.js · TypeScript · MongoDB · Vercel",
+    screen: "terminal",
+  },
+  {
+    id: "fastchat",
+    host: "fastchat.mursal.dev",
+    name: "FastChat",
+    stack: "Next.js · Node.js · WebSockets · MongoDB · Northflank",
+    screen: "chat",
+  },
+  {
+    id: "sticker",
+    host: "sticker.mursal.dev",
+    name: "VibeSticker",
+    stack: "Next.js · NestJS · Socket.IO · FFmpeg · Northflank",
+    screen: "stickers",
+  },
+] as const;
+
+export type SubdomainScreen = (typeof subdomains)[number]["screen"];
+
 /** Periods are "YYYY-MM"; `end: null` means ongoing. */
 export const experience = [
   { id: "microsol", company: "Microsol", start: "2026-02", end: "2026-11" },

@@ -163,4 +163,39 @@ test.describe("motion", () => {
     expect(await page.evaluate(() => document.querySelectorAll("body > canvas, [data-hook-winch]").length)).toBe(0);
     await ctx.close();
   });
+
+  test("subdomain mini PC switches apps, types the host and keeps its size", async ({ page }) => {
+    await skipIntro(page);
+    await page.goto("/");
+    await settle(page);
+    const section = page.locator("[data-subdomains]");
+    await section.scrollIntoViewIfNeeded();
+    const chips = section.locator('[role="toolbar"] button');
+    const count = await chips.count();
+    expect(count, "one taskbar chip per subdomain").toBeGreaterThan(1);
+    const screen = section.locator("[data-screen]");
+    const before = (await screen.boundingBox())!;
+    for (let i = count - 1; i >= 0; i--) {
+      await chips.nth(i).click();
+      await expect(chips.nth(i)).toHaveAttribute("aria-pressed", "true");
+      const host = (await section.locator("ul button").nth(i).textContent())!.trim();
+      await expect(section.locator("[data-address]")).toHaveText(host, { timeout: 3000 });
+      await expect(section.locator(`a[href="https://${host}"]`)).toBeVisible();
+      const now = (await screen.boundingBox())!;
+      expect(Math.abs(now.height - before.height), "monitor height stays fixed (px)").toBeLessThanOrEqual(1);
+    }
+  });
+
+  test("reduced motion: subdomain mini PC shows the full host at once", async ({ browser }) => {
+    const ctx = await browser.newContext({ reducedMotion: "reduce" });
+    const page = await ctx.newPage();
+    await page.goto("/");
+    const section = page.locator("[data-subdomains]");
+    await section.scrollIntoViewIfNeeded();
+    const chips = section.locator('[role="toolbar"] button');
+    await chips.nth(1).click();
+    const host = (await section.locator("ul button").nth(1).textContent())!.trim();
+    await expect(section.locator("[data-address]")).toHaveText(host, { timeout: 200 });
+    await ctx.close();
+  });
 });
