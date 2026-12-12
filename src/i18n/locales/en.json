@@ -3,6 +3,7 @@
     "home": "home",
     "work": "work",
     "info": "info",
+    "playground": "playground",
     "contact": "contact",
     "menu": "Menu",
     "close": "Close",
@@ -86,6 +87,11 @@
         "description": "A mobile-first “which one?” game in Turkish: pick one of two things, round after round, across dozens of categories."
       }
     }
+  },
+  "playground": {
+    "title": "Playground",
+    "stats": "Apps: {count}\nStatus: live",
+    "intro": "Games, tools and experiments\nI built and shipped, each\non its own subdomain."
   },
   "services": {
     "title": "What I do",
@@ -223,6 +229,10 @@
     "work": {
       "title": "Work & Experience",
       "description": "Live projects by Mursal Haxverdiyev (Storo, 3ssay, Jeff, Hiri, Morninx) and experience at Microsol, TogeTech, SHI Studio, Prepare.sh and Sabah.Hub."
+    },
+    "playground": {
+      "title": "Playground: Live Apps & Games",
+      "description": "Live apps and games by Mursal Haxverdiyev on mursal.dev subdomains: a Three.js shooter, an AI detective game on Gemini, a browser MongoDB shell and more."
     },
     "info": {
       "title": "About, Skills & Education",

@@ -1,5 +1,5 @@
 import { Link } from "@/i18n/navigation";
-import { CV_URL, EMAIL, HERO_TAGLINES, socials } from "@/lib/info";
+import { CV_URL, HERO_TAGLINES, socials } from "@/lib/info";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import LocaleSwitcher from "@/components/layout/LocaleSwitcher";
@@ -71,9 +71,9 @@ const Hero = () => {
       <div className="relative px-5 md:px-10 w-full">
         <div data-build="6" className="py-5 md:py-7 flex flex-col gap-4 md:flex-row md:items-center md:justify-between border-t border-white">
           <div className="flex items-center gap-6 md:gap-8">
-            <a href={`mailto:${EMAIL}`} data-scramble className={bar}>
-              {tc("sayHello")}
-            </a>
+            <Link href="/playground" data-scramble className={bar}>
+              {tn("playground")}
+            </Link>
             <a href={CV_URL} target="_blank" rel="noopener" data-scramble className={bar}>
               {tc("cv")}
             </a>

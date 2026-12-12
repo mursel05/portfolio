@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { subdomains, type SubdomainScreen } from "@/lib/work";
-import LetterRise from "@/components/ui/LetterRise";
 
 const TOTAL = subdomains.length;
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -235,12 +234,12 @@ const Subdomains = () => {
     <section
       data-subdomains
       aria-labelledby="subdomains-title"
-      className="flex flex-col gap-6 px-5 py-12 md:gap-8 md:px-10 md:py-16">
+      className="flex flex-col gap-6 md:gap-8">
       <div className="flex items-end justify-between gap-6">
         <h2
           id="subdomains-title"
-          className="text-[#0A0A0A] text-[2.5rem]/[2.25rem] md:text-[5.625rem]/[4.5rem] font-medium tracking-[-0.0313rem] uppercase">
-          <LetterRise>{t("title")}</LetterRise>
+          className="text-[#212325] text-[0.75rem]/[1.05rem] md:text-[0.875rem]/[1.05rem] font-medium tracking-[-0.035rem] uppercase">
+          {t("title")}
         </h2>
         <p className="flex items-baseline gap-1.5 font-medium tabular-nums text-[#0A0A0A] text-[1.5rem]/[1.5rem] md:text-[2.5rem]/[2.5rem] tracking-[-0.06rem]">
           <span className="sr-only">{`${active + 1} / ${TOTAL}`}</span>

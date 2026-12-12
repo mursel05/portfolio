@@ -3,6 +3,7 @@
     "home": "главная",
     "work": "работы",
     "info": "обо мне",
+    "playground": "песочница",
     "contact": "контакты",
     "menu": "Меню",
     "close": "Закрыть",
@@ -86,6 +87,11 @@
         "description": "Мобильная игра «что выберешь?» на турецком: в каждом раунде выбираешь одно из двух, десятки категорий."
       }
     }
+  },
+  "playground": {
+    "title": "Песочница",
+    "stats": "Приложения: {count}\nСтатус: онлайн",
+    "intro": "Игры, инструменты и эксперименты,\nкоторые я сделал и запустил,\nкаждый на своём поддомене."
   },
   "services": {
     "title": "Что я делаю",
@@ -223,6 +229,10 @@
     "work": {
       "title": "Работы и опыт",
       "description": "Проекты Mursal Haxverdiyev в продакшене (Storo, 3ssay, Jeff, Hiri, Morninx) и опыт в Microsol, TogeTech, SHI Studio, Prepare.sh и Sabah.Hub."
+    },
+    "playground": {
+      "title": "Песочница: живые приложения и игры",
+      "description": "Приложения и игры Mursal Haxverdiyev на поддоменах mursal.dev: шутер на Three.js, детективная игра на Gemini, оболочка MongoDB в браузере и другое."
     },
     "info": {
       "title": "Обо мне, навыки и образование",

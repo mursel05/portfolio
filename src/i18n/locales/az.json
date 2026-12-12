@@ -3,6 +3,7 @@
     "home": "ana səhifə",
     "work": "işlər",
     "info": "haqqımda",
+    "playground": "meydança",
     "contact": "əlaqə",
     "menu": "Menyu",
     "close": "Bağla",
@@ -86,6 +87,11 @@
         "description": "Türk dilində, mobil üçün “hansı?” oyunu: onlarla kateqoriyada hər raundda iki şeydən birini seç."
       }
     }
+  },
+  "playground": {
+    "title": "Meydança",
+    "stats": "Tətbiqlər: {count}\nStatus: canlı",
+    "intro": "Hazırlayıb yayımladığım oyunlar,\nalətlər və eksperimentlər,\nhər biri öz subdomenində."
   },
   "services": {
     "title": "Nə edirəm",
@@ -223,6 +229,10 @@
     "work": {
       "title": "İşlər və təcrübə",
       "description": "Mürsəl Haxverdiyevin canlı layihələri (Storo, 3ssay, Jeff, Hiri, Morninx) və Microsol, TogeTech, SHI Studio, Prepare.sh, Sabah.Hub-da iş təcrübəsi."
+    },
+    "playground": {
+      "title": "Meydança: canlı tətbiqlər və oyunlar",
+      "description": "Mürsəl Haxverdiyevin mursal.dev subdomenlərində canlı tətbiq və oyunları: Three.js atıcı oyunu, Gemini ilə detektiv oyunu, brauzerdə MongoDB shell və s."
     },
     "info": {
       "title": "Haqqımda, bacarıqlar və təhsil",

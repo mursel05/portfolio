@@ -1,7 +1,7 @@
 import type { Page, TestInfo } from "@playwright/test";
 
 export const LOCALES = ["", "/az", "/ru"] as const;
-export const PAGES = ["", "/work", "/info", "/contact"] as const;
+export const PAGES = ["", "/work", "/playground", "/info", "/contact"] as const;
 
 export const ROUTES = LOCALES.flatMap((locale) => PAGES.map((page) => `${locale}${page}` || "/"));
 

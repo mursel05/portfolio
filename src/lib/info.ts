@@ -10,4 +10,10 @@ export const EMAIL = "mursal.haxverdiyev@gmail.com";
 export const CV_URL = "/cv.pdf";
 export const PHONE = "+994 50 410 97 19";
 
-export const HERO_TAGLINES = ["localhost to the world", "Ctrl+Shift+Ship", "git push --dreams"];
+export const HERO_TAGLINES = [
+  "localhost to the world",
+  "SELECT * FROM ideas",
+  "Ctrl+Shift+Ship",
+  "200 OK, let's build",
+  "git push --dreams",
+];

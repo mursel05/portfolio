@@ -166,7 +166,7 @@ test.describe("motion", () => {
 
   test("subdomain mini PC switches apps, types the host and keeps its size", async ({ page }) => {
     await skipIntro(page);
-    await page.goto("/");
+    await page.goto("/playground");
     await settle(page);
     const section = page.locator("[data-subdomains]");
     await section.scrollIntoViewIfNeeded();
@@ -189,7 +189,7 @@ test.describe("motion", () => {
   test("reduced motion: subdomain mini PC shows the full host at once", async ({ browser }) => {
     const ctx = await browser.newContext({ reducedMotion: "reduce" });
     const page = await ctx.newPage();
-    await page.goto("/");
+    await page.goto("/playground");
     const section = page.locator("[data-subdomains]");
     await section.scrollIntoViewIfNeeded();
     const chips = section.locator('[role="toolbar"] button');
