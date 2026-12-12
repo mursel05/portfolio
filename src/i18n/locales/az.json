@@ -57,6 +57,36 @@
       }
     }
   },
+  "subdomains": {
+    "title": "mursal.dev üzərində",
+    "open": "{host} saytını aç",
+    "visit": "{host} saytını aç (yeni pəncərədə açılır)",
+    "apps": "mursal.dev tətbiqləri",
+    "screen": "{name} önizləməsi",
+    "items": {
+      "saltline": {
+        "description": "Brauzerdə atıcı oyun: hər açılışda yenidən yaradılan konteyner limanında keçir. Sadə Three.js, build mərhələsi olmadan."
+      },
+      "mongodb": {
+        "description": "Brauzerdə mongosh üslubunda MongoDB shell, həmişə bir canlı verilənlər bazasına qoşulu."
+      },
+      "fastchat": {
+        "description": "Səsli mesajlar, video zənglər və fayl paylaşımı ilə real vaxt çat."
+      },
+      "sticker": {
+        "description": "Qısa videonu öz səsi olan animasiyalı WhatsApp stikerinə çevirir."
+      },
+      "detective": {
+        "description": "Detektiv oyunu: Gemini-nin canlandırdığı şübhəliləri sorğu-sual edir, ipucları toplayır və hər işi açırsan."
+      },
+      "dinomu": {
+        "description": "Brauzerdə arcade oyunu: düşmənlərdən qaç, sağ qalmaq üçün ürəkləri topla və rekordunu yenilə."
+      },
+      "secmece": {
+        "description": "Türk dilində, mobil üçün “hansı?” oyunu: onlarla kateqoriyada hər raundda iki şeydən birini seç."
+      }
+    }
+  },
   "services": {
     "title": "Nə edirəm",
     "imageAlt": "Kod yazılmış monitorların qarşısında klaviaturada yazan developer",

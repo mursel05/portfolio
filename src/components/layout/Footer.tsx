@@ -138,7 +138,8 @@ const Footer = () => {
         <p className={`${label} hidden md:block`}>{t("role")}</p>
         <button
           type="button"
-          onClick={(e) => hookToTop(e.currentTarget.querySelector("svg"))}
+          data-hook
+          onClick={(e) => hookToTop(e.currentTarget)}
           className={`${linkClass} flex cursor-pointer items-center gap-2`}>
           {t("top")}
           <ArrowUp size={16} />
