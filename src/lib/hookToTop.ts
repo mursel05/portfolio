@@ -4,23 +4,24 @@ import { getLenis } from "@/lib/lenis";
 /**
  * "Back to top" as a grappling hook fired from a winch.
  *  1. Wind-up: the button squashes, then stays pinned on screen as the winch while the footer scrolls away.
- *  2. Fire: muzzle flash, sparks and smoke; the hook launches and catches the top edge (impact, prongs, recoil).
+ *  2. Fire: muzzle flash, sparks and smoke; the button's own arrow icon leaves its slot as the hook, opens its
+ *     prongs and catches the top edge (impact, recoil). No second hook is created.
  *  3. Pull: the page is reeled up under a rope stretched between the hook and the winch, so the rope's
  *     length is always the live distance between its two ends and neither end ever floats free.
- *  4. Settle: at the top the hook lets go and is reeled back into the winch, which settles and fades out.
+ *  4. Settle: at the top the hook lets go, folds its prongs and is reeled back into its slot in the winch,
+ *     which settles and fades out.
  * The rope is a verlet simulation (gravity, inertia, length constraints): it droops and swings after launch,
  * then snaps tight to pull.
  * Reduced motion: plain jump to the top.
  */
 
-const HOOK_SVG =
-  '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="overflow:visible">' +
-  '<path d="M12 23V4"/><path d="M8.5 7.5 12 3l3.5 4.5"/>' +
-  '<g data-prongs style="transform-origin:12px 9px;transform:scaleX(0.55);transition:transform .2s cubic-bezier(.3,1.7,.5,1)">' +
-  '<path d="M12 9c-3 0-5.6 1.6-6.6 4.6"/><path d="M12 9c3 0 5.6 1.6 6.6 4.6"/></g></svg>';
-
-const HOOK = 26; // rendered hook size (px); the rope ties on at the bottom centre
-const EMBED = 4; // px the tail rises past "tip at the edge": the drawn tip ends ~1px into the edge
+// Prongs grown onto the button's own arrow (lucide ArrowUp, 24×24 viewBox: tip at y=5, wings at y=12, stem to y=19).
+// Folded (scale 0) they are invisible, so the icon looks unchanged whenever it sits in the button.
+const PRONGS =
+  '<g data-prongs style="transform-origin:12px 12px;transform:scale(0);transition:transform .2s cubic-bezier(.3,1.7,.5,1)">' +
+  '<path d="M12 12c-3 0-5.6 1.6-6.6 4.6"/><path d="M12 12c3 0 5.6 1.6 6.6 4.6"/></g>';
+const TIP = 5 / 24; // arrow tip, as a fraction of the icon height
+const TIE = 19 / 24; // stem end, where the rope ties on
 const PULL = 1.4; // seconds of scroll
 const ROPE_SLACK = 1.14;
 const N = 30; // rope points
@@ -68,7 +69,8 @@ function makeCanvas(z: number, blend: boolean) {
 
 export function hookToTop(button: HTMLElement | null) {
   if (busy) return;
-  if (!button || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const srcIcon = button?.querySelector("svg");
+  if (!button || !srcIcon || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     scrollToTop(0);
     return;
   }
@@ -97,18 +99,35 @@ export function hookToTop(button: HTMLElement | null) {
   const prevVisibility = button.style.visibility;
   button.style.visibility = "hidden";
 
+  // The winch's arrow becomes the hook: it moves out of the winch into a fixed layer that the rope drives,
+  // and an empty spacer keeps its slot so the label doesn't shift.
+  const ir = srcIcon.getBoundingClientRect();
+  const iw = ir.width;
+  const ih = ir.height;
+  const tieY = ih * TIE;
+  const icon = winchEl.querySelector("svg")!;
+  const slot = document.createElement("span");
+  slot.style.cssText = `display:inline-block;flex:none;width:${iw}px;height:${ih}px`;
+  icon.replaceWith(slot);
+  icon.style.overflow = "visible";
+  icon.style.display = "block";
+  icon.insertAdjacentHTML("beforeend", PRONGS);
+  const prongs = icon.querySelector<SVGGElement>("[data-prongs]");
+  const setProngs = (scale: number) => {
+    if (prongs) prongs.style.transform = `scale(${scale})`;
+  };
+
   const hookEl = document.createElement("div");
   hookEl.setAttribute("aria-hidden", "true");
-  hookEl.style.cssText = `position:fixed;left:0;top:0;width:${HOOK}px;height:${HOOK}px;z-index:302;pointer-events:none;mix-blend-mode:difference;color:#fff;transform-origin:50% 100%;will-change:transform;opacity:0`;
-  hookEl.innerHTML = HOOK_SVG;
+  hookEl.dataset.hookIcon = "";
+  hookEl.style.cssText = `position:fixed;left:0;top:0;width:${iw}px;height:${ih}px;z-index:302;pointer-events:none;mix-blend-mode:difference;color:#fff;transform-origin:50% ${tieY}px;will-change:transform`;
+  hookEl.append(icon);
   document.body.append(hookEl);
-  const prongs = hookEl.querySelector<SVGGElement>("[data-prongs]");
 
-  const icon = winchEl.querySelector("svg") ?? winchEl;
-  const ir = icon.getBoundingClientRect();
-  const anchor = { x: ir.left + ir.width / 2, y: ir.top + ir.height / 2 };
+  // The rope ties on at the stem end, and its winch end is that same point of the empty slot.
+  const anchor = { x: ir.left + iw / 2, y: ir.top + tieY };
   const tail = { x: anchor.x, y: anchor.y };
-  const ctl = { slack: ROPE_SLACK, alpha: 1, hook: 0 };
+  const ctl = { slack: ROPE_SLACK, alpha: 0, sy: 1 };
 
   const pts: Pt[] = Array.from({ length: N }, (_, i) => {
     const wobble = Math.sin((i / (N - 1)) * Math.PI * 3) * 5;
@@ -254,13 +273,12 @@ export function hookToTop(button: HTMLElement | null) {
     }
   };
 
-  let lockedDeg: number | null = null;
+  const lock = { on: false, deg: 0 };
   const drawHook = () => {
     const dx = tail.x - pts[2].x;
     const dy = tail.y - pts[2].y;
-    const deg = lockedDeg ?? (Math.hypot(dx, dy) > 0.5 ? (Math.atan2(dx, -dy) * 180) / Math.PI : 0);
-    hookEl.style.transform = `translate(${tail.x - HOOK / 2}px, ${tail.y - HOOK}px) rotate(${deg}deg)`;
-    hookEl.style.opacity = String(ctl.hook * ctl.alpha);
+    const deg = lock.on ? lock.deg : Math.hypot(dx, dy) > 0.5 ? (Math.atan2(dx, -dy) * 180) / Math.PI : 0;
+    hookEl.style.transform = `translate(${tail.x - iw / 2}px, ${tail.y - tieY}px) rotate(${deg}deg) scaleY(${ctl.sy})`;
   };
 
   const tick = (_time: number, deltaMs: number) => {
@@ -288,44 +306,52 @@ export function hookToTop(button: HTMLElement | null) {
     busy = false;
   };
 
-  const caught = HOOK - EMBED;
+  // Tail height at which the drawn tip sits ~1px into the top edge.
+  const caught = tieY - ih * TIP - 1;
 
   const settle = () => {
     strain.pause(0);
-    const deg = Math.atan2(tail.x - anchor.x, -(tail.y - anchor.y)) * (180 / Math.PI);
-    lockedDeg = deg;
-    if (prongs) prongs.style.transform = "scaleX(0.55)";
+    lock.on = true;
+    lock.deg = Math.atan2(tail.x - anchor.x, -(tail.y - anchor.y)) * (180 / Math.PI);
+    setProngs(0);
     gsap
       .timeline({ onComplete: cleanup })
       .set(ctl, { slack: 1 })
       .to(tail, { y: caught + 10, duration: 0.12, ease: "power1.out" })
       .to(tail, { x: anchor.x, y: anchor.y, duration: 0.55, ease: "power3.in" })
-      .to(ctl, { hook: 0, duration: 0.12, ease: "power1.in" }, ">-0.12")
+      .to(lock, { deg: 0, duration: 0.55, ease: "power2.in" }, "<")
+      .add(() => {
+        // Back in its slot: the arrow rejoins the winch so it settles and fades out with it.
+        ctl.alpha = 0;
+        slot.replaceWith(icon);
+        hookEl.remove();
+      })
       .fromTo(winchEl, { scaleX: 1.12, scaleY: 0.86 }, { scaleX: 1, scaleY: 1, duration: 0.45, ease: "elastic.out(1, 0.45)" })
-      .to(ctl, { alpha: 0, duration: 0.2 }, "<")
       .to(winchEl, { opacity: 0, y: -6, duration: 0.35, ease: "power1.in" }, "<0.15");
   };
 
   const launch = gsap.timeline();
   launch
-    .to(winchEl, { scaleX: 1.14, scaleY: 0.82, duration: 0.14, ease: "power2.in", transformOrigin: "50% 100%" })
+    // Squash around the arrow's slot so the loaded hook stays seated in it while the winch winds up.
+    .to(winchEl, { scaleX: 1.14, scaleY: 0.82, duration: 0.14, ease: "power2.in", transformOrigin: `${anchor.x - br.left}px 100%` })
+    .to(ctl, { sy: 0.82, duration: 0.14, ease: "power2.in" }, "<")
     .add(() => {
-      ctl.hook = 1;
+      ctl.alpha = 1;
+      setProngs(0.55);
       fire(anchor.x, anchor.y);
       flying = true;
     })
     .to(winchEl, { scaleX: 1, scaleY: 1, duration: 0.5, ease: "elastic.out(1, 0.4)" })
+    .to(ctl, { sy: 1, duration: 0.5, ease: "elastic.out(1, 0.4)" }, "<")
     .to(tail, { y: caught, x: anchor.x + rand(-6, 6), duration: 0.4, ease: "power2.out" }, "<")
     .add(() => {
       flying = false;
       impact(tail.x, 0);
-      if (prongs) prongs.style.transform = "scaleX(1.15)";
+      setProngs(1.15);
     }, ">")
     .to(tail, { y: caught + 6, duration: 0.06, ease: "power1.out" }, ">")
     .to(tail, { y: caught, duration: 0.3, ease: "back.out(2.5)" }, ">")
-    .add(() => {
-      if (prongs) prongs.style.transform = "scaleX(1)";
-    }, ">");
+    .add(() => setProngs(1), ">");
 
   launch.to(ctl, { slack: 0.995, duration: 0.18, ease: "power3.in" }, "+=0.4").add(() => {
     strain.play();

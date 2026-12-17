@@ -123,7 +123,7 @@ test.describe("motion", () => {
     await ctx.close();
   });
 
-  test("back to top: the winch stays put, the page is reeled up, everything cleans up", async ({ page }) => {
+  test("back to top: the button's own arrow is the hook, the winch stays put, everything cleans up", async ({ page }) => {
     await skipIntro(page);
     await page.goto("/");
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
@@ -138,13 +138,23 @@ test.describe("motion", () => {
     expect(Math.abs(winch.x - before.x), "winch keeps the button's screen position (x)").toBeLessThanOrEqual(2);
     expect(Math.abs(winch.y - before.y), "winch keeps the button's screen position (y)").toBeLessThanOrEqual(2);
     expect(await page.evaluate(() => window.scrollY), "page is being reeled up").toBeLessThan(startY);
+    const flight = await page.evaluate(() => ({
+      hooks: document.querySelectorAll("[data-hook-icon]").length,
+      hookSvgs: document.querySelectorAll("[data-hook-icon] svg").length,
+      iconLeftWinch: !document.querySelector("[data-hook-winch] svg"),
+      hookTop: document.querySelector("[data-hook-icon]")?.getBoundingClientRect().top ?? Infinity,
+    }));
+    expect(flight.hooks, "exactly one hook, no second one").toBe(1);
+    expect(flight.hookSvgs, "the hook is the moved arrow icon").toBe(1);
+    expect(flight.iconLeftWinch, "the arrow has left its slot in the winch").toBe(true);
+    expect(flight.hookTop, "the hook is caught on the top edge").toBeLessThan(24);
 
     await expect
       .poll(
         () =>
           page.evaluate(() => ({
             top: Math.round(window.scrollY),
-            overlays: document.querySelectorAll("body > canvas, [data-hook-winch]").length,
+            overlays: document.querySelectorAll("body > canvas, [data-hook-winch], [data-hook-icon]").length,
           })),
         { timeout: 8000 },
       )
