@@ -131,16 +131,19 @@ const Footer = () => {
         </a>
       </div>
 
+      {/* The CTA's descenders (e.g. the cedilla in "Danışaq") hang into this row and Chromium hit-tests text by the
+          font's full height, so these items sit above it (z-10) to stay clickable. Not on the row itself, so the
+          divider keeps drawing under the glyphs. */}
       <div className="flex items-center justify-between gap-4 border-t border-[#6D6C6A] py-5 md:py-7">
-        <p lang="en" className={label}>
+        <p lang="en" className={`${label} relative z-10`}>
           © {new Date().getFullYear()} {NAME}
         </p>
-        <p className={`${label} hidden md:block`}>{t("role")}</p>
+        <p className={`${label} relative z-10 hidden md:block`}>{t("role")}</p>
         <button
           type="button"
           data-hook
           onClick={(e) => hookToTop(e.currentTarget)}
-          className={`${linkClass} flex cursor-pointer items-center gap-2`}>
+          className={`${linkClass} relative z-10 flex cursor-pointer items-center gap-2`}>
           {t("top")}
           <ArrowUp size={16} />
         </button>
