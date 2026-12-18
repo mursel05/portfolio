@@ -17,12 +17,12 @@ Live: https://mursal.dev · Test: https://test.mursal.dev · Repo: `mursel05/por
 ## Layout
 
 ```
-src/app/[locale]/        pages: / (home), /work, /info, /contact, /stats (password-protected, noindex)
+src/app/[locale]/        pages: / (home), /work, /playground (live *.mursal.dev apps), /info, /contact, /stats (password-protected, noindex)
 src/app/api/             contact (Resend), track (analytics)
 src/app/robots.ts        robots; disallows /api and /stats; previews are noindex
 src/app/sitemap.ts       sitemap with hreflang alternates for every locale
 src/components/layout/   Navbar, Footer, LocaleSwitcher, CustomCursor, CustomScrollbar, Tracker
-src/components/pages/    one folder per page (home/Hero, Projects, Services; work; info; contact)
+src/components/pages/    one folder per page (home/Hero, Projects, Services; work; playground; info; contact)
 src/i18n/locales/        en.json, az.json, ru.json: ALL user-facing text
 src/lib/seo.ts           SITE_URL, NAME, JOB_TITLE, pageMetadata(), personJsonLd(), hreflang helpers
 src/lib/work.ts          locale-independent data: projects, experience, education, certificates

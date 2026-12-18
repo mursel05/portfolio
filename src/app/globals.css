@@ -139,6 +139,10 @@ html:lang(ru) .font-anton {
   font-family: var(--font-oswald), sans-serif !important;
 }
 
+html .font-anton-latin {
+  font-family: var(--font-anton-sc), sans-serif !important;
+}
+
 .hide-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;

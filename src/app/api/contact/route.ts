@@ -34,7 +34,11 @@ export async function POST(req: Request) {
   const fromEmail = process.env.RESEND_FROM_EMAIL;
   const to = EMAIL;
 
-  if (!apiKey || !to) {
+  if (!apiKey || !fromEmail || !to) {
+    console.error("[contact] missing config", {
+      RESEND_API_KEY: Boolean(apiKey),
+      RESEND_FROM_EMAIL: Boolean(fromEmail),
+    });
     return NextResponse.json({ error: "Not configured" }, { status: 500 });
   }
 
@@ -48,6 +52,13 @@ export async function POST(req: Request) {
   });
 
   if (error) {
+    // Logged without the sender's details; the Resend message says why it was rejected
+    // (e.g. unverified domain, testing-sender restriction, invalid key).
+    console.error("[contact] resend send failed", {
+      name: error.name,
+      statusCode: error.statusCode,
+      message: error.message,
+    });
     return NextResponse.json({ error: "Send failed" }, { status: 502 });
   }
 

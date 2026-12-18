@@ -10,6 +10,7 @@ import {
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
+import { inkMetrics } from "@/lib/textMetrics";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -67,7 +68,10 @@ export default function LetterRise({
         const lh = cs.lineHeight === "normal" ? fs * 1.2 : parseFloat(cs.lineHeight);
         const below = Math.max(0, (fs * 1.25 - lh) / 2);
         for (const line of self.lines as HTMLElement[]) {
-          line.style.clipPath = `inset(-${fs}px -${0.3 * fs}px -${below}px -${0.3 * fs}px)`;
+          // Deep descenders (a cedilla, a Q tail) can reach past that estimate: extend the mask to the real ink.
+          const ink = inkMetrics(line, line.textContent ?? "");
+          const lineBelow = Math.max(below, ink ? Math.ceil(ink.inkBelowBox) + 2 : 0);
+          line.style.clipPath = `inset(-${fs}px -${0.3 * fs}px -${lineBelow}px -${0.3 * fs}px)`;
         }
 
         // Inside an element the build intro hasn't revealed yet: hold, then land in place when its

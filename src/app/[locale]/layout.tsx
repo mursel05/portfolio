@@ -11,6 +11,7 @@ import CustomCursor from "@/components/layout/CustomCursor";
 import Tracker from "@/components/layout/Tracker";
 import ClickSound from "@/components/layout/ClickSound";
 import MotionHooks from "@/components/layout/MotionHooks";
+import TabTitle from "@/components/layout/TabTitle";
 import Script from "next/script";
 import {
   INDEXABLE,
@@ -112,6 +113,7 @@ export default async function LocaleLayout({
             <Tracker />
             <ClickSound />
             <MotionHooks />
+            <TabTitle />
             <CustomCursor />
             <CustomScrollbar />
             {children}

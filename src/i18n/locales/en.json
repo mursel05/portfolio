@@ -3,6 +3,7 @@
     "home": "home",
     "work": "work",
     "info": "info",
+    "playground": "playground",
     "contact": "contact",
     "menu": "Menu",
     "close": "Close",
@@ -22,7 +23,9 @@
     "top": "top",
     "role": "Software Engineer",
     "present": "Present",
-    "openTo": "Open to remote full-stack roles\nand freelance projects."
+    "openTo": "Open to remote full-stack roles\nand freelance projects.",
+    "tabAway": "// TODO: come back",
+    "tabBack": "200 OK, welcome back"
   },
   "hero": {
     "greeting": "Hi, I'm",
@@ -56,6 +59,41 @@
         "description": "Separate apps for buyers, sellers, wholesalers and admins, with real-time updates over WebSockets."
       }
     }
+  },
+  "subdomains": {
+    "title": "Live on mursal.dev",
+    "open": "Open {host}",
+    "visit": "Open {host} (opens in a new tab)",
+    "apps": "Apps on mursal.dev",
+    "screen": "Preview of {name}",
+    "items": {
+      "saltline": {
+        "description": "A browser shooter set in a container port that is generated anew on every run. Plain Three.js, no build step."
+      },
+      "mongodb": {
+        "description": "A mongosh-style MongoDB shell in the browser, always connected to one live database."
+      },
+      "fastchat": {
+        "description": "Real-time chat with voice messages, video calls and file sharing."
+      },
+      "sticker": {
+        "description": "Turns a short video into an animated WhatsApp sticker that plays its own sound."
+      },
+      "detective": {
+        "description": "A detective game: you question suspects played by Gemini, collect clues and piece each case together."
+      },
+      "dinomu": {
+        "description": "An arcade game in the browser: dodge the enemies, grab hearts to stay alive and chase your high score."
+      },
+      "secmece": {
+        "description": "A mobile-first “which one?” game in Turkish: pick one of two things, round after round, across dozens of categories."
+      }
+    }
+  },
+  "playground": {
+    "title": "Playground",
+    "stats": "Apps: {count}\nStatus: live",
+    "intro": "Games, tools and experiments\nI built and shipped, each\non its own subdomain."
   },
   "services": {
     "title": "What I do",
@@ -193,6 +231,10 @@
     "work": {
       "title": "Work & Experience",
       "description": "Live projects by Mursal Haxverdiyev (Storo, 3ssay, Jeff, Hiri, Morninx) and experience at Microsol, TogeTech, SHI Studio, Prepare.sh and Sabah.Hub."
+    },
+    "playground": {
+      "title": "Playground: Live Apps & Games",
+      "description": "Live apps and games by Mursal Haxverdiyev on mursal.dev subdomains: a Three.js shooter, an AI detective game on Gemini, a browser MongoDB shell and more."
     },
     "info": {
       "title": "About, Skills & Education",
