@@ -9,6 +9,7 @@ import { NAME } from "@/lib/seo";
 import LetterRise from "@/components/ui/LetterRise";
 import WarpGrid from "@/components/ui/WarpGrid";
 import { hookToTop } from "@/lib/hookToTop";
+import { inkMetrics } from "@/lib/textMetrics";
 import { noteAt, playNote } from "@/lib/sound";
 
 const nav = [
@@ -22,6 +23,20 @@ const label =
 const linkClass =
   "text-[#F3F0EC] text-[1rem] font-semibold tracking-[-0.0625rem] uppercase transition-opacity duration-300 hover:opacity-60";
 
+const CTA_MARGIN_EM = -0.06; // the class's mb-[-0.06em]: the CTA sits tight on the divider
+const OVERSHOOT_EM = 0.03; // round letters (S, O) dip a little below the baseline; that isn't a descender
+
+/**
+ * The tight fit only works for letters that end on the baseline. Descenders (the cedilla and Q tail in
+ * "DANIŞAQ", the legs of "Д" in "ОБСУДИМ") would hang through the divider into the row below, so push the
+ * divider down by exactly how much deeper they reach than a flat capital. Baseline letters keep today's spacing.
+ */
+function reserveDescenders(target: HTMLElement, text: string) {
+  const m = inkMetrics(target, text);
+  if (!m || m.extraDescent <= OVERSHOOT_EM * m.fontSize) return;
+  target.style.marginBottom = `${Math.ceil(CTA_MARGIN_EM * m.fontSize + m.extraDescent)}px`;
+}
+
 /** Sizes the CTA so it spans the full footer width in any locale ("Let's talk" / "Danışaq" / "Обсудим"). */
 function useFitWidth(text: string) {
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -34,8 +49,10 @@ function useFitWidth(text: string) {
 
     const fit = () => {
       target.style.fontSize = "100px";
+      target.style.marginBottom = "";
       const ratio = wrap.clientWidth / target.scrollWidth;
       target.style.fontSize = `${Math.min(100 * ratio, 420)}px`;
+      reserveDescenders(target, text);
     };
 
     fit();
