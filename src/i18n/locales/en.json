@@ -23,7 +23,9 @@
     "top": "top",
     "role": "Software Engineer",
     "present": "Present",
-    "openTo": "Open to remote full-stack roles\nand freelance projects."
+    "openTo": "Open to remote full-stack roles\nand freelance projects.",
+    "tabAway": "// TODO: come back",
+    "tabBack": "200 OK, welcome back"
   },
   "hero": {
     "greeting": "Hi, I'm",

@@ -23,7 +23,9 @@
     "top": "yuxarı",
     "role": "Proqram mühəndisi",
     "present": "İndi",
-    "openTo": "Uzaqdan full-stack vakansiyalarına\nvə frilans layihələrə açığam."
+    "openTo": "Uzaqdan full-stack vakansiyalarına\nvə frilans layihələrə açığam.",
+    "tabAway": "// TODO: geri qayıt",
+    "tabBack": "200 OK, yenidən xoş gəldin"
   },
   "hero": {
     "greeting": "Salam, mən",

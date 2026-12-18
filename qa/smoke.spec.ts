@@ -67,3 +67,24 @@ test("unknown routes render the 404 page", async ({ page }) => {
   expect(res?.status()).toBe(404);
   await expect(page.locator("h1")).toHaveCount(1);
 });
+
+test("tab title: away message while hidden, greeting on return, then the page title again", async ({ page }) => {
+  await skipIntro(page);
+  const expected = { "": ["// TODO: come back", "200 OK, welcome back"], "/az": ["// TODO: geri qayıt", "200 OK, yenidən xoş gəldin"] };
+  for (const [locale, [away, back]] of Object.entries(expected)) {
+    await page.goto(`${locale}/work`);
+    await settle(page);
+    const title = await page.title();
+    const setVisibility = (state: "hidden" | "visible") =>
+      page.evaluate((s) => {
+        Object.defineProperty(document, "visibilityState", { value: s, configurable: true });
+        document.dispatchEvent(new Event("visibilitychange"));
+      }, state);
+
+    await setVisibility("hidden");
+    expect(await page.title()).toBe(away);
+    await setVisibility("visible");
+    expect(await page.title()).toBe(back);
+    await expect.poll(() => page.title(), { timeout: 4000 }).toBe(title);
+  }
+});
