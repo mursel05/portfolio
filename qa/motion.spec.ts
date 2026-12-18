@@ -45,7 +45,7 @@ test.describe("motion", () => {
     const state = await page.evaluate(() => ({
       running: document.documentElement.dataset.intro,
       bg: getComputedStyle(document.querySelector<HTMLElement>("[data-build-instant]")!).opacity,
-      h1Shown: [...document.querySelectorAll<HTMLElement>("h1 .letter-rise-char")].some((c) => c.style.visibility === "visible"),
+      h1Shown: [...document.querySelectorAll<HTMLElement>("[data-tagline-text] span span")].some((c) => c.style.visibility === "visible"),
     }));
     expect(state.running).toBe("running");
     expect(Number(state.bg), "background visible before the agents build the heading").toBeGreaterThan(0);
@@ -58,7 +58,7 @@ test.describe("motion", () => {
     await page.goto("/?intro");
     const handle = await page.waitForFunction(
       () => {
-        const c = document.querySelector("h1 .build-caret");
+        const c = document.querySelector("[data-tagline] .build-caret");
         if (!c) return null;
         const after = getComputedStyle(c, "::after");
         return { bottom: after.bottom, height: parseFloat(after.height), font: parseFloat(getComputedStyle(c).fontSize) };
@@ -77,7 +77,135 @@ test.describe("motion", () => {
     await page.goto("/");
     await page.waitForTimeout(800);
     expect(await page.evaluate(() => document.documentElement.dataset.intro ?? null)).toBeNull();
-    await expect(page.locator("h1")).toBeVisible();
+    await expect(page.locator("[data-tagline]")).toBeVisible();
+    await ctx.close();
+  });
+  test("hero tagline waits for the intro, then scrambles without moving the layout", async ({ page }) => {
+    await page.goto("/?intro");
+    const tagline = page.locator("[data-tagline-text]");
+    const first = await tagline.textContent();
+    await page.waitForTimeout(1500);
+    expect(await page.evaluate(() => document.documentElement.dataset.intro ?? null)).toBe("running");
+    expect(await tagline.textContent(), "no scramble while the intro runs").toBe(first);
+
+    await page.locator(".build-intro button").click();
+    await expect.poll(() => page.evaluate(() => document.documentElement.dataset.intro ?? null), { timeout: 3000 }).toBeNull();
+
+    const result = await page.evaluate(async (initial) => {
+      const box = (s: string) => document.querySelector(s)!.getBoundingClientRect();
+      const snap = () => ({ tagline: box("[data-tagline]"), grid: box('[data-build="3"]') });
+      const base = snap();
+      const texts = new Set<string>();
+      let worst = 0;
+      const end = performance.now() + 7000;
+      while (performance.now() < end) {
+        await new Promise((r) => setTimeout(r, 100));
+        const now = snap();
+        for (const k of ["tagline", "grid"] as const) {
+          worst = Math.max(worst, Math.abs(now[k].top - base[k].top), Math.abs(now[k].height - base[k].height));
+        }
+        texts.add(document.querySelector("[data-tagline-text]")!.textContent ?? "");
+      }
+      return { worst, changed: [...texts].some((t) => t !== initial) };
+    }, first);
+    expect(result.changed, "tagline rotates after the intro").toBe(true);
+    expect(result.worst, "rotating tagline never shifts the hero layout (px)").toBeLessThanOrEqual(1);
+  });
+
+  test("reduced motion keeps one static tagline", async ({ browser }) => {
+    const ctx = await browser.newContext({ reducedMotion: "reduce" });
+    const page = await ctx.newPage();
+    await page.goto("/");
+    const tagline = page.locator("[data-tagline-text]");
+    const first = await tagline.textContent();
+    await page.waitForTimeout(5500);
+    expect(await tagline.textContent()).toBe(first);
+    await ctx.close();
+  });
+
+  test("back to top: the button's own arrow is the hook, the winch stays put, everything cleans up", async ({ page }) => {
+    await skipIntro(page);
+    await page.goto("/");
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await page.waitForTimeout(800);
+    const button = page.locator("footer [data-hook]");
+    const before = (await button.boundingBox())!;
+    const startY = await page.evaluate(() => window.scrollY);
+    await button.click();
+
+    await page.waitForTimeout(1600);
+    const winch = (await page.locator("[data-hook-winch]").boundingBox())!;
+    expect(Math.abs(winch.x - before.x), "winch keeps the button's screen position (x)").toBeLessThanOrEqual(2);
+    expect(Math.abs(winch.y - before.y), "winch keeps the button's screen position (y)").toBeLessThanOrEqual(2);
+    expect(await page.evaluate(() => window.scrollY), "page is being reeled up").toBeLessThan(startY);
+    const flight = await page.evaluate(() => ({
+      hooks: document.querySelectorAll("[data-hook-icon]").length,
+      hookSvgs: document.querySelectorAll("[data-hook-icon] svg").length,
+      iconLeftWinch: !document.querySelector("[data-hook-winch] svg"),
+      hookTop: document.querySelector("[data-hook-icon]")?.getBoundingClientRect().top ?? Infinity,
+    }));
+    expect(flight.hooks, "exactly one hook, no second one").toBe(1);
+    expect(flight.hookSvgs, "the hook is the moved arrow icon").toBe(1);
+    expect(flight.iconLeftWinch, "the arrow has left its slot in the winch").toBe(true);
+    expect(flight.hookTop, "the hook is caught on the top edge").toBeLessThan(24);
+
+    await expect
+      .poll(
+        () =>
+          page.evaluate(() => ({
+            top: Math.round(window.scrollY),
+            overlays: document.querySelectorAll("body > canvas, [data-hook-winch], [data-hook-icon]").length,
+          })),
+        { timeout: 8000 },
+      )
+      .toEqual({ top: 0, overlays: 0 });
+    await expect(button).toHaveCSS("visibility", "visible");
+  });
+
+  test("reduced motion: back to top jumps with no rope", async ({ browser }) => {
+    const ctx = await browser.newContext({ reducedMotion: "reduce" });
+    const page = await ctx.newPage();
+    await page.goto("/");
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await page.waitForTimeout(500);
+    await page.locator("footer [data-hook]").click();
+    await expect.poll(() => page.evaluate(() => Math.round(window.scrollY)), { timeout: 3000 }).toBe(0);
+    expect(await page.evaluate(() => document.querySelectorAll("body > canvas, [data-hook-winch]").length)).toBe(0);
+    await ctx.close();
+  });
+
+  test("subdomain mini PC switches apps, types the host and keeps its size", async ({ page }) => {
+    await skipIntro(page);
+    await page.goto("/playground");
+    await settle(page);
+    const section = page.locator("[data-subdomains]");
+    await section.scrollIntoViewIfNeeded();
+    const chips = section.locator('[role="toolbar"] button');
+    const count = await chips.count();
+    expect(count, "one taskbar chip per subdomain").toBeGreaterThan(1);
+    const screen = section.locator("[data-screen]");
+    const before = (await screen.boundingBox())!;
+    for (let i = count - 1; i >= 0; i--) {
+      await chips.nth(i).click();
+      await expect(chips.nth(i)).toHaveAttribute("aria-pressed", "true");
+      const host = (await section.locator("ul button").nth(i).textContent())!.trim();
+      await expect(section.locator("[data-address]")).toHaveText(host, { timeout: 3000 });
+      await expect(section.locator(`a[href="https://${host}"]`)).toBeVisible();
+      const now = (await screen.boundingBox())!;
+      expect(Math.abs(now.height - before.height), "monitor height stays fixed (px)").toBeLessThanOrEqual(1);
+    }
+  });
+
+  test("reduced motion: subdomain mini PC shows the full host at once", async ({ browser }) => {
+    const ctx = await browser.newContext({ reducedMotion: "reduce" });
+    const page = await ctx.newPage();
+    await page.goto("/playground");
+    const section = page.locator("[data-subdomains]");
+    await section.scrollIntoViewIfNeeded();
+    const chips = section.locator('[role="toolbar"] button');
+    await chips.nth(1).click();
+    const host = (await section.locator("ul button").nth(1).textContent())!.trim();
+    await expect(section.locator("[data-address]")).toHaveText(host, { timeout: 200 });
     await ctx.close();
   });
 });
