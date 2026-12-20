@@ -93,7 +93,7 @@
   "playground": {
     "title": "Playground",
     "stats": "Apps: {count}\nStatus: live",
-    "intro": "Games, tools and experiments\nI built and shipped, each\non its own subdomain."
+    "intro": "Games, tools and experiments\nI built and shipped."
   },
   "services": {
     "title": "What I do",
