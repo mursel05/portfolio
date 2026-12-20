@@ -8,20 +8,21 @@ const INTERACTIVE =
 
 type State = "default" | "link" | "text";
 
-/** Whole-cursor rotation per state: tilted at rest, upright on links, vertical (an arrow I-beam) over text. */
-const ROTATE: Record<State, number> = { default: 45, link: 0, text: 90 };
+/** Whole-cursor rotation per state: tilted at rest, upright on links and over text. */
+const ROTATE: Record<State, number> = { default: 45, link: 0, text: 0 };
 
 /*
  * The cursor is drawn as SVG rather than the "</>" glyph so it looks the same on every OS (the system monospace
- * font differs) and so the slash can morph exactly: over text it swings flat and stretches until it touches both
- * chevron tips ("<->"), and the whole cursor turns 90° into a vertical double arrow.
+ * font differs). Each part is a fixed shape that only rotates and scales: over text the slash swings upright into
+ * a caret between the chevrons ("<|>").
  * Geometry (viewBox 30×20, centre 15,10): chevron tips at x=2.4 and x=27.6; the bar is drawn as the full
- * tip-to-tip shaft and shrunk/tilted into the slash at rest.
+ * tip-to-tip shaft and shrunk/tilted into the slash or the caret.
  */
 const TIP_L = 2.4;
 const TIP_R = 27.6;
 const SHAFT = TIP_R - TIP_L;
 const SLASH = { angle: -67.8, length: 14.26 }; // the "/" of a bold monospace glyph at this size
+const CARET = { angle: -90, length: 17 }; // upright, a little taller than the chevrons
 
 function hasOwnText(el: Element) {
   for (const n of el.childNodes) if (n.nodeType === Node.TEXT_NODE && n.textContent?.trim()) return true;
@@ -87,8 +88,8 @@ export default function CustomCursor() {
       });
       if (wasText !== (next === "text")) {
         gsap.to(bar, {
-          rotation: next === "text" ? 0 : SLASH.angle,
-          scaleX: next === "text" ? 1 : SLASH.length / SHAFT,
+          rotation: next === "text" ? CARET.angle : SLASH.angle,
+          scaleX: (next === "text" ? CARET.length : SLASH.length) / SHAFT,
           svgOrigin: "15 10",
           duration: morph,
           ease: "power3.out",

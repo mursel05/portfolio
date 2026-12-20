@@ -174,7 +174,7 @@ test.describe("motion", () => {
     await ctx.close();
   });
 
-  test("cursor: tilted at rest, upright on links, a vertical <-> over text", async ({ page }, info) => {
+  test("cursor: tilted at rest, upright on links, a <|> caret over text", async ({ page }, info) => {
     test.skip(!isDesktop(info), "the custom cursor only runs with a fine pointer");
     await skipIntro(page);
     await page.goto("/");
@@ -194,7 +194,7 @@ test.describe("motion", () => {
 
     await page.locator("p:visible").first().hover();
     await page.waitForTimeout(500);
-    expect(await read(), "over text: vertical, slash flattened to a tip-to-tip shaft").toEqual({ state: "text", rotate: 90, barAngle: 0, barScale: 1 });
+    expect(await read(), "over text: upright, slash stood up into a caret").toEqual({ state: "text", rotate: 0, barAngle: -90, barScale: 0.67 });
 
     await page.locator("nav a").first().hover();
     await page.waitForTimeout(500);
