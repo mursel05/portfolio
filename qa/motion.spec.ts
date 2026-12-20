@@ -174,6 +174,39 @@ test.describe("motion", () => {
     await ctx.close();
   });
 
+  test("cursor: tilted at rest, upright on links, a vertical <-> over text", async ({ page }, info) => {
+    test.skip(!isDesktop(info), "the custom cursor only runs with a fine pointer");
+    await skipIntro(page);
+    await page.goto("/");
+    await settle(page);
+    const read = () =>
+      page.evaluate(() => {
+        const el = document.querySelector<HTMLElement>("[data-cursor-state]")!;
+        const m = new DOMMatrix(getComputedStyle(el).transform);
+        const bar = el.querySelector("line")!.transform.baseVal.consolidate()?.matrix;
+        return {
+          state: el.dataset.cursorState,
+          rotate: Math.round((Math.atan2(m.b, m.a) * 180) / Math.PI),
+          barAngle: bar ? Math.round((Math.atan2(bar.b, bar.a) * 180) / Math.PI) : 0,
+          barScale: bar ? Math.round(Math.hypot(bar.a, bar.b) * 100) / 100 : 1,
+        };
+      });
+
+    await page.locator("p:visible").first().hover();
+    await page.waitForTimeout(500);
+    expect(await read(), "over text: vertical, slash flattened to a tip-to-tip shaft").toEqual({ state: "text", rotate: 90, barAngle: 0, barScale: 1 });
+
+    await page.locator("nav a").first().hover();
+    await page.waitForTimeout(500);
+    expect(await read(), "over a link: upright </>").toEqual({ state: "link", rotate: 0, barAngle: -68, barScale: 0.57 });
+
+    const img = page.locator("img[data-shot]").first();
+    await img.scrollIntoViewIfNeeded();
+    await img.hover({ force: true });
+    await page.waitForTimeout(500);
+    expect(await read(), "elsewhere: tilted </>").toMatchObject({ state: "default", rotate: 45, barAngle: -68 });
+  });
+
   test("subdomain mini PC switches apps, types the host and keeps its size", async ({ page }) => {
     await skipIntro(page);
     await page.goto("/playground");
