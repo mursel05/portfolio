@@ -13,8 +13,9 @@ const ROTATE: Record<State, number> = { default: 45, link: 0, text: 0 };
 
 /*
  * The cursor is drawn as SVG rather than the "</>" glyph so it looks the same on every OS (the system monospace
- * font differs). Each part is a fixed shape that only rotates and scales: over text the slash swings upright into
- * a caret between the chevrons ("<|>").
+ * font differs). Each part is a fixed shape that only moves, rotates, scales and fades: over text the slash swings
+ * upright into a tall caret while the chevrons step outward, shrink and dim, so the caret leads ("‹ | ›") and the
+ * text state can't be mistaken for the upright link "</>".
  * Geometry (viewBox 30×20, centre 15,10): chevron tips at x=2.4 and x=27.6; the bar is drawn as the full
  * tip-to-tip shaft and shrunk/tilted into the slash or the caret.
  */
@@ -22,7 +23,9 @@ const TIP_L = 2.4;
 const TIP_R = 27.6;
 const SHAFT = TIP_R - TIP_L;
 const SLASH = { angle: -67.8, length: 14.26 }; // the "/" of a bold monospace glyph at this size
-const CARET = { angle: -90, length: 17 }; // upright, a little taller than the chevrons
+const CARET = { angle: -90, length: 24 }; // upright, clearly taller than the chevrons
+const CHEVRON_TEXT = { shift: 2.3, scale: 0.7, opacity: 0.5 }; // chevrons over text: outward, smaller, dimmer
+const CHEVRON_ORIGIN = { left: "5.5 10", right: "24.5 10" }; // each chevron's own centre
 
 function hasOwnText(el: Element) {
   for (const n of el.childNodes) if (n.nodeType === Node.TEXT_NODE && n.textContent?.trim()) return true;
@@ -38,6 +41,8 @@ function stateOf(target: EventTarget | null): State {
 export default function CustomCursor() {
   const cursorRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<SVGLineElement>(null);
+  const leftRef = useRef<SVGPathElement>(null);
+  const rightRef = useRef<SVGPathElement>(null);
 
   useEffect(() => {
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches)
@@ -45,6 +50,8 @@ export default function CustomCursor() {
 
     const el = cursorRef.current!;
     const bar = barRef.current!;
+    const left = leftRef.current!;
+    const right = rightRef.current!;
     const root = document.documentElement;
     root.classList.add("has-custom-cursor");
     const morph = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 0.3;
@@ -56,6 +63,8 @@ export default function CustomCursor() {
       opacity: 0,
     });
     gsap.set(bar, { rotation: SLASH.angle, scaleX: SLASH.length / SHAFT, svgOrigin: "15 10" });
+    gsap.set(left, { svgOrigin: CHEVRON_ORIGIN.left });
+    gsap.set(right, { svgOrigin: CHEVRON_ORIGIN.right });
 
     // Position goes straight to the CSS `translate` property on every move: no easing, so the cursor
     // stays glued to the pointer. (rotate/scale stay on GSAP's `transform`, which composes on top.)
@@ -86,15 +95,24 @@ export default function CustomCursor() {
         ease: "power3.out",
         overwrite: "auto",
       });
-      if (wasText !== (next === "text")) {
+      const isText = next === "text";
+      if (wasText !== isText) {
+        const tween = { duration: morph, ease: "power3.out", overwrite: "auto" } as const;
         gsap.to(bar, {
-          rotation: next === "text" ? CARET.angle : SLASH.angle,
-          scaleX: (next === "text" ? CARET.length : SLASH.length) / SHAFT,
+          rotation: isText ? CARET.angle : SLASH.angle,
+          scaleX: (isText ? CARET.length : SLASH.length) / SHAFT,
           svgOrigin: "15 10",
-          duration: morph,
-          ease: "power3.out",
-          overwrite: "auto",
+          ...tween,
         });
+        const chevron = (side: -1 | 1) => ({
+          x: isText ? side * CHEVRON_TEXT.shift : 0,
+          scale: isText ? CHEVRON_TEXT.scale : 1,
+          opacity: isText ? CHEVRON_TEXT.opacity : 1,
+          svgOrigin: side < 0 ? CHEVRON_ORIGIN.left : CHEVRON_ORIGIN.right,
+          ...tween,
+        });
+        gsap.to(left, chevron(-1));
+        gsap.to(right, chevron(1));
       }
     };
 
@@ -131,8 +149,8 @@ export default function CustomCursor() {
       data-cursor-state="default"
       className="pointer-events-none fixed left-0 top-0 z-10000 hidden select-none text-white opacity-0 mix-blend-difference [@media(hover:hover)_and_(pointer:fine)]:block">
       <svg width="30" height="20" viewBox="0 0 30 20" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="butt" strokeLinejoin="miter" className="block overflow-visible">
-        <path d={`M8.6 5.7 L${TIP_L} 10 L8.6 14.3`} />
-        <path d={`M21.4 5.7 L${TIP_R} 10 L21.4 14.3`} />
+        <path ref={leftRef} d={`M8.6 5.7 L${TIP_L} 10 L8.6 14.3`} />
+        <path ref={rightRef} d={`M21.4 5.7 L${TIP_R} 10 L21.4 14.3`} />
         <line ref={barRef} x1={TIP_L} y1="10" x2={TIP_R} y2="10" />
       </svg>
     </div>

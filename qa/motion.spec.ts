@@ -174,7 +174,7 @@ test.describe("motion", () => {
     await ctx.close();
   });
 
-  test("cursor: tilted at rest, upright on links, a <|> caret over text", async ({ page }, info) => {
+  test("cursor: tilted at rest, upright on links, a tall caret with dimmed chevrons over text", async ({ page }, info) => {
     test.skip(!isDesktop(info), "the custom cursor only runs with a fine pointer");
     await skipIntro(page);
     await page.goto("/");
@@ -184,21 +184,25 @@ test.describe("motion", () => {
         const el = document.querySelector<HTMLElement>("[data-cursor-state]")!;
         const m = new DOMMatrix(getComputedStyle(el).transform);
         const bar = el.querySelector("line")!.transform.baseVal.consolidate()?.matrix;
+        const chev = el.querySelector("path")!;
+        const cm = chev.transform.baseVal.consolidate()?.matrix;
         return {
           state: el.dataset.cursorState,
           rotate: Math.round((Math.atan2(m.b, m.a) * 180) / Math.PI),
           barAngle: bar ? Math.round((Math.atan2(bar.b, bar.a) * 180) / Math.PI) : 0,
           barScale: bar ? Math.round(Math.hypot(bar.a, bar.b) * 100) / 100 : 1,
+          chevScale: cm ? Math.round(Math.hypot(cm.a, cm.b) * 100) / 100 : 1,
+          chevOpacity: Math.round(Number(getComputedStyle(chev).opacity) * 100) / 100,
         };
       });
 
     await page.locator("p:visible").first().hover();
     await page.waitForTimeout(500);
-    expect(await read(), "over text: upright, slash stood up into a caret").toEqual({ state: "text", rotate: 0, barAngle: -90, barScale: 0.67 });
+    expect(await read(), "over text: upright, tall caret, chevrons smaller and dimmed").toEqual({ state: "text", rotate: 0, barAngle: -90, barScale: 0.95, chevScale: 0.7, chevOpacity: 0.5 });
 
     await page.locator("nav a").first().hover();
     await page.waitForTimeout(500);
-    expect(await read(), "over a link: upright </>").toEqual({ state: "link", rotate: 0, barAngle: -68, barScale: 0.57 });
+    expect(await read(), "over a link: upright </>").toEqual({ state: "link", rotate: 0, barAngle: -68, barScale: 0.57, chevScale: 1, chevOpacity: 1 });
 
     const img = page.locator("img[data-shot]").first();
     await img.scrollIntoViewIfNeeded();
