@@ -1,10 +1,13 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { KNOWN_AXE_EXCEPTIONS, LOCALES, ROUTES, collectErrors, settle, skipIntro } from "./helpers";
+import { KNOWN_AXE_EXCEPTIONS, LOCALES, ROUTES, collectErrors, settle, skipIntro, stubAnalytics } from "./helpers";
 
 for (const route of ROUTES) {
   test.describe(`page ${route}`, () => {
-    test.beforeEach(async ({ page }) => skipIntro(page));
+    test.beforeEach(async ({ page }) => {
+      await stubAnalytics(page);
+      await skipIntro(page);
+    });
 
     test("loads without errors, overflow or broken basics", async ({ page, baseURL }) => {
       const errors = collectErrors(page, baseURL!);

@@ -1,10 +1,11 @@
 import { expect, test } from "@playwright/test";
-import { ROUTES, settle, skipIntro, slug } from "./helpers";
+import { ROUTES, settle, skipIntro, slug, stubAnalytics } from "./helpers";
 
 test.use({ reducedMotion: "reduce" });
 
 for (const route of ROUTES) {
   test(`visual ${route}`, async ({ page }) => {
+    await stubAnalytics(page);
     await skipIntro(page);
     await page.goto(route);
     await settle(page);

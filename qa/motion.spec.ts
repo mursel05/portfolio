@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { LOCALES, isDesktop, settle, skipIntro } from "./helpers";
+import { jumpTo, LOCALES, isDesktop, settle, skipIntro } from "./helpers";
 
 test.describe("motion", () => {
   test("hover scramble never changes layout", async ({ page }, info) => {
@@ -126,7 +126,7 @@ test.describe("motion", () => {
   test("back to top: the button's own arrow is the hook, the winch stays put, everything cleans up", async ({ page }) => {
     await skipIntro(page);
     await page.goto("/");
-    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await jumpTo(page, "bottom");
     await page.waitForTimeout(800);
     const button = page.locator("footer [data-hook]");
     const before = (await button.boundingBox())!;
@@ -166,12 +166,49 @@ test.describe("motion", () => {
     const ctx = await browser.newContext({ reducedMotion: "reduce" });
     const page = await ctx.newPage();
     await page.goto("/");
-    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await jumpTo(page, "bottom");
     await page.waitForTimeout(500);
     await page.locator("footer [data-hook]").click();
     await expect.poll(() => page.evaluate(() => Math.round(window.scrollY)), { timeout: 3000 }).toBe(0);
     expect(await page.evaluate(() => document.querySelectorAll("body > canvas, [data-hook-winch]").length)).toBe(0);
     await ctx.close();
+  });
+
+  test("cursor: tilted at rest, upright on links, a tall caret with dimmed chevrons over text", async ({ page }, info) => {
+    test.skip(!isDesktop(info), "the custom cursor only runs with a fine pointer");
+    await skipIntro(page);
+    await page.goto("/");
+    await settle(page);
+    const read = () =>
+      page.evaluate(() => {
+        const el = document.querySelector<HTMLElement>("[data-cursor-state]")!;
+        const m = new DOMMatrix(getComputedStyle(el).transform);
+        const bar = el.querySelector("line")!.transform.baseVal.consolidate()?.matrix;
+        const chev = el.querySelector("path")!;
+        const cm = chev.transform.baseVal.consolidate()?.matrix;
+        return {
+          state: el.dataset.cursorState,
+          rotate: Math.round((Math.atan2(m.b, m.a) * 180) / Math.PI),
+          barAngle: bar ? Math.round((Math.atan2(bar.b, bar.a) * 180) / Math.PI) : 0,
+          barScale: bar ? Math.round(Math.hypot(bar.a, bar.b) * 100) / 100 : 1,
+          chevScale: cm ? Math.round(Math.hypot(cm.a, cm.b) * 100) / 100 : 1,
+          chevOpacity: Math.round(Number(getComputedStyle(chev).opacity) * 100) / 100,
+        };
+      });
+
+    await page.locator("p:visible").first().hover();
+    await page.waitForTimeout(500);
+    expect(await read(), "over text: upright, tall caret, chevrons smaller and dimmed").toEqual({ state: "text", rotate: 0, barAngle: -90, barScale: 0.95, chevScale: 0.7, chevOpacity: 0.5 });
+
+    await page.locator("nav a").first().hover();
+    await page.waitForTimeout(500);
+    expect(await read(), "over a link: upright </>").toEqual({ state: "link", rotate: 0, barAngle: -68, barScale: 0.57, chevScale: 1, chevOpacity: 1 });
+
+    const img = page.locator("img[data-shot]").first();
+    await img.scrollIntoViewIfNeeded();
+    await img.hover({ force: true });
+    await page.waitForTimeout(500);
+    expect(await read(), "elsewhere: tilted </>").toMatchObject({ state: "default", rotate: 45, barAngle: -68 });
   });
 
   test("subdomain mini PC switches apps, types the host and keeps its size", async ({ page }) => {
