@@ -99,4 +99,4 @@ Rules: name + primary keyword in each locale's home title/description and H1 are
 1. Resolve section 8 → update this file.
 2. Rewrite EN first (source), then write AZ and RU natively from the brief (not from EN word by word).
 3. Implement section 7 alongside the copy.
-4. Build + lint → push to `test` → review on test.mursal.dev in all 3 locales → merge to `production` after approval.
+4. Build + lint → push to `test` → review on test.mursal.dev in all 3 locales → after approval, merge to `main`, then to `production`.
