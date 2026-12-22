@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { LOCALES, isDesktop, settle, skipIntro } from "./helpers";
+import { jumpTo, LOCALES, isDesktop, settle, skipIntro } from "./helpers";
 
 test.describe("motion", () => {
   test("hover scramble never changes layout", async ({ page }, info) => {
@@ -126,7 +126,7 @@ test.describe("motion", () => {
   test("back to top: the button's own arrow is the hook, the winch stays put, everything cleans up", async ({ page }) => {
     await skipIntro(page);
     await page.goto("/");
-    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await jumpTo(page, "bottom");
     await page.waitForTimeout(800);
     const button = page.locator("footer [data-hook]");
     const before = (await button.boundingBox())!;
@@ -166,7 +166,7 @@ test.describe("motion", () => {
     const ctx = await browser.newContext({ reducedMotion: "reduce" });
     const page = await ctx.newPage();
     await page.goto("/");
-    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await jumpTo(page, "bottom");
     await page.waitForTimeout(500);
     await page.locator("footer [data-hook]").click();
     await expect.poll(() => page.evaluate(() => Math.round(window.scrollY)), { timeout: 3000 }).toBe(0);
