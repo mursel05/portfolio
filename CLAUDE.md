@@ -54,7 +54,11 @@ Env vars: see `.env.example` (`NEXT_PUBLIC_APP_URL`, `RESEND_*`, `DATABASE_URL`,
 ## Branches & release
 
 - `main`: integration branch. `production`: what mursal.dev serves. `test`: deploys to test.mursal.dev (same Vercel project).
-- Normal flow: work → commit to `main` → (optional) push to `test` to preview → merge `main` into `production`.
+- **Every new change goes to `test` first, then `main`, then `production`.** No exceptions for small fixes, docs or QA-only changes, and never skip a step:
+  1. Work on a feature branch, then push it to `test` and check it on test.mursal.dev.
+  2. Once Mursal has approved the preview, merge the same commits into `main`.
+  3. Merge `main` into `production` to release.
+- If `test` has commits your branch lacks, merge `origin/test` into your branch and rerun QA; never overwrite `test`.
 - **Never merge into `production` or force-push without explicit approval.**
 - Previews are automatically noindex (`INDEXABLE` in `seo.ts` checks `VERCEL_ENV`). Keep it that way.
 - Conventional commits: `feat:`, `fix:`, `chore:`, `content:`, `feat(seo):`, `feat(i18n):`.
@@ -92,5 +96,5 @@ Env vars: see `.env.example` (`NEXT_PUBLIC_APP_URL`, `RESEND_*`, `DATABASE_URL`,
 
 1. `npm run build`, `npm run lint` and `npm run qa` pass (see `.claude/skills/qa/SKILL.md`; every new animation ships with its own check in `qa/motion.spec.ts`).
 2. All three locales render (check `/`, `/az`, `/ru`) with no missing-key warnings.
-3. Changes are previewed on test.mursal.dev when they affect visible content.
+3. Changes are on `test` and checked on test.mursal.dev before they go to `main`.
 4. Say clearly what was verified and what wasn't.
