@@ -73,6 +73,14 @@ test.describe("motion", () => {
     });
   }
 
+  test("intro has no idle agents", async ({ page }) => {
+    await page.goto("/?intro");
+    const agents = page.locator(".build-intro").getByText(/^agent-\d+$/);
+    await expect(agents.first()).toBeAttached();
+    const targets = page.locator("[data-build]:not([data-build-instant])");
+    expect(await agents.count(), "no more agents than elements to build").toBeLessThanOrEqual(await targets.count());
+  });
+
   test("intro caret sits on the text baseline", async ({ page }) => {
     await page.goto("/?intro");
     const handle = await page.waitForFunction(
