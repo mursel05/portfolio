@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { KNOWN_AXE_EXCEPTIONS, LOCALES, ROUTES, collectErrors, settle, skipIntro, stubAnalytics } from "./helpers";
+import { KNOWN_AXE_EXCEPTIONS, LOCALES, ROUTES, collectErrors, jumpTo, settle, skipIntro, stubAnalytics } from "./helpers";
 
 for (const route of ROUTES) {
   test.describe(`page ${route}`, () => {
@@ -103,8 +103,7 @@ test("footer bottom row stays clickable under the CTA's descenders in every loca
     await settle(page);
     for (const width of widths) {
       await page.setViewportSize({ width, height });
-      await page.locator("footer [data-hook]").scrollIntoViewIfNeeded();
-      await page.waitForTimeout(300);
+      await jumpTo(page, "bottom");
       const hits = await page.evaluate(() => {
         const row = document.querySelector("footer [data-hook]")!.parentElement!;
         return [...row.children]
