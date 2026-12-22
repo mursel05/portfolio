@@ -54,6 +54,25 @@ test.describe("motion", () => {
     await expect.poll(() => page.evaluate(() => document.documentElement.dataset.intro ?? null), { timeout: 3000 }).toBeNull();
   });
 
+  for (const locale of LOCALES) {
+    test(`intro builds the sound toggle and language switcher on ${locale || "/"}`, async ({ page }) => {
+      await page.goto(`${locale || "/"}?intro`);
+      const bar = page.locator("[data-build]", { has: page.locator("button[aria-pressed]") });
+      await expect(bar).toHaveCount(1);
+      await expect(bar.locator("a[hreflang]")).toHaveCount(3);
+      expect(await bar.evaluate((el) => getComputedStyle(el).opacity), "hidden until an agent builds it").toBe("0");
+      await expect(bar.locator(".build-caret"), "typed by an agent").toBeAttached({ timeout: 10000 });
+      await expect
+        .poll(() => page.evaluate(() => document.documentElement.dataset.intro ?? null), { timeout: 20000 })
+        .toBeNull();
+      await expect(bar).toHaveCSS("opacity", "1");
+      const toggle = bar.locator("button[aria-pressed]");
+      const before = await toggle.innerText();
+      await toggle.click();
+      await expect(toggle, "label still updates after the typing spans are removed").not.toHaveText(before);
+    });
+  }
+
   test("intro caret sits on the text baseline", async ({ page }) => {
     await page.goto("/?intro");
     const handle = await page.waitForFunction(
