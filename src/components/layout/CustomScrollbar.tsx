@@ -84,7 +84,8 @@ export default function CustomScrollbar() {
       const { maxScroll, trackH, thumbH } = metrics();
       const y = e.clientY - track.getBoundingClientRect().top - thumbH / 2;
       const progress = Math.min(Math.max(y / (trackH - thumbH), 0), 1);
-      window.scrollTo({ top: progress * maxScroll, behavior: "smooth" });
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: progress * maxScroll, behavior: reduceMotion ? "instant" : "smooth" });
     };
 
     const onEnter = () => {

@@ -26,7 +26,7 @@ export async function skipIntro(page: Page) {
 
 /*
  * Jump to the very top or bottom and stay there.
- * - globals.css sets `scroll-behavior: smooth !important` on <html>, so a plain window.scrollTo(0, y) animates and a
+ * - globals.css sets `scroll-behavior: smooth !important` on <html> (auto under reduced motion), so a plain window.scrollTo(0, y) animates and a
  *   test would measure the page mid-scroll: always jump with behavior "instant" (Lenis writes scroll the same way).
  * - The page keeps growing for a moment after load (ScrollTrigger pin spacing), so one jump lands short of the real
  *   bottom. Repeat until the target is reached and the page height has stopped changing.
