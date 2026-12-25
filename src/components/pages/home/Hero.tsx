@@ -43,7 +43,7 @@ const Hero = () => {
       />
       </div>
 
-      <div className="absolute right-5 top-5 z-10 flex items-center gap-6 md:right-10 md:top-7 md:gap-10">
+      <div data-build="3" className="absolute right-5 top-5 z-10 flex items-center gap-6 md:right-10 md:top-7 md:gap-10">
         <SoundToggle className={bar} />
         <LocaleSwitcher className={bar} />
       </div>
@@ -55,21 +55,21 @@ const Hero = () => {
         className="relative px-5 md:px-10 pt-20 md:pt-30 font-anton-latin uppercase text-[#F3F0EC] text-[length:calc((100vw_-_2.5rem)/7)] md:text-[length:min(calc((100vw_-_5rem)/9.8),15.625rem)] leading-[0.92] tracking-[-0.02em]"
       />
       <div className="relative mt-auto px-5 md:px-10 pb-10 md:pb-16 grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-10">
-        <p data-build="3" className={`${small} whitespace-pre-line`}>
+        <p data-build="4" className={`${small} whitespace-pre-line`}>
           {t("intro")}
         </p>
-        <p data-build="4" lang="en" className={`${small} whitespace-pre-line md:text-center`}>
+        <p data-build="5" lang="en" className={`${small} whitespace-pre-line md:text-center`}>
           {
             "Node.js · NestJS · TypeScript\nPostgreSQL · Prisma · Redis\nReact · Next.js · Docker"
           }
         </p>
-        <p data-build="5" className={`${small} whitespace-pre-line md:text-end`}>
+        <p data-build="6" className={`${small} whitespace-pre-line md:text-end`}>
           {t("background")}
         </p>
       </div>
 
       <div className="relative px-5 md:px-10 w-full">
-        <div data-build="6" className="py-5 md:py-7 flex flex-col gap-4 md:flex-row md:items-center md:justify-between border-t border-white">
+        <div data-build="7" className="py-5 md:py-7 flex flex-col gap-4 md:flex-row md:items-center md:justify-between border-t border-white">
           <div className="flex items-center gap-6 md:gap-8">
             <Link href="/playground" data-scramble className={bar}>
               {tn("playground")}

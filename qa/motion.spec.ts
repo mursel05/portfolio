@@ -54,6 +54,33 @@ test.describe("motion", () => {
     await expect.poll(() => page.evaluate(() => document.documentElement.dataset.intro ?? null), { timeout: 3000 }).toBeNull();
   });
 
+  for (const locale of LOCALES) {
+    test(`intro builds the sound toggle and language switcher on ${locale || "/"}`, async ({ page }) => {
+      await page.goto(`${locale || "/"}?intro`);
+      const bar = page.locator("[data-build]", { has: page.locator("button[aria-pressed]") });
+      await expect(bar).toHaveCount(1);
+      await expect(bar.locator("a[hreflang]")).toHaveCount(3);
+      expect(await bar.evaluate((el) => getComputedStyle(el).opacity), "hidden until an agent builds it").toBe("0");
+      await expect(bar.locator(".build-caret"), "typed by an agent").toBeAttached({ timeout: 10000 });
+      await expect
+        .poll(() => page.evaluate(() => document.documentElement.dataset.intro ?? null), { timeout: 20000 })
+        .toBeNull();
+      await expect(bar).toHaveCSS("opacity", "1");
+      const toggle = bar.locator("button[aria-pressed]");
+      const before = await toggle.innerText();
+      await toggle.click();
+      await expect(toggle, "label still updates after the typing spans are removed").not.toHaveText(before);
+    });
+  }
+
+  test("intro has no idle agents", async ({ page }) => {
+    await page.goto("/?intro");
+    const agents = page.locator(".build-intro").getByText(/^agent-\d+$/);
+    await expect(agents.first()).toBeAttached();
+    const targets = page.locator("[data-build]:not([data-build-instant])");
+    expect(await agents.count(), "no more agents than elements to build").toBeLessThanOrEqual(await targets.count());
+  });
+
   test("intro caret sits on the text baseline", async ({ page }) => {
     await page.goto("/?intro");
     const handle = await page.waitForFunction(
@@ -245,4 +272,46 @@ test.describe("motion", () => {
     await expect(section.locator("[data-address]")).toHaveText(host, { timeout: 200 });
     await ctx.close();
   });
+
+  for (const reducedMotion of ["reduce", "no-preference"] as const) {
+    const reduced = reducedMotion === "reduce";
+
+    test(`${reducedMotion}: a programmatic scrollTo ${reduced ? "lands at once" : "stays smooth"}`, async ({ browser }) => {
+      const ctx = await browser.newContext({ reducedMotion });
+      const page = await ctx.newPage();
+      await skipIntro(page);
+      await page.goto("/");
+      await jumpTo(page, "top");
+      const { behavior, target, right } = await page.evaluate(() => {
+        const target = Math.min(1200, document.documentElement.scrollHeight - innerHeight);
+        window.scrollTo(0, target);
+        return { behavior: getComputedStyle(document.documentElement).scrollBehavior, target, right: Math.round(scrollY) };
+      });
+      expect(target).toBeGreaterThan(300);
+      expect(behavior).toBe(reduced ? "auto" : "smooth");
+      if (reduced) expect(right).toBe(target);
+      else expect(right).toBeLessThan(target);
+      await expect.poll(() => page.evaluate(() => Math.round(scrollY)), { timeout: 3000 }).toBe(target);
+      await ctx.close();
+    });
+
+    test(`${reducedMotion}: a click on the scrollbar track ${reduced ? "jumps" : "scrolls smoothly"}`, async ({ browser }) => {
+      const ctx = await browser.newContext({ reducedMotion, viewport: { width: 1440, height: 900 } });
+      const page = await ctx.newPage();
+      await skipIntro(page);
+      await page.goto("/");
+      await jumpTo(page, "top");
+      await page.evaluate(() => {
+        const w = window as Window & { firstScroll?: number };
+        addEventListener("scroll", () => (w.firstScroll ??= Math.round(scrollY)), { once: true });
+      });
+      await page.mouse.click(1440 - 4, 900 - 4);
+      const max = await page.evaluate(() => Math.round(document.documentElement.scrollHeight - innerHeight));
+      await expect.poll(() => page.evaluate(() => Math.round(scrollY)), { timeout: 3000 }).toBeGreaterThan(max - 2);
+      const first = await page.evaluate(() => (window as Window & { firstScroll?: number }).firstScroll ?? -1);
+      if (reduced) expect(first).toBeGreaterThan(max - 2);
+      else expect(first).toBeLessThan(max / 2);
+      await ctx.close();
+    });
+  }
 });

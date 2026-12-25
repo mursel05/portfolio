@@ -14,7 +14,7 @@ import { useTranslations } from "next-intl";
  * even if this component never runs. Any scroll, key or tap skips straight to the finished page.
  */
 
-const COLORS = ["#FF5C5C", "#FFB547", "#4CD07D", "#3FA9F5", "#A178FF", "#FF6FD8", "#2FD3C6", "#F3F0EC"];
+const COLORS = ["#FF5C5C", "#FFB547", "#4CD07D", "#3FA9F5", "#A178FF", "#FF6FD8"];
 const BOX = "#3FA9F5";
 const STEP = 0.22; // seconds between agents starting their next element
 
